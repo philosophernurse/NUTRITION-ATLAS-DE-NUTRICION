@@ -1,0 +1,54 @@
+{
+  "record_id": "NA-ALLEN-T22-001",
+  "title": "Allen Functional Cognition — California Title 22 §70217 Unified Operationalization Specification",
+  "author": "Rene Martinez Rivera",
+  "source_version": "1.0",
+  "source_date": "2026-08-27",
+  "added_date": "2026-11-04",
+  "source_sha256": "7e8490d95512e26a71cad05f8b0cb2a8107bd03782d31761461904ce8b827765",
+  "status": "research_proposal_validation_pending",
+  "source_phase_statement": "Phase II complete; Phase III pending (author-reported)",
+  "independent_validation": "not_established_by_this_upload",
+  "pdf": "/static/allen-functional-cognition-v1.pdf",
+  "source_text": "/static/allen-functional-cognition-source.txt",
+  "construct_links": [
+    "C-23",
+    "T22-C01",
+    "OB-08",
+    "InATA"
+  ],
+  "claim_boundaries": {
+    "en": [
+      "Construct equivalence is an author-proposed hypothesis, not a regulatory designation.",
+      "The source labels the operationalization validated while reporting its pilot and workload validation as pending. Treat the integration as provisional.",
+      "ACLS-5/LACLS-5 screens estimate performance in the 3.0–5.8 range; broader Allen levels require additional assessment.",
+      "No patient outcome benefit is established by this specification.",
+      "Screening scores alone must not determine decision-making capacity, surrogate assignment, recognition tier, or placement."
+    ],
+    "es": [
+      "La equivalencia de constructos es una hipótesis del autor, no una designación reglamentaria.",
+      "La fuente llama validada a la operacionalización, pero declara pendientes el piloto y la validación de carga laboral. La integración es provisional.",
+      "ACLS-5/LACLS-5 estima desempeño entre 3.0 y 5.8; otros niveles requieren evaluación adicional.",
+      "Esta especificación no establece beneficios en resultados del paciente.",
+      "Una puntuación de cribado por sí sola no debe determinar capacidad decisoria, representación, nivel de reconocimiento ni destino al alta."
+    ]
+  },
+  "references": [
+    {
+      "label": "Source specification, §§1–12",
+      "url": "/static/allen-functional-cognition-v1.pdf"
+    },
+    {
+      "label": "California regulation: §70217",
+      "url": "https://regulations.justia.com/states/california/title-22/division-5/chapter-1/article-3/section-70217-d-1/"
+    },
+    {
+      "label": "Allen Cognitive Group: ACLS-5/LACLS-5",
+      "url": "https://allencognitive.com/acls-5-lacls-5/"
+    },
+    {
+      "label": "Allen Cognitive Network: assessments",
+      "url": "https://www.allen-cognitive-network.org/assessments"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+[hidden] { display: none !important; }
+#meal label { display: block; margin-block: 0.6rem; }
+#meal input { display: block; max-width: 100%; }
+#meal details { padding: 0.8rem; margin-block: 1rem; border: 1px solid #b7d1c7; border-radius: 0.5rem; }
+#meal button, #entries button { margin: 0.25rem 0.3rem 0.25rem 0; }
+#preview, #second-preview, #entries img { display: block; max-width: min(100%, 350px); max-height: 300px; margin-block: 0.6rem; }
+#scale-image { display: block; max-width: 100%; height: auto; cursor: crosshair; }
+#entries article { border-top: 1px solid #b7d1c7; padding-block: 0.75rem; }
+.diary-row { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+.diary-row input[type="search"] { flex: 1 1 12rem; min-width: 0; }
+.diary-row #amount { width: min(100%, 10rem); }
+.diary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 0 0.8rem; }
+.diary-grid input { width: 100%; }
+#food-search-results { padding-inline-start: 1.25rem; }
+#food-search-results button { text-align: start; }
+#depth-overlay:xr-overlay { background: transparent; }
+#depth-overlay .depth-reticle { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); color: white; font-size: 2rem; text-shadow: 0 0 3px #000; pointer-events: none; }
+.depth-instructions { position: absolute; inset: auto 1rem 1rem; max-width: 36rem; margin-inline: auto; padding: 0.8rem; border-radius: 0.5rem; color: white; background: #143d37; }
+.depth-instructions button { min-height: 2.75rem; }
+#meal .diary-check { display: flex; align-items: center; gap: 0.5rem; }
+#meal .diary-check input { display: inline-block; }

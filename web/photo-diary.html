@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Daily food diary with photos | Nourish Atlas</title>
+  <link rel="stylesheet" href="/static/community.css">
+  <link rel="stylesheet" href="/static/atlas-addons.css?v=inventory-20261112">
+    <link rel="stylesheet" href="/static/atlas-language.css?v=inventory-20261112">
+<link rel="stylesheet" href="/static/atlas-language.css?v=inventory-20261112">
+<script defer src="/static/atlas-addon-language.js?v=inventory-20261112"></script>
+<script defer src="/static/photo-depth.js?v=inventory-20261112"></script>
+  <script defer src="/static/photo-diary.js?v=inventory-20261112"></script>
+</head>
+<body>
+<main>
+  <header>
+    <p><a href="/" data-atlas-copy="home"><span lang="en">Nourish Atlas home</span><span lang="es" hidden>Inicio de Nourish Atlas</span></a></p>
+    <div data-atlas-language></div>
+    <h1 data-atlas-copy="photoDiary"><span lang="en">Daily food diary with photos</span><span lang="es" hidden>Diario de alimentos con fotos</span></h1>
+  </header>
+  <section>
+    <p><span lang="en">Photos and entries stay in this browser. The daily totals on this page include the foods logged here. On a shared device, use your own browser profile.</span><span lang="es" hidden>Las fotos y los registros quedan en este navegador. Los totales diarios de esta página incluyen los alimentos registrados aquí. En un dispositivo compartido, use su propio perfil del navegador.</span></p>
+    <label for="day" data-atlas-copy="date"><span lang="en">Diary date</span><span lang="es" hidden>Fecha del diario</span></label>
+    <input id="day" type="date" required>
+    <form id="meal">
+      <label for="camera" data-atlas-copy="takePhoto"><span lang="en">Take meal photo</span><span lang="es" hidden>Tomar foto de la comida</span></label>
+      <input id="camera" type="file" accept="image/*" capture="environment">
+      <label for="upload" data-atlas-copy="choosePhoto"><span lang="en">Choose an existing meal photo</span><span lang="es" hidden>Elegir una foto existente</span></label>
+      <input id="upload" type="file" accept="image/*">
+      <img id="preview" alt="Meal photo / Foto de la comida" hidden>
+      <label for="second" data-atlas-copy="secondPhoto"><span lang="en">Add a second angled or leftovers photo (optional)</span><span lang="es" hidden>Añadir foto lateral o de sobras (opcional)</span></label>
+      <input id="second" type="file" accept="image/*">
+      <img id="second-preview" alt="Second photo / Segunda foto" hidden>
+      <div id="suggestion-controls" hidden>
+        <button id="suggest" type="button" disabled><span lang="en">Suggest visible foods</span><span lang="es" hidden>Sugerir alimentos visibles</span></button>
+        <div id="suggestions" aria-live="polite"></div>
+      </div>
+      <label for="food" data-atlas-copy="food"><span lang="en">Food you ate</span><span lang="es" hidden>Alimento que comió</span></label>
+      <input id="food" maxlength="160" required>
+      <label for="prep" data-atlas-copy="preparation"><span lang="en">Preparation and additions (oil, dressing, sauces)</span><span lang="es" hidden>Preparación y añadidos (aceite, aderezo, salsas)</span></label>
+      <input id="prep" maxlength="240">
+      <details id="source-options">
+        <summary data-atlas-copy="foodSource"><span lang="en">Find the matching USDA record (optional)</span><span lang="es" hidden>Buscar el registro correspondiente del USDA (opcional)</span></summary>
+        <p><span lang="en">Choose the food and preparation you ate. Atlas search uses your signed-in session. You can also look up an ID on the USDA website.</span><span lang="es" hidden>Elija el alimento y la preparación que consumió. La búsqueda en Atlas utiliza su sesión. También puede consultar el ID en el sitio del USDA.</span></p>
+        <label for="food-search" data-atlas-copy="usdaSearch"><span lang="en">Search FoodData Central</span><span lang="es" hidden>Buscar en FoodData Central</span></label>
+        <div class="diary-row">
+          <input id="food-search" type="search" maxlength="120" autocomplete="off">
+          <button type="button" id="find-food" data-atlas-copy="search"><span lang="en">Search</span><span lang="es" hidden>Buscar</span></button>
+        </div>
+        <p id="food-search-status" role="status"></p>
+        <ul id="food-search-results"></ul>
+        <label for="fdc"><span lang="en">FoodData Central ID</span><span lang="es" hidden>ID de FoodData Central</span></label>
+        <div class="diary-row">
+          <input id="fdc" inputmode="numeric" pattern="[0-9]{1,10}">
+          <button type="button" id="match"><span lang="en">Load nutrient data</span><span lang="es" hidden>Cargar datos de nutrientes</span></button>
+        </div>
+        <p><a id="fdc-link" href="https://fdc.nal.usda.gov/food-search/" target="_blank" rel="noopener noreferrer">USDA FoodData Central ↗</a></p>
+        <p id="match-status" role="status"></p>
+      </details>
+      <details id="portion-options">
+        <summary data-atlas-copy="estimatePortion"><span lang="en">Estimate a portion (optional)</span><span lang="es" hidden>Estimar una porción (opcional)</span></summary>
+        <p><span lang="en">Use a photo from directly above, with a plate or marker of known width in the same plane as the food. Mark the two ends of the reference, the food’s length, then its width. You can also enter measured dimensions. Use a ruler or a side photo with scale to estimate height.</span><span lang="es" hidden>Use una foto tomada desde arriba, con un plato o marcador de ancho conocido en el mismo plano que el alimento. Marque los dos extremos de la referencia, luego los del largo y los del ancho. También puede ingresar medidas directas. Use una regla o una foto lateral con escala para estimar la altura.</span></p>
+        <label for="scale"><span lang="en">Reference width (cm)</span><span lang="es" hidden>Ancho de la referencia (cm)</span></label>
+        <input id="scale" type="number" min="0.1" max="1000" step="any">
+        <button id="calibrate" type="button"><span lang="en">Mark six points on photo</span><span lang="es" hidden>Marcar seis puntos en la foto</span></button>
+        <div id="marks" hidden><canvas id="scale-image" aria-hidden="true"></canvas></div>
+        <p id="scale-status" role="status"></p>
+        <div class="diary-grid">
+          <div><label for="length"><span lang="en">Food length (cm)</span><span lang="es" hidden>Largo del alimento (cm)</span></label><input id="length" type="number" min="0.1" max="1000" step="any"></div>
+          <div><label for="width"><span lang="en">Food width (cm)</span><span lang="es" hidden>Ancho del alimento (cm)</span></label><input id="width" type="number" min="0.1" max="1000" step="any"></div>
+          <div><label for="depth"><span lang="en">Food height (cm)</span><span lang="es" hidden>Altura del alimento (cm)</span></label><input id="depth" type="number" min="0.1" max="1000" step="any"></div>
+          <div><label for="density"><span lang="en">Food-specific density (g/mL)</span><span lang="es" hidden>Densidad específica del alimento (g/mL)</span></label><input id="density" type="number" min="0.01" max="10" step="any"></div>
+          <div><label for="fraction"><span lang="en">Percent of pictured portion eaten</span><span lang="es" hidden>Porcentaje consumido de la porción fotografiada</span></label><input id="fraction" type="number" min="0.1" max="100" step="any" value="100"></div>
+        </div>
+        <div id="depth-controls" hidden>
+          <button id="start-depth" type="button"><span lang="en">Measure height with a depth camera</span><span lang="es" hidden>Medir la altura con una cámara de profundidad</span></button>
+          <p id="depth-status" role="status"></p>
+        </div>
+        <p><span lang="en">The estimate uses an ellipsoid and the density you enter for this food and preparation. For irregular or mixed dishes, enter a weighed amount when possible.</span><span lang="es" hidden>La estimación usa un elipsoide y la densidad que ingrese para el alimento y su preparación. Para platos irregulares o mixtos, ingrese el peso medido cuando sea posible.</span></p>
+        <button id="estimate" type="button"><span lang="en">Estimate amount eaten</span><span lang="es" hidden>Estimar cantidad consumida</span></button>
+        <p id="estimate-status" role="status"></p>
+        <p><a href="https://www.jmir.org/2024/1/e51432/" target="_blank" rel="noopener noreferrer"><span lang="en">Research on estimating portions from images</span><span lang="es" hidden>Investigación sobre la estimación de porciones mediante imágenes</span></a></p>
+      </details>
+      <label for="amount" data-atlas-copy="amount"><span lang="en">Confirm the amount you ate</span><span lang="es" hidden>Confirme la cantidad que comió</span></label>
+      <div class="diary-row">
+        <input id="amount" type="number" required min="0.001" max="100000" step="any">
+        <label for="unit" data-atlas-copy="unit"><span lang="en">Unit</span><span lang="es" hidden>Unidad</span></label>
+        <select id="unit"><option value="g">g</option><option value="oz">oz</option></select>
+      </div>
+      <p id="portion-method" role="status"></p>
+      <label id="reuse-photo-row" class="diary-check" hidden><input id="reuse-photo" type="checkbox"><span lang="en">Keep the photo to log another food from this meal</span><span lang="es" hidden>Conservar la foto para registrar otro alimento de esta comida</span></label>
+      <button id="save" type="submit" data-atlas-copy="saveMeal"><span lang="en">Confirm and save to diary</span><span lang="es" hidden>Confirmar y guardar en el diario</span></button>
+      <button id="cancel" type="button" hidden data-atlas-copy="cancel"><span lang="en">Cancel edit</span><span lang="es" hidden>Cancelar edición</span></button>
+      <p id="status" role="status"></p>
+    </form>
+  </section>
+  <section>
+    <h2 data-atlas-copy="dailyTotals"><span lang="en">Confirmed entries and daily totals</span><span lang="es" hidden>Registros confirmados y totales diarios</span></h2>
+    <p id="totals" aria-live="polite"></p>
+    <ul id="nutrient-totals"></ul>
+    <div id="entries"></div>
+  </section>
+  <footer><a href="/static/copyright.html"><span lang="en">Copyright and permissions</span><span lang="es" hidden>Derechos de autor y permisos</span></a></footer>
+</main>
+<div id="depth-overlay" hidden>
+  <span class="depth-reticle" aria-hidden="true">⊕</span>
+  <div class="depth-instructions">
+    <p id="depth-instruction" role="status"></p>
+    <button id="depth-sample" type="button" disabled><span lang="en">Mark the point in the center</span><span lang="es" hidden>Marcar el punto del centro</span></button>
+    <button id="depth-cancel" type="button"><span lang="en">Cancel depth measurement</span><span lang="es" hidden>Cancelar la medición de profundidad</span></button>
+  </div>
+</div>
+</body>
+</html>

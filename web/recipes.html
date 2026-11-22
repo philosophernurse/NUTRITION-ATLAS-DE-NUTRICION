@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recetas tradicionales | Nourish Atlas</title>
+<link rel="stylesheet" href="/static/recipes.css">
+<link rel="stylesheet" href="/static/atlas-language.css">
+<script defer src="/static/atlas-addon-language.js"></script>
+<script defer src="/static/recipes.js"></script>
+</head>
+<body>
+<main>
+<header>
+<a data-lang-link href="/">← Nourish Atlas</a>
+<div data-atlas-language></div>
+<p class="eyebrow">NOURISH ATLAS · EN / ES</p>
+<h1><span lang="es">Recetas tradicionales</span><span lang="en" hidden>Traditional recipes</span></h1>
+<p class="intro"><span lang="es">Bebidas y sabores de la cocina mexicana. Un recetario para conservar, explorar y revisar.</span><span lang="en" hidden>Mexican beverages and family flavors. A collection to preserve, explore and review.</span></p>
+</header>
+<aside class="notice" aria-label="Aviso / Notice">
+<strong><span lang="es">16 recetas en borrador · Pendientes de confirmación</span><span lang="en" hidden>16 draft recipes · Pending confirmation</span></strong>
+<p><span lang="es">Solo para educación; no son consejo médico ni han sido validadas individualmente. Faltan cantidades y porciones: son desconocidas, no cero. No se han calculado nutrientes. Los ingredientes confirmados no equivalen a recetas validadas.</span><span lang="en" hidden>Educational only; not medical advice or individually validated. Amounts and servings are unknown, not zero. Nutrition has not been calculated. Confirmed ingredients do not mean validated recipes.</span></p>
+</aside>
+<section class="tools" aria-label="Filtros / Filters">
+<label for="recipe-search"><span lang="es">Buscar por nombre o ingrediente</span><span lang="en" hidden>Search by name or ingredient</span></label>
+<input id="recipe-search" type="search" autocomplete="off">
+<label for="recipe-category"><span lang="es">Categoría</span><span lang="en" hidden>Category</span></label>
+<select id="recipe-category"><option value="all">Todas / All</option><option value="cold">Bebidas frías / Cold beverages</option><option value="hot">Atoles / Hot beverages</option><option value="stew">Guisados / Stews</option></select>
+</section>
+<p id="recipe-count" role="status" aria-live="polite"></p>
+<section id="recipe-list" aria-label="Recetas / Recipes" aria-busy="true"></section>
+<noscript>Active JavaScript para buscar y consultar las recetas. Enable JavaScript to browse recipes. <a href="/static/recipes.json">JSON</a></noscript>
+<footer><p><a href="/static/recipes.json" download><span lang="es">Descargar datos originales (JSON)</span><span lang="en" hidden>Download original data (JSON)</span></a></p><p><a data-lang-link href="/static/community.html"><span lang="es">Comunidad y enseñanza</span><span lang="en" hidden>Community &amp; teaching</span></a> · <a data-lang-link href="/">Nourish Atlas</a></p></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,464 @@
+Traducción al español
+Hilo, imágenes, tablas y gráficas
+Material proporcionado el 9 de octubre de 2026 · Orden y contenido conservados.
+
+Alcance y fidelidad de la traducción
+Traducción al español del hilo proporcionado y del contenido legible de las diez fotografías adjuntas, en su orden original. Incluye las intervenciones del usuario y del asistente, las tablas, fórmulas, rótulos de las gráficas, instrucciones, referencias y anotaciones manuscritas legibles. Los avisos de actividad también se conservan. No se incluyen mensajes anteriores que no aparecen en el hilo proporcionado.
+
+El texto sobre MIT que se traduce es el que aparece en la conversación; no es una traducción del artículo completo enlazado. Las gráficas se reconstruyen con sus datos y rótulos en español. Las cuadrículas que estaban vacías se conservan vacías. Se mantiene el punto decimal de los originales para facilitar la comparación.
+
+Las observaciones editoriales al final están separadas de la traducción. No se corrigen silenciosamente los errores ni las discrepancias del material original. Cada página incluye su fotografía original para cotejarla.
+
+Hilo completo proporcionado
+1. Usuario
+«Sistemas que apoyan el éxito» | MIT News | Instituto Tecnológico de Massachusetts
+https://share.google/00MKoPa4jIlMXiK9D
+
+2. Asistente
+Buscaré el artículo del MIT y extraeré su argumento principal y sus implicaciones.
+
+3. Se buscó en 1 sitio web.
+4. Se trabajó durante 8 segundos.
+
+5. Asistente
+La idea central del artículo es que el éxito puede apoyarse en un sistema: elegir una meta significativa, medir lo que sucede, probar un pequeño cambio y revisarlo.
+
+«Sistemas que apoyan el éxito», publicado el 8 de octubre, describe el curso 6.C31 del MIT, «Hack Yourself» —«Reprogramarte a ti mismo», como traducción aproximada del título—. Los estudiantes aplican el pensamiento computacional al sueño, la atención, las relaciones, el trabajo en equipo y el aprendizaje. Practican la recopilación de datos, el reconocimiento del sesgo de medición y la evaluación de intervenciones. Las «tarjetas de intención» impresas les ayudan a repasar y utilizar estrategias después de clase.
+
+Surgen tres lecciones útiles:
+
+Saber es distinto de hacer. Los recordatorios y las oportunidades de práctica ayudan a conectar la enseñanza con las acciones cotidianas.
+La personalización importa. Los estudiantes señalaron distintas estrategias como útiles; ninguna intervención resultó ser la mejor para todos.
+La medición influye en las conclusiones. Por ejemplo, el tiempo estimado de uso de pantallas puede diferir del uso registrado.
+La limitación de la evidencia: se trata de una descripción de un curso, con observaciones del profesorado y testimonios de estudiantes. No establece que el curso completo cause mejoras duraderas ni que supere a otro enfoque.
+
+Mi interpretación para la educación en enfermería: el enfoque sugiere una secuencia práctica: enseñar una habilidad → observar su uso → identificar barreras → adaptar el apoyo → reevaluar. Una tarjeta de recordatorio podría apoyar esa secuencia, pero recordar la tarjeta, realizar la habilidad y mejorar un resultado del paciente requerirían evidencia por separado.
+
+6. Usuario
+Esa última parte… ¿De verdad?
+
+7. Se trabajó durante un par de segundos.
+
+8. Asistente
+Sí, como una aplicación propuesta, con límites. Debí haber dejado más clara esa distinción: el artículo del MIT no pone a prueba esa secuencia de enfermería.
+
+La razón para separar la evidencia es práctica:
+
+Recordar: un paciente puede explicar cuándo utilizar un inhalador.
+Realizar: el paciente puede demostrar la técnica correcta para utilizar el inhalador.
+Resultado: el paciente presenta menos síntomas o exacerbaciones.
+Cada uno responde a una pregunta diferente. Recordar las instrucciones no demuestra una técnica correcta;
+
+La intervención termina aquí, con un punto y coma, en el transcript proporcionado.
+
+9. Usuario
+¿?
+
+10. Se trabajó durante un par de segundos.
+
+11. Asistente
+Sí: la última parte fue mi inferencia, no un hallazgo del artículo del MIT. Debí haber dejado más claro ese límite.
+
+Un paciente podría recordar la instrucción, pero tener dificultades para llevarla a cabo. Podría ejecutarla correctamente y aun así no mejorar, porque otros factores influyen en el resultado.
+
+Por eso hacemos tres preguntas distintas:
+
+Aprendizaje: ¿Puede la persona explicar o demostrar la habilidad?
+Uso cotidiano: ¿Puede llevarla a cabo en sus circunstancias reales?
+Resultado: ¿Produce esa acción el beneficio previsto?
+Esa distinción nos ayuda a identificar dónde se necesita apoyo. Si un resultado no mejora, no debemos concluir automáticamente que el paciente no aprendió o no siguió las instrucciones.
+
+12. Usuario
+Temas.
+
+13. Se trabajó durante un par de segundos.
+
+14. Asistente
+Los temas que conectan el artículo con esa última distinción son:
+
+Tema	Idea central
+Del conocimiento a la acción	Comprender una estrategia no garantiza utilizarla.
+Condiciones de apoyo	Los recordatorios, la práctica, el tiempo, los recursos y las relaciones pueden ayudar a las personas a actuar.
+Personalización	Distintas personas necesitan distintas herramientas y apoyos.
+Retroalimentación y adaptación	Observar lo que sucede, identificar barreras y ajustar.
+Límites de la evidencia	El aprendizaje, el uso cotidiano y la mejora de los resultados son afirmaciones distintas.
+Responsabilidad sin culpabilizar	Un resultado desfavorable debe motivar una investigación antes de atribuir el fracaso a la persona.
+Los primeros cuatro reflejan el enfoque del artículo. Los últimos dos son mi extensión analítica: evaluar a la persona, el sistema de apoyo y la vía que conduce al resultado.
+
+15. Asistente
+Comprobaré si las imágenes están disponibles en otra parte del espacio de trabajo para identificar sus temas.
+
+16. Se enumeraron los archivos temporales del espacio de trabajo.
+17. Se trabajó durante 19 segundos.
+
+18. Asistente
+Ahora puedo leer las diez imágenes. Estas páginas de laboratorio de fisiología comparten un tema central con el artículo del MIT: convertir una pregunta en algo que se pueda medir, poner a prueba e interpretar.
+
+Tema	Dónde aparece en tus páginas
+Disciplina de medición	Las unidades, conversiones, notación científica y cifras significativas establecen cómo se registran las cantidades.
+Preguntas que pueden ponerse a prueba	El material de metodología transforma una pregunta en hipótesis nula y alternativa.
+Planificar antes de recopilar	El diseño experimental especifica qué se considera un dato y cómo se registrarán las observaciones.
+Observación frente a expectativa	El ejemplo de chi-cuadrado compara los recuentos observados con los esperados.
+Patrones a lo largo del tiempo	Las gráficas de temperatura muestran aumentos, mesetas y descensos.
+Comparación entre condiciones	El aire frente a la sombra y los diferentes grupos de lagartijas ilustran diferencias entre series.
+Representación frente a realidad	Las instrucciones de las gráficas distinguen explícitamente entre los puntos medidos y las líneas que los conectan.
+Fuentes: tus páginas de medición, metodología y elaboración de gráficas —imágenes 1, 3, 4 y 7—.
+
+Ese último tema se conecta especialmente con nuestra discusión: una línea trazada entre observaciones no aporta las observaciones que faltan. Del mismo modo, la evidencia de que alguien aprendió una habilidad no establece, por sí sola, su uso cotidiano ni una mejora de los resultados. Esa es mi conexión conceptual.
+
+El curso del MIT aplica este enfoque de investigación a los hábitos personales: recopilar datos útiles, probar pequeños cambios y evaluar lo que ocurrió. Tus páginas de laboratorio enseñan las habilidades básicas de medición y razonamiento que sustentan ese enfoque.
+
+19. Usuario — solicitud actual
+Traduce todo el hilo, la gráfica, las imágenes y el contenido completo al español, por favor. Gracias.
+
+El enlace del MIT se conserva como fuente citada en el hilo original; esta traducción no añade una nueva verificación del artículo.
+
+Imagen 1 — Medición, notación científica y cifras significativas
+Unidades de medida
+Magnitud	Unidad común	Unidad métrica	Unidad SI	Relaciones
+Masa	Libra (lb)	Gramo (g)	Kilogramo (kg)	1 kg = 2.205 lb
+1 kg = 1000 g
+Longitud	Pie (ft)	Metro (m)	Metro (m)	1 m = 3.281 ft
+Volumen	Cuarto de galón (qt)	Litro (L)	Metro cúbico (m³)	0.946 L = 1 qt
+1 m³ = 1000 L
+Energía	Caloría (cal)	Caloría (cal)	Julio (J)	4.184 J = 1 cal
+Temperatura	Grado Fahrenheit (°F)	Grado Celsius (°C)	Kelvin (K)	°F = (1.8 × °C) + 32
+°C = (°F − 32) / 1.8
+K = °C + 273.15
+Tabla 1.3. Notación científica
+Número	Notación científica	Exponente
+0.0001	1 × 10-4	-4
+0.001	1 × 10-3	-3
+0.01	1 × 10-2	-2
+0.1	1 × 10-1	-1
+1	1 × 100	0
+10	1 × 101	1
+100	1 × 102	2
+1000	1 × 103	3
+10000	1 × 104	4
+Tabla 1.4. Prefijos SI y métricos
+Prefijo	Símbolo	Multiplicador	Potencia
+giga	G	1,000,000,000	10⁹
+mega	M	1,000,000	10⁶
+kilo	k	1000	10³
+hecto	h	100	10²
+deca	da	10	10¹
+—	—	1	10⁰
+deci	d	0.1	10⁻¹
+centi	c	0.01	10⁻²
+mili	m	0.001	10⁻³
+micro	μ	0.000001	10⁻⁶
+nano	n	0.000000001	10⁻⁹
+Anotaciones manuscritas: «4 tazas/qt»; «Memorizar». Hay una marca junto al encabezado de la tabla de prefijos y una marca junto a «kilo».
+
+Tabla 1.5. Cifras significativas
+Los dígitos son significativos si son:
+
+Regla	Ejemplo	Número de cifras significativas
+a. Dígitos distintos de cero	3.4
+25.85	2
+4
+b. Ceros entre dígitos distintos de cero	308
+97.0002	3
+6
+c. Ceros al final de un número cuando se escribe un punto decimal	5.010
+200.	4
+3
+d. Dígitos de un número escrito en notación científica, sin incluir la potencia de diez	7.0 × 10⁻⁵
+6.02 × 10²³	2
+3
+Los dígitos no son significativos si son:
+
+Regla	Ejemplo	Número de cifras significativas del número completo
+a. Ceros al comienzo de un número	0.543
+0.0006	3
+1
+b. Ceros al final de un número cuando no se escribe un punto decimal	200
+1,500,000	1
+2
+Ver la fotografía original de esta página
+Imagen 2 — Portada del manual
+Manual de laboratorio de Fisiología 1 del Dr. Recht
+
+Obligatorio el primer día.
+
+También necesitarás el manual de laboratorio de Donnelly y Wistreich: Manual de laboratorio de anatomía y fisiología con disecciones de gato.
+
+Este es el mismo que se utiliza en nuestro curso de Anatomía 1.
+
+Página 1. ISBN 0-8400-0034-0.
+
+Ver la fotografía original de esta página
+Imagen 3 — Metodología de la ciencia, página 1 de 3
+Metodología de la ciencia: introducción a la prueba de hipótesis — Dr. Recht.
+
+1. Pregunta
+¿Es igual el número de hombres al número de mujeres que utilizan una máquina expendedora de dulces en el campus?
+
+2. Hipótesis
+H₀: número de hombres = número de mujeres.
+
+Esta es la hipótesis nula: esta afirmación dice que no hay diferencia estadística entre el número de hombres y el número de mujeres que utilizan la máquina expendedora de dulces en el campus.
+
+Hₐ: número de hombres ≠ número de mujeres.
+
+Esta es la hipótesis alternativa: esta afirmación dice que sí hay una diferencia estadística entre el número de hombres y el número de mujeres que utilizan la máquina expendedora de dulces en el campus.
+
+Nota: ¡La diferencia estadística y la diferencia absoluta —en el número bruto— no son lo mismo!
+
+Estas dos afirmaciones reflejan hipótesis falsables, que es el proceso mediante el cual la ciencia «funciona». Tomas el par de preguntas anterior y determinas cuál puedes «negar» o falsar; eso deja la que aceptarías.
+
+La hipótesis que falsamos y la hipótesis que aceptamos se determinan realizando un experimento que requiere recopilar datos.
+
+Antes de realizar el experimento y recopilar datos, debemos decidir cómo vamos a realizar el experimento y qué constituye un dato.
+
+3. Diseño experimental
+La manera en que se lleva a cabo el experimento se denomina diseño experimental: cómo lo haces, por qué lo haces y los métodos de registro de datos; esto nos lleva a…
+
+4. Datos
+¿Qué es un dato —singular—? ¿Qué son los datos —plural—? ¿Qué tipos de datos existen? Discretos y continuos.
+
+Discretos: unidades enteras que no pueden dividirse: perros, gatos, automóviles, hombres, mujeres, etc.
+
+Continuos: unidades que pueden dividirse: metros, yardas, hectáreas, acres, grados, etc.
+
+5. Realización del experimento
+Recopilación de los datos. ¿Cómo contarás o registrarás los datos? ¿Utilizarás una grabadora? ¿Lápiz y papel? ¿Un contador mecánico? ¿Una computadora de mano? ¿Qué salvedades hay?
+
+Una vez recopilados, los datos deben analizarse. Continúa en la página siguiente.
+
+Página 1 de 3 — Metodología de la ciencia.
+
+Ver la fotografía original de esta página
+Imagen 4 — Metodología de la ciencia, página 2 de 3
+6. Análisis de los datos
+Los datos se analizan mediante una prueba estadística. A continuación se muestra un ejemplo de la prueba de hipótesis de chi-cuadrado.
+
+Utilizando el estadístico χ² —chi-cuadrado—:
+
+χ² = (Observado − Esperado)² / Esperado
+
+6A. Construir una tabla de datos
+Estos son los datos de la muestra (1) que aparece a continuación.
+
+Hombres	Mujeres	Total
+Observados*	45	55	100
+Esperados**	50	50	100
+* Los datos reales que recopilaste.
+** Los datos esperados si «no hay diferencias».
+
+Datos de muestra: compara las siguientes situaciones para determinar la diferencia estadística: (1) 45 hombres:55 mujeres; (2) 42 hombres:58 mujeres; (3) 40 hombres:60 mujeres.
+
+6B. Sustituir los datos en la fórmula
+Hay dos valores observados y dos esperados: uno para los hombres y uno para las mujeres.
+
+Datos de los hombres: (45 − 50)² / 50
+Datos de las mujeres: (55 − 50)² / 50
+χ² = 25/50 + 25/50 = 1.0
+
+Este es el valor de chi-cuadrado utilizado más adelante.
+
+6C. Determinar los grados de libertad (gl)
+Los grados de libertad serán uno menos que el número (n) de términos observados. En este caso, n = 2 —hay dos términos: uno para hombres y otro para mujeres—. Por lo tanto, gl = n − 1; o gl = 2 − 1 = 1.
+
+Nuestro valor de chi-cuadrado es 1.0; los grados de libertad son 1.
+
+6D. Buscar el valor de chi-cuadrado (1.0) con un grado de libertad (1) en la tabla de distribución de chi-cuadrado
+Valores críticos de la distribución de chi-cuadrado
+
+gl¹ / nivel de significación²	0.50	0.30	0.20	0.10	0.05	0.025	0.01
+1	0.46	1.07	1.64	2.71	3.84	5.02	6.64
+«Aceptar la hipótesis nula» aparece sobre los primeros valores de la tabla. «Rechazar la hipótesis nula» aparece sobre los últimos valores.
+
+¹ Grados de libertad. ² Nivel de significación —probabilidad—. ³ Valor de chi-cuadrado —el original marca cada valor con un superíndice 3—.
+
+Anotaciones manuscritas: «Rechazar la hipótesis alternativa» sobre la zona de aceptación de la hipótesis nula; «Aceptar la hipótesis alternativa» sobre la zona de rechazo de la hipótesis nula. También hay un círculo tenue bajo el valor 0.46.
+
+Continúa en la página siguiente.
+
+Página 2 de 3 — Metodología de la ciencia.
+
+Ver la fotografía original de esta página
+Imagen 5 — Metodología de la ciencia, página 3 de 3
+El valor de chi-cuadrado de 1.0 cae —apenas— por debajo del nivel de significación de 0.30 y muy por encima del nivel de significación de 0.50. Esto significa que la probabilidad de que estos resultados hubieran ocurrido por azar es ligeramente mayor del 30 %.
+
+Por convención, el nivel del 5 % —0.05— se considera significativo y el nivel del 1 % —0.01— se considera muy significativo.
+
+6E. Conclusión
+Como el valor de chi-cuadrado de 1.0 cae por debajo del nivel mínimo de significación de 0.05, aceptamos la hipótesis nula de que no hay una diferencia estadísticamente significativa entre la muestra de 45 hombres y 55 mujeres que utilizan la máquina expendedora de dulces, ¡porque esperaríamos que esta distribución ocurriera por azar aproximadamente el 30 % de las veces!
+
+¡Ahora prueba los otros conjuntos de datos de muestra y observa qué obtienes!
+
+45 hombres:55 mujeres —demostrado arriba: no hay diferencia estadística—.
+¿42 hombres:58 mujeres?
+¿40 hombres:60 mujeres?
+¿Aceptaste o rechazaste tu hipótesis nula? ¿A qué nivel de significación? ¿Qué salvedades hay?
+
+6F. ¿Qué conjuntos de datos fisiológicos podrías poner a prueba?
+Presión arterial de hombres y mujeres de edades similares.
+Presión arterial de hombres jóvenes —o mujeres— frente a hombres de mayor edad —o mujeres—.
+Presión arterial de consumidores de cafeína frente a personas que no consumen cafeína. ¿Controles?
+O la frecuencia del pulso en cualquiera de los grupos anteriores.
+Volumen pulmonar de fumadores frente a no fumadores. ¿Controles?
+Volumen pulmonar de deportistas frente a personas sedentarias. ¿Controles?
+Tus ideas:
+
+Bibliografía
+Ambrose, H. W., III y K. P. Ambrose. 1995. A Handbook of Biological Investigation [Manual de investigación biológica], 5.ª ed. Hunter Textbooks, Inc., Winston-Salem. 197 páginas.
+
+Página 3 de 3 — Metodología de la ciencia.
+
+Ver la fotografía original de esta página
+Imagen 6 — Introducción a las gráficas, página 1 de 5
+Fisiología 1 — Laboratorio de representación gráfica de datos — Dr. Recht.
+
+Introducción: representación gráfica
+Muchas personas —no solo los estudiantes— encuentran intimidantes y difíciles de comprender las estadísticas «sin adornos» o los números brutos. Comprender los números es muy importante en la ciencia, porque con estos números, a los que llamamos datos —dato, en singular—, demostramos estadísticamente una relación. Una de las maneras de hacer que los datos se comprendan más fácilmente es presentarlos visualmente en una figura. Los datos presentados en una figura cuidadosamente planificada serán menos intimidantes y más fáciles de comprender. En la ciencia, los datos suelen presentarse en uno de tres tipos de figuras o ilustraciones. Los tres tipos habituales son: mapas, gráficas y tablas. En este ejercicio consideraremos las gráficas —aunque a la derecha se presenta una tabla de formato libre con datos de tiempo y temperatura—.
+
+Las gráficas pueden ofrecer una ilustración visual rápida de las relaciones entre tipos de datos. En el ejemplo siguiente, comparamos las temperaturas ambientales diurnas con la hora del día.
+
+Las gráficas pueden ofrecer una explicación visual rápida de las tendencias de los datos.
+
+Gráfica traducida
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+25
+30
+35
+40
+Hora del día (h)
+Temperatura (°C)
+Hora del día (h)	Temperatura (°C)
+6	21
+7	28
+8	34
+9	36
+10	37.5
+11	39
+12	40
+13	40
+14	39
+15	38
+16	38.5
+17	35
+18	33
+Utilizando el ejemplo anterior, vemos que las temperaturas por la mañana aumentan con la hora del día, se estabilizan en cierto momento y luego disminuyen durante la tarde. Compara esta interpretación de los datos de la gráfica con los datos brutos que aparecen a la derecha.
+
+Página 1 de 5 — Laboratorio de representación gráfica de datos.
+
+Ver la fotografía original de esta página
+Imagen 7 — Terminología y trazado, página 2 de 5
+Para comprender cómo trazar —hacer— gráficas, primero necesitamos conocer algunos términos:
+
+1
+2
+3
+1
+2
+3
+D
+D
+Eje Y: vertical u ordenada
+Eje X: horizontal o abscisa
+Dato: un punto individual
+Línea que conecta los puntos
+Unidades
+Las gráficas se construyen trazando los datos. —Datum es singular y data es plural; en español: dato y datos—. En el ejemplo anterior, los datos se representan mediante dos símbolos de puntos de datos, mostrados con la letra «D». Puedes utilizar los símbolos que quieras; por ejemplo: +, Δ o •, etc. Los dos símbolos de la gráfica anterior representan los siguientes valores: 1 unidad de X y 1 unidad de Y; y 2 unidades de X y 2 unidades de Y.
+
+Esto significa que por cada aumento de 1 unidad de X hay un aumento de 1 unidad de Y.
+
+Para trazar estos datos, sube 1 unidad por el eje Y —eje vertical— y luego desplázate horizontalmente —observa la línea horizontal con flecha— hasta llegar a 1 unidad del eje X —eje horizontal— y baja verticalmente —observa la línea vertical descendente con flecha—. El lugar donde se encuentran estas dos líneas con flechas es donde colocas el símbolo del punto de datos —en este ejemplo, la letra «D»—.
+
+Lo mismo se aplica al segundo punto de datos: por cada aumento de 2 unidades de X hay un aumento de 2 unidades de Y. Así, sube 2 unidades por el eje vertical, desplázate horizontalmente 2 unidades y baja verticalmente; el lugar donde se encuentran estas dos líneas con flechas es donde colocas el segundo punto de datos —en este ejemplo, la letra «D»—.
+
+¡No olvides añadir la línea que conecta los puntos de datos, por comodidad visual!
+
+Estas líneas no representan datos reales: ¿por qué?
+
+¡Así es como se traza una gráfica!
+
+Continúa en la página siguiente.
+
+Página 2 de 5 — Laboratorio de representación gráfica de datos.
+
+Ver la fotografía original de esta página
+Imagen 8 — Instrucciones de práctica, página 3 de 5
+Ahora considera lo siguiente
+Utiliza la cuadrícula de la página siguiente para este ejercicio. ¡Necesitas comprar papel milimetrado y practicar haciendo varias gráficas!
+Debes rotular tus unidades —tiempo en horas, temperatura en °C, etc.— para que sepamos de qué estás hablando. ¿Cómo determinas cómo numerar las unidades? Resta el número más bajo del más alto y añade 1 más para el número de base —en la gráfica anterior es «cero»—. En la gráfica anterior calculas 3 —valor más alto— menos 0 —valor más bajo— = 3; añade 1 por el valor de base (0): 3 + 1 = 4. Por lo tanto, necesitarás al menos 4 valores para las unidades del eje vertical. El eje horizontal es 3 − 0 = 3 + 1 = 4. Revisa ambos ejes —plural de eje— de la gráfica anterior. Si tu gráfica no comienza en cero, resta el valor más bajo del más alto y después añade 1: el resultado será el número de unidades.
+La línea que conecta los puntos de datos se utiliza solo como una ayuda visual y ¡NO ES REAL! ¿Por qué? Porque no hemos tomado muestras en esos puntos y, por lo tanto, no tenemos datos. En consecuencia, realmente no sabemos qué sucede en esos puntos. Ahora: calcula y rotula las unidades de los dos conjuntos de datos siguientes, elige tus símbolos y traza los datos.
+Espacio de trabajo para cálculos de las gráficas y los datos de la página siguiente
+Gráficas en la página siguiente.
+
+Página 3 de 5 — Laboratorio de representación gráfica de datos.
+
+Ver la fotografía original de esta página
+Imagen 9 — Datos y cuadrículas de práctica, página 4 de 5
+Tiempo y temperatura: aire y sombra
+Hora del día (h)	Temperatura del aire (°C)	Temperatura a la sombra (°C)
+6	21	21
+7	28	23
+8	34	26
+9	36	29
+10	37.5	30
+11	39	31
+12	40	31.5
+13	40	31.5
+14	39	31
+15	38	30
+16	36.5	29
+17	35	28
+18	33	26
+Lagartijas — todos los datos en °C
+Fila	Lagartija negra	Lagartija gris	Lagartija blanca
+1	37	34.5	33.5
+2	33.5	32	31
+3	32	30.5	30
+4	31.5	30	29.5
+5	31	29.5	29
+6	31	29.5	29
+Traza estos datos a intervalos de 10 minutos.
+
+La columna «Fila» se añade aquí para identificar las seis observaciones; el original no especifica la hora inicial.
+
+¿Cómo podrías trazar estos datos para dar a la gráfica una apariencia completamente diferente?
+
+¿Por qué es importante saber esto?
+
+Anotación manuscrita: «Colores / símbolos».
+
+Gráficas de práctica.
+
+Página 4 de 5 — Laboratorio de representación gráfica de datos.
+
+Ver la fotografía original de esta página
+Imagen 10 — Cuadrículas de práctica, página 5 de 5
+La página contiene dos cuadrículas vacías para practicar. No hay datos ni rótulos adicionales dentro de ellas.
+
+Página 5 de 5 — Laboratorio de representación gráfica de datos.
+
+Ver la fotografía original de esta página
+Observaciones editoriales — separadas del texto original
+Estas observaciones no sustituyen ni forman parte de la traducción de las páginas:
+
+Diferencia entre tablas: a las 16 h, la tabla de la imagen 6 dice 38.5 °C; la tabla de la imagen 9 dice 36.5 °C. Se conserva cada valor en su página. La curva dibujada de la imagen 6 parece más próxima a 36.5 °C en ese punto, por lo que la reconstrucción presentada utiliza explícitamente la tabla de esa página y no presume cuál valor es correcto.
+Notación de chi-cuadrado: la fórmula inicial del original muestra un solo término. El cálculo posterior suma los términos de ambas categorías; la expresión general correspondiente es χ² = Σ[(O − E)²/E].
+Conclusión estadística: el original utiliza «aceptar la hipótesis nula». Una formulación más cuidadosa es «no rechazar la hipótesis nula»: no encontrar una diferencia significativa no demuestra igualdad.
+Estadístico frente a probabilidad: χ² = 1.0 debe compararse con un valor crítico de χ² —por ejemplo, 3.84 en la tabla para gl = 1 y α = 0.05—; no se compara numéricamente con 0.05. Un valor p tampoco es la probabilidad de que la hipótesis nula sea verdadera ni de que «el azar haya causado» el resultado. Describe, bajo la hipótesis nula y los supuestos de la prueba, la probabilidad de obtener un resultado al menos tan extremo como el observado.
+Datos discretos y continuos: los ejemplos de perros, gatos y personas se refieren a recuentos; los metros y grados se refieren a mediciones. La distinción corresponde a la variable medida, no al objeto por sí solo.
+Escalas de las gráficas: «máximo − mínimo + 1» cuenta posiciones enteras inclusivas cuando el paso es una unidad. No es una regla universal para seleccionar intervalos de ejes con valores decimales.
+Material legible: el título superior de la imagen 1 está parcialmente recortado y hay marcas tenues que no permiten una lectura segura. Se traduce lo legible y no se inventa el texto que falta.

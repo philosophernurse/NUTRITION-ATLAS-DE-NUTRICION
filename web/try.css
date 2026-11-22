@@ -1,0 +1,10 @@
+.guest-actions,.guest-links{display:flex;gap:.7rem;flex-wrap:wrap}
+.guest-links{padding:0;list-style:none}
+.guest-links li{margin:0}
+.guest-actions a,.guest-links a{display:block;border:1px solid #176c5b;border-radius:.55rem;padding:.6rem .85rem;background:#fff;font-weight:650}
+#guest-help-form button,#guest-journal-form button{margin:.5rem .3rem 0 0}
+#guest-date{max-width:17rem}
+.access-actions{margin:.7rem 0}
+.access-actions button{min-height:44px;margin:.2rem .35rem .2rem 0}
+.guest-actions a{min-height:44px}
+.guest-actions a:first-child{background:#176c5b;color:#fff}

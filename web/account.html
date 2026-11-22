@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Cache-Control" content="no-store"><title>Account &amp; Security · Nourish Atlas</title><link rel="stylesheet" href="/static/account.css"><link rel="stylesheet" href="/static/atlas-language.css?v=inventory-20261112">
+<script defer src="/static/atlas-addon-language.js?v=inventory-20261112"></script>
+<script defer src="/static/account.js"></script><link rel="stylesheet" href="/static/session-logout.css"><script defer src="/static/session-logout.js"></script></head>
+<body>
+<header class="header"><a class="brand" href="/">✳ NOURISH ATLAS</a><a class="back" data-lang-link data-atlas-copy="explorer" href="/#foods"><span lang="en">← Food Explorer</span><span lang="es" hidden>← Explorar alimentos</span></a><div data-atlas-language></div><button id="logoutBtn" data-atlas-copy="signOut" type="button" hidden>Log off / Cerrar sesión</button></header>
+<main class="page"><div class="eyebrow">ACCOUNT &amp; SECURITY · CUENTA Y SEGURIDAD</div>
+<h1 data-atlas-copy="recovery"><span lang="en">Account recovery</span><span lang="es" hidden>Recuperación de cuenta</span></h1>
+<p class="intro">Your personal account security tools / Herramientas de seguridad de su cuenta</p>
+<div id="loading" class="panel"><p role="status">Checking your signed-in session… / Comprobando su sesión…</p></div>
+<section id="signedOut" class="panel" hidden><h2>Sign in required / Inicie sesión</h2><p>Sign in to Nourish Atlas using your password and authenticator code, then return here to generate backup codes.</p><p>Inicie sesión con su contraseña y el código de su autenticador; luego vuelva aquí.</p><a class="action-link" href="/#foods" data-lang-link data-atlas-copy="signIn"><span lang="en">Go to sign in</span><span lang="es" hidden>Iniciar sesión</span></a></section>
+<section id="signedIn" hidden>
+<div class="panel"><h2>App resources / Recursos de la aplicación</h2>
+<a class="action-link" href="/#community">Community &amp; Teaching / Comunidad y enseñanza</a></div>
+<div class="panel identity"><h2>Signed-in account / Cuenta activa</h2><p id="accountEmail"></p><p class="fine">Only account owners can generate codes for their own account. / Solo el titular puede generar códigos de su cuenta.</p></div>
+<div class="panel"><div class="card-heading"><span class="step">01</span><h2>Generate backup codes / Generar códigos de respaldo</h2></div>
+<p>Generate ten one-time codes in case you lose access to your authenticator. Each code can sign you in once, together with your account password. Generating a new set immediately invalidates any previously generated codes.</p>
+<p>Genere diez códigos de un solo uso por si pierde su autenticador. Cada código funciona una vez junto con su contraseña. Un conjunto nuevo invalida los códigos anteriores.</p>
+<form id="codesForm" class="form"><label>Current password / Contraseña actual<input id="password" type="password" autocomplete="current-password" required maxlength="256"></label><label>Fresh six-digit authenticator code / Código nuevo de seis dígitos<input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label><button id="generateBtn" type="submit">Generate 10 backup codes / Generar 10 códigos</button></form>
+<p class="status" id="result" role="status" aria-live="polite"></p>
+<div id="codesBox" class="codesBox" hidden><strong>Save these now / Guárdelos ahora</strong><p>They will not be shown again. Store privately in a reputable password manager or another secure location. Never share codes in chat or email.</p><pre id="codes" aria-label="Your one-time recovery codes"></pre><button type="button" id="hideCodes" class="secondary">Hide codes / Ocultar códigos</button></div>
+</div>
+<div class="panel"><div class="card-heading"><span class="step">02</span><h2>Password and username / Contraseña y usuario</h2></div><p>Your email address is your Nourish Atlas username. If you forget your password, use the recovery page. Automated reset emails will be enabled only after verified mail delivery is configured.</p><a class="small-link" href="/recover">Password recovery / Recuperación de contraseña ↗</a></div>
+</section>
+<p class="footnote">Research environment / Entorno de investigación · Patient accounts remain disabled / Las cuentas de pacientes siguen desactivadas.</p>
+</main></body></html>

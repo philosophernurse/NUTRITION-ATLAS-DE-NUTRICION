@@ -1,0 +1,30 @@
+REFERENCES AND SEARCH AUDIT | 2026-10-31 | PRE-REGISTRATION CANDIDATE v0.2
+This is a web bibliographic/link audit, NOT a live execution/validation of the database queries.
+
+Verified on publisher/PubMed/Cochrane pages:
+PRIOR: Gates et al. (2022). BMJ 378:e070849. https://doi.org/10.1136/bmj-2022-070849
+PRISMA-P: Moher et al. (2015). Systematic Reviews 4:1. https://doi.org/10.1186/2046-4053-4-1
+PRISMA-S: Rethlefsen et al. (2021). Systematic Reviews 10:39. https://doi.org/10.1186/s13643-020-01542-z
+PRISMA 2020: Page et al. (2021). BMJ 372:n71. https://doi.org/10.1136/bmj.n71
+AMSTAR 2: Shea et al. (2017). BMJ 358:j4008. https://doi.org/10.1136/bmj.j4008
+PRESS: McGowan et al. (2016). J Clin Epidemiol 75:40-46. https://doi.org/10.1016/j.jclinepi.2016.01.021
+Corrected Covered Area: Pieper et al. (2014). J Clin Epidemiol 67(4):368-375. https://doi.org/10.1016/j.jclinepi.2013.11.007
+STEEP 2.0: Tolaney et al. (2021). J Clin Oncol 39(24):2720-2731. https://doi.org/10.1200/JCO.20.03613
+Cochrane Handbook: https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-v
+Cochrane RoB 2: https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-08
+Cochrane GRADE: https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-14
+Epistemonikos field-tag examples: https://stage.epistemonikos.org/en/about_us/how_to_use
+PubMed Search History and Details: https://pubmed.ncbi.nlm.nih.gov/help/
+PROSPERO: https://www.crd.york.ac.uk/prospero/home
+
+NOT VERIFIED / PENDING:
+- PubMed numeric pilot hit counts of three candidate searches (live access unavailable).
+- Exact searches in 11 database/platform interfaces; cannot claim parser acceptance.
+- PRESS peer reviewer assessment and disposition.
+- Chinese, Persian, Japanese, Korean, Russian and regional local language translation validation.
+- 20-30-review sentinel set, 95% indexed recall test and all missed-item analysis.
+- Combined deduplicated screening total and timed pilot.
+- Formal PI/method/clinical/statistical approval and protocol registration.
+
+SCREENING PLANNING (illustrative, not observed)
+At 15,000 deduplicated title/abstracts, 2 independent screeners, 45 seconds per screen, title/abstract dual-screening = 375 reviewer-hours. Full texts, translation, adjudication and RoB 2 added based on timed pilot.

@@ -1,0 +1,3545 @@
+Nutrition Operationalization — v0.3.3 operative specification and data dictionary
+Nov 2, 2026 · @PhilosopherNurse
+1. Status and scope / Estado y alcance
+Version / Versión: 0.3.3 — PROVISIONAL. Date / Fecha: November 2, 2026. This tab is the only operative text; every entity, rule, and fixture has exactly one definition here. The Revision history tab retains v0.3–v0.3.2 and their patch tables for audit only and is non-normative. / Esta pestaña es el único texto operativo; la pestaña de historial no es normativa.
+EN: Scope is the MOHIM–MIEHIP–RDE–InATA nutrition module data contract: 41 entities, 50 rules, and the fixture set that tests them. v0.2 §§1–3, 5, 5.1, 7, 9, 10 remain in force except where this tab states otherwise. Nothing here has been executed; no schema, migration, fixture run, preregistration, or external validation exists. Spanish text is an automated draft without independent bilingual review. Three behavioral decisions are closed in §5 and §9 and are marked as author-confirmable; the spec is not final until the author confirms them.
+ES: El alcance es el contrato de datos del módulo nutricional: 41 entidades, 50 reglas y las pruebas que las verifican. Siguen vigentes v0.2 §§1–3, 5, 5.1, 7, 9 y 10 salvo indicación contraria. Nada se ha ejecutado. El español es un borrador automático. Tres decisiones de comportamiento se cierran en §5 y §9 sujetas a confirmación del autor.
+2. Conventions / Convenciones
+2.1 Column codes / Códigos
+Column
+Meaning / Significado
+Type
+uuid, text, int, decimal(p,s), bool, date, timestamptz, timestamp_local, interval, enum:<name>, json, sha256, url, array<T>
+Null
+N not nullable · Y nullable; a nullable numeric means unknown, never zero / nulo = desconocido
+Key
+PK · FK→Entity.field · U · U(a,b)
+S/D
+S* stored once, immutable · S stored, mutable · D derived from stored fields plus a pinned rule version
+2.2 Enums / Enumeraciones
+Enum
+Values
+tri_status
+yes, no, unknown, not_applicable, declined
+basis_source
+self_report, clinician, record
+life_stage
+infant, child, adolescent, adult, older_adult, pregnancy, lactation
+reference_sex_category
+female, male, not_required, declined
+applicability
+required, excluded, any
+data_type
+foundation, sr_legacy, survey_fndds, branded, experimental, manual, other
+product_category
+food, beverage, supplement, mushroom_extract, herb, other
+preparation_state
+raw, cooked, dried, processed, unknown
+estimation_method
+weighed, household_measure, photo_estimate, recall, label_serving, other
+time_resolution_status
+resolved, ambiguous_unresolved, nonexistent_rejected, corrected
+completeness
+complete, partial, unknown
+contribution_status
+known, missing, incompatible, unavailable
+missing_reason
+nutrient_absent_in_source, source_version_missing, binding_missing, unit_incompatible, form_incompatible, gram_basis_missing, recipe_unresolved, retention_missing, date_ineligible, synthetic_in_production
+coverage_status
+complete, partial, unavailable
+aggregation_basis
+window_total, daily_mean
+window_kind
+local_calendar_day, rolling_24h, multi_day_calendar, custom
+window_inclusion_policy
+denominator_dates_only, all_observed_dates
+day_status
+complete, partial, unobserved, confirmed_zero_intake
+day_basis
+logger_declaration, clinician_observation, device_record
+incomplete_day_policy
+exclude, include_flagged
+retention_decision_kind
+factor, no_adjustment
+binding_reason
+initial, source_refresh, recipe_edit, rematch
+snapshot_reason
+initial, intake_correction, binding_change, timeline_change, day_assessment_change, rule_change, reference_change, approval_change
+reference_type
+RDA, AI, EAR, UL, DV, clinical_target
+selection_block_reason
+unresolved_status, basis_insufficient, concurrent_status_unspecified, no_applicable_reference, timeline_conflict, multi_stratum, basis_incompatible
+review_outcome
+reviewed, rejected
+translation_status
+draft, reviewed, rejected, stale
+translator_type
+person, automated
+ingredient_kind
+food_source, nested_recipe
+rule_family
+unit_conversion, retention, aggregation, day_assignment, reference_selection, timeline_selection, age_resolution
+run_mode
+production, validation
+evidence_family
+composition, dietary_observation, human_intervention, lab_animal_mechanism, traditional_practice, implementation_function
+disposition
+supported, unsupported, indeterminate
+validation_outcome
+pass, fail, error, not_run
+2.3 Hash domains / Dominios de hash
+Five distinct domains; a field name states its domain. Row serialization applies only to record_sha256. / Cinco dominios; la serialización de fila aplica solo a record_sha256.
+Field name
+Input bytes / Entrada
+Used on
+payload_sha256
+Raw retrieved bytes of the source document, unmodified / Bytes crudos
+FoodSourceVersion, SourcePayload
+executable_sha256
+Raw bytes of the stored executable at implementation_uri / Bytes del ejecutable
+CalculationRuleVersion
+string_sha256
+UTF-8 NFC bytes of one text value, no trailing newline / Bytes UTF-8 NFC de una cadena
+Translation.source_string_sha256
+record_sha256
+Canonical record serialization: JSON, keys sorted, UTF-8, no whitespace; excludes the row’s PK, every *_sha256 of the row itself, and all D fields; ordered arrays keep order; child rows (segments, ingredients, decisions, members, days) included as ordered arrays of their own canonical records; date↔id pairs as {date, id} objects / Serialización canónica de registro
+every *Version, Reference, VersionManifest, WindowSnapshot, AssessmentMethodVersion, IntakeBinding, Translation
+artifact_sha256
+Canonical serialization of the full contribution tree with inputs, in path order / Árbol de cálculo canónico
+CalculationArtifact
+2.4 Versioning and sealing / Versionado y sellado
+1. Entity rows (*_id) are stable identities. Version rows are immutable; supersedes_nullable points to a version of the same entity; one root per entity; at most one successor per version; no cycles. Superseded state is derived from a successor’s existence and never written on the predecessor. / Identidad estable; versiones inmutables; estado derivado.
+2. Effective-dated content lives in write-once segment rows owned by an immutable timeline version; non-overlap is enforced among segments of one version only. / Segmentos bajo una versión de línea temporal.
+3. Every superseding insert writes one Amendment in the same transaction. / Una enmienda por versión nueva.
+4. Transitive sealing: once any version is referenced by a binding, snapshot, or comparison, it and every version reachable from it are write-once; inserting, updating, or deleting a child under a sealed parent is refused. / Sellado transitivo.
+5. Only version rows and write-once children participate in calculations; a derived value not reproducible from its manifest and artifact is a defect. / Solo versiones en cálculos.
+6. Translations never carry numeric, enum, or key fields. / Sin valores en traducciones.
+3. Entities 1–20 / Entidades 1–20
+Columns: Field · Type · Null · Key · S/D · Definition (EN / ES). Entities in dependency order. / Orden de dependencia.
+E01 Profile
+Field
+Type
+Null
+Key
+S/D
+Definition
+profile_id
+uuid
+N
+PK
+S*
+Stable pseudonymous identity / Identidad seudónima
+pseudonymous_id
+text
+N
+U
+S*
+Governance-issued pseudonym; no PHI / Seudónimo sin datos identificables
+created_at
+timestamptz
+N
+—
+S*
+—
+E02 ProfileTimelineVersion
+Field
+Type
+Null
+Key
+S/D
+Definition
+timeline_version_id
+uuid
+N
+PK
+S*
+Immutable complete set of segments asserted at one instant / Conjunto completo e inmutable
+profile_id
+uuid
+N
+FK→Profile
+S*
+—
+supersedes_nullable
+uuid
+Y
+FK→ProfileTimelineVersion
+S*
+Same profile; one root; one successor / Misma cadena
+asserted_at
+timestamptz
+N
+—
+S*
+—
+asserted_by
+text
+N
+—
+S*
+—
+correction_reason
+text
+Y
+—
+S*
+Required when supersedes set / Obligatorio si corrección
+is_superseded
+bool
+N
+—
+D
+Successor exists / Existe sucesora
+record_sha256
+sha256
+N
+U(profile_id,record_sha256)
+D
+Over this row and its ordered segments / Sobre fila y segmentos
+E03 ProfileSegment (write-once child of E02)
+Field
+Type
+Null
+Key
+S/D
+Definition
+segment_id
+uuid
+N
+PK
+S*
+—
+timeline_version_id
+uuid
+N
+FK→E02; U(timeline_version_id,effective_from)
+S*
+—
+effective_from
+date
+N
+—
+S*
+Inclusive / Incluido
+effective_to
+date
+Y
+—
+S*
+Exclusive; null = open; ≤ 1 open per version / Excluido; un abierto por versión
+age_reference
+decimal(5,2)
+N
+—
+S*
+Age in years at age_as_of / Edad en age_as_of
+age_as_of
+date
+N
+—
+S*
+Anchor date for age resolution (§5.2) / Fecha ancla
+reference_sex_category
+enum:reference_sex_category
+N
+—
+S*
+—
+life_stage
+enum:life_stage
+N
+—
+S*
+Must agree with statuses (R13) / Debe concordar
+pregnancy_status
+enum:tri_status
+N
+—
+S*
+Never inferred / Nunca inferido
+lactation_status
+enum:tri_status
+N
+—
+S*
+Never inferred / Nunca inferido
+gestational_week
+int
+Y
+—
+S*
+Only when pregnancy = yes
+postpartum_month
+int
+Y
+—
+S*
+Only when lactation = yes
+status_basis
+text
+Y
+—
+S*
+Required when either status = not_applicable / Obligatorio si not_applicable
+basis_source
+enum:basis_source
+Y
+—
+S*
+Required with status_basis; governs §5.1 / Rige la tabla de aplicabilidad
+reference_set_version_id
+uuid
+N
+FK→E26
+S*
+—
+patient_goals
+json
+Y
+—
+S*
+—
+language
+text (BCP 47)
+N
+—
+S*
+—
+status_unresolved
+bool
+N
+—
+D
+Either status ∈ {unknown, declined}
+E04 Hypothesis
+Field
+Type
+Null
+Key
+S/D
+Definition
+hypothesis_id
+uuid
+N
+PK
+S*
+One MOHIM directional hypothesis / Hipótesis direccional
+statement
+text
+N
+—
+S*
+—
+pathway_type
+text
+N
+—
+S*
+structural, relational, functional, agentic
+alternatives
+text
+N
+—
+S*
+—
+boundaries
+text
+N
+—
+S*
+—
+registered_at
+timestamptz
+N
+—
+S*
+—
+supersedes_nullable
+uuid
+Y
+FK→Hypothesis
+S*
+—
+E05 Nutrient (immutable catalog)
+Field
+Type
+Null
+Key
+S/D
+Definition
+nutrient_id
+uuid
+N
+PK
+S*
+Immutable semantic identity; any change is a new row / Identidad inmutable
+supersedes_nullable
+uuid
+Y
+FK→Nutrient
+S*
+Prior semantics / Semántica anterior
+usda_nutrient_number
+text
+Y
+U
+S*
+—
+name_en
+text
+N
+—
+S*
+—
+canonical_unit
+text
+N
+—
+S*
+Unit of all comparisons / Unidad canónica
+nutrient_form
+text
+N
+U(name_en,nutrient_form,supersedes_nullable)
+S*
+Mass or activity form / Forma
+equivalence_system
+text
+Y
+—
+S*
+Named system for activity forms / Sistema de equivalencia
+record_sha256
+sha256
+N
+—
+D
+—
+E06 ConversionMapping
+Typed, versioned mappings between nutrient forms; applied only by the pinned unit_conversion rule. / Mapeos tipados entre formas; aplicados solo por la regla fijada.
+Field
+Type
+Null
+Key
+S/D
+Definition
+mapping_id
+uuid
+N
+PK
+S*
+—
+supersedes_nullable
+uuid
+Y
+FK→ConversionMapping
+S*
+—
+from_nutrient_id
+uuid
+N
+FK→Nutrient; U(from_nutrient_id,to_nutrient_id,supersedes_nullable)
+S*
+Source form / Forma origen
+to_nutrient_id
+uuid
+N
+FK→Nutrient
+S*
+Target form / Forma destino
+factor
+decimal(14,8)
+N
+—
+S*
+Multiply from-amount (in from canonical_unit) to get to-amount / Factor
+applicability_conditions
+json
+N
+—
+S*
+Machine-checkable preconditions (e.g. source form, population); empty = unconditional / Precondiciones
+is_bioactivity
+bool
+N
+—
+S*
+True when the mapping is an equivalence, not a mass conversion; must be true to cross equivalence systems / Equivalencia, no masa
+source
+text
+N
+—
+S*
+—
+license
+text
+N
+—
+S*
+—
+reviewed_by
+text
+N
+—
+S*
+—
+reviewed_at
+timestamptz
+N
+—
+S*
+—
+record_sha256
+sha256
+N
+—
+D
+—
+E07 FoodSource
+Field
+Type
+Null
+Key
+S/D
+Definition
+food_source_id
+uuid
+N
+PK
+S*
+—
+product_category
+enum:product_category
+N
+—
+S*
+Never mixed / Nunca mezclada
+created_at
+timestamptz
+N
+—
+S*
+—
+E08 FoodSourceVersion
+Field
+Type
+Null
+Key
+S/D
+Definition
+food_source_version_id
+uuid
+N
+PK
+S*
+—
+food_source_id
+uuid
+N
+FK→E07
+S*
+—
+supersedes_nullable
+uuid
+Y
+FK→E08
+S*
+—
+payload_sha256
+sha256
+N
+FK→E09; U(food_source_id,payload_sha256)
+S*
+Raw payload hash (domain: payload) / Hash de bytes crudos
+fdc_id
+int
+Y
+—
+S*
+—
+name_original
+text
+N
+—
+S*
+Verbatim / Textual
+data_type
+enum:data_type
+N
+—
+S*
+—
+preparation_state
+enum:preparation_state
+N
+—
+S*
+—
+preparation_detail
+text
+Y
+—
+S*
+—
+brand
+text
+Y
+—
+S*
+—
+species
+text
+Y
+—
+S*
+—
+concentration
+text
+Y
+—
+S*
+—
+basis_quantity
+decimal(10,3)
+N
+—
+S*
+—
+basis_unit
+text
+N
+—
+S*
+g required for gram-dependent conversion / g obligatorio
+retrieved_at
+timestamptz
+N
+—
+S*
+—
+record_sha256
+sha256
+N
+—
+D
+Canonical record (domain: record) / Registro canónico
+E09 SourcePayload
+Field
+Type
+Null
+Key
+S/D
+Definition
+payload_sha256
+sha256
+N
+PK
+S*
+Content address of raw bytes / Dirección por contenido
+media_type
+text
+N
+—
+S*
+—
+byte_length
+int
+N
+—
+S*
+—
+storage_uri
+url
+N
+—
+S*
+Authoritative copy inside the governed boundary; retrievable / Copia autoritativa
+provenance_url
+url
+Y
+—
+S*
+External origin; never used for retrieval / Solo procedencia
+retrieved_at
+timestamptz
+N
+—
+S*
+—
+E10 NutrientSource
+Field
+Type
+Null
+Key
+S/D
+Definition
+nutrient_source_id
+uuid
+N
+PK
+S*
+—
+food_source_id
+uuid
+N
+FK→E07; U(food_source_id,nutrient_id)
+S*
+—
+nutrient_id
+uuid
+N
+FK→E05
+S*
+—
+E11 NutrientSourceVersion
+Field
+Type
+Null
+Key
+S/D
+Definition
+nutrient_source_version_id
+uuid
+N
+PK
+S*
+—
+nutrient_source_id
+uuid
+N
+FK→E10
+S*
+—
+food_source_version_id
+uuid
+N
+FK→E08; U(nutrient_source_id,food_source_version_id)
+S*
+—
+supersedes_nullable
+uuid
+Y
+FK→E11
+S*
+—
+amount
+decimal(14,6)
+Y
+—
+S*
+Null = not reported / Nulo = no informado
+unit
+text
+N
+—
+S*
+As reported / Informada
+nutrient_form
+text
+N
+—
+S*
+As reported; mapped via E06 or incompatible / Informada
+derivation
+text
+Y
+—
+S*
+—
+uncertainty
+json
+Y
+—
+S*
+—
+is_verified_zero
+bool
+N
+—
+S*
+True only when source explicitly reports 0 / Solo si la fuente informa 0
+record_sha256
+sha256
+N
+—
+D
+—
+E12 Recipe
+Field
+Type
+Null
+Key
+S/D
+Definition
+recipe_id
+uuid
+N
+PK
+S*
+—
+profile_id
+uuid
+Y
+FK→E01
+S*
+Null = shared / Nulo = compartida
+E13 RecipeVersion
+Field
+Type
+Null
+Key
+S/D
+Definition
+recipe_version_id
+uuid
+N
+PK
+S*
+—
+recipe_id
+uuid
+N
+FK→E12
+S*
+—
+supersedes_nullable
+uuid
+Y
+FK→E13
+S*
+—
+name_original
+text
+N
+—
+S*
+—
+finished_edible_yield_g
+decimal(10,2)
+N
+—
+S*
+Per batch; > 0 / Por lote
+yield_method
+enum:estimation_method
+N
+—
+S*
+—
+nesting_depth
+int
+N
+—
+D
+≤ 8
+sealed
+bool
+N
+—
+D
+Referenced by any binding, directly or transitively / Citada
+record_sha256
+sha256
+N
+U(recipe_id,record_sha256)
+D
+Over row, ingredients, decisions / Fila e hijos
+created_at
+timestamptz
+N
+—
+S*
+—
+E14 RecipeIngredient (write-once child of E13)
+Field
+Type
+Null
+Key
+S/D
+Definition
+recipe_ingredient_id
+uuid
+N
+PK
+S*
+—
+recipe_version_id
+uuid
+N
+FK→E13; U(recipe_version_id,ordinal)
+S*
+—
+ordinal
+int
+N
+—
+S*
+—
+ingredient_kind
+enum:ingredient_kind
+N
+—
+S*
+XOR selector
+food_source_version_id
+uuid
+Y
+FK→E08
+S*
+Iff food_source
+nested_recipe_version_id
+uuid
+Y
+FK→E13
+S*
+Iff nested_recipe; acyclic
+input_grams
+decimal(10,2)
+N
+—
+S*
+Per batch, edible / Por lote
+input_state
+enum:preparation_state
+N
+—
+S*
+—
+E15 RetentionDecision (write-once child of E14)
+Field
+Type
+Null
+Key
+S/D
+Definition
+retention_decision_id
+uuid
+N
+PK
+S*
+—
+recipe_ingredient_id
+uuid
+N
+FK→E14; U(recipe_ingredient_id,nutrient_id)
+S*
+—
+nutrient_id
+uuid
+N
+FK→E05
+S*
+—
+decision_kind
+enum:retention_decision_kind
+N
+—
+S*
+factor: sourced measured/estimated retention, 0–1 inclusive (1.0000 = measured full retention); no_adjustment: documented decision to apply none / Factor (incluye 1.0000 medido) o sin ajuste
+factor
+decimal(6,4)
+Y
+—
+S*
+Required iff factor; 0 ≤ f ≤ 1
+reason
+text
+Y
+—
+S*
+Required iff no_adjustment
+source
+text
+N
+—
+S*
+—
+license
+text
+N
+—
+S*
+—
+reuse_rights_verified_at
+timestamptz
+Y
+—
+S*
+Null ⇒ unusable in production (R41)
+synthetic
+bool
+N
+—
+S*
+True ⇒ never usable in production (R42) / Nunca en producción
+assumption_note
+text
+Y
+—
+S*
+—
+E16 Intake
+Field
+Type
+Null
+Key
+S/D
+Definition
+intake_id
+uuid
+N
+PK
+S*
+—
+profile_id
+uuid
+N
+FK→E01
+S*
+—
+created_at
+timestamptz
+N
+—
+S*
+—
+E17 IntakeVersion
+Field
+Type
+Null
+Key
+S/D
+Definition
+intake_version_id
+uuid
+N
+PK
+S*
+—
+intake_id
+uuid
+N
+FK→E16
+S*
+—
+supersedes_nullable
+uuid
+Y
+FK→E17
+S*
+—
+observed_at_utc
+timestamptz
+Y
+—
+D
+Null until resolved/corrected
+original_local_datetime
+timestamp_local
+N
+—
+S*
+—
+original_utc_offset
+interval
+Y
+—
+S*
+Required on an ambiguous hour / Obligatorio en hora ambigua
+original_timezone
+text
+N
+—
+S*
+IANA
+time_resolution_status
+enum:time_resolution_status
+N
+—
+D
+—
+entered_food_source_version_id
+uuid
+Y
+FK→E08
+S*
+As matched at entry; calculation uses E18 / Al ingresar
+entered_recipe_version_id
+uuid
+Y
+FK→E13
+S*
+XOR with food
+grams_consumed
+decimal(10,2)
+N
+—
+S*
+Edible grams / Gramos comestibles
+batch_multiplier
+decimal(6,3)
+N
+—
+S*
+Batches prepared; default 1; stock-fraction check only (R39) / Solo existencias
+estimation_method
+enum:estimation_method
+N
+—
+S*
+—
+product_category
+enum:product_category
+N
+—
+D
+—
+completeness
+enum:completeness
+N
+—
+S*
+—
+correction_reason
+text
+Y
+—
+S*
+Required when supersedes set
+record_sha256
+sha256
+N
+U(intake_id,record_sha256)
+D
+—
+E18 IntakeBinding
+Field
+Type
+Null
+Key
+S/D
+Definition
+binding_id
+uuid
+N
+PK
+S*
+—
+intake_version_id
+uuid
+N
+FK→E17
+S*
+—
+supersedes_nullable
+uuid
+Y
+FK→E18
+S*
+Same intake_version_id
+food_source_version_id
+uuid
+Y
+FK→E08
+S*
+XOR
+recipe_version_id
+uuid
+Y
+FK→E13
+S*
+XOR
+binding_reason
+enum:binding_reason
+N
+—
+S*
+—
+bound_by
+text
+N
+—
+S*
+—
+bound_at
+timestamptz
+N
+—
+S*
+—
+record_sha256
+sha256
+N
+U(intake_version_id,record_sha256)
+D
+—
+E19 CalculationRuleVersion
+Field
+Type
+Null
+Key
+S/D
+Definition
+rule_version_id
+uuid
+N
+PK
+S*
+—
+rule_family
+enum:rule_family
+N
+U(rule_family,version_label)
+S*
+—
+version_label
+text
+N
+—
+S*
+Semantic version
+supersedes_nullable
+uuid
+Y
+FK→E19
+S*
+—
+specification
+text
+N
+—
+S*
+Human-readable rule / Texto de la regla
+implementation_uri
+url
+N
+—
+S*
+Executable retained inside the governed boundary / Ejecutable retenido
+executable_sha256
+sha256
+N
+—
+S*
+Hash of the executable bytes (domain: executable) / Hash del ejecutable
+reviewed_by
+text
+N
+—
+S*
+—
+reviewed_at
+timestamptz
+N
+—
+S*
+—
+record_sha256
+sha256
+N
+—
+D
+—
+E20 DayAssessment
+Field
+Type
+Null
+Key
+S/D
+Definition
+day_assessment_id
+uuid
+N
+PK
+S*
+—
+profile_id
+uuid
+N
+FK→E01
+S*
+—
+local_date
+date
+N
+—
+S*
+—
+logging_timezone
+text
+N
+—
+S*
+IANA; defines the assessed interval; part of chain identity / Define el intervalo
+status
+enum:day_status
+N
+—
+S*
+confirmed_zero_intake = declarant confirms nothing consumed on that interval (§5.3) / Cero confirmado
+declarant
+text
+N
+—
+S*
+—
+declarant_role
+text
+N
+—
+S*
+logger, clinician, device
+assessed_at
+timestamptz
+N
+—
+S*
+—
+basis
+enum:day_basis
+N
+—
+S*
+—
+note
+text
+Y
+—
+S*
+—
+supersedes_nullable
+uuid
+Y
+FK→E20
+S*
+Same (profile_id, local_date, logging_timezone)
+4. Entities 21–41 / Entidades 21–41
+E21 ObservationWindow
+Field
+Type
+Null
+Key
+S/D
+Definition
+window_id
+uuid
+N
+PK
+S*
+—
+profile_id
+uuid
+N
+FK→E01
+S*
+—
+window_kind
+enum:window_kind
+N
+—
+S*
+—
+analysis_timezone
+text
+N
+—
+S*
+IANA; never changed by travel / Nunca cambia por viaje
+start_local
+timestamp_local
+N
+—
+S*
+Inclusive
+end_local
+timestamp_local
+N
+—
+S*
+Exclusive
+start_utc
+timestamptz
+N
+—
+D
+Under manifest tzdata_version
+end_utc
+timestamptz
+N
+—
+D
+—
+duration_hours
+decimal(8,4)
+N
+—
+D
+23/24/25 for one local day
+expected_dates
+array<date>
+N
+—
+D
+—
+incomplete_day_policy
+enum:incomplete_day_policy
+N
+—
+S*
+—
+window_inclusion_policy
+enum:window_inclusion_policy
+N
+—
+S*
+Governs in_window_total (R42) / Rige el total de ventana
+day_assignment_rule_version_id
+uuid
+N
+FK→E19
+S*
+—
+E22 WindowSnapshot
+Field
+Type
+Null
+Key
+S/D
+Definition
+snapshot_id
+uuid
+N
+PK
+S*
+—
+window_id
+uuid
+N
+FK→E21
+S*
+—
+supersedes_nullable
+uuid
+Y
+FK→E22
+S*
+—
+manifest_id
+uuid
+N
+FK→E25
+S*
+Shared; not unique / Compartible
+frozen_at
+timestamptz
+N
+—
+S*
+—
+snapshot_reason
+enum:snapshot_reason
+N
+—
+S*
+—
+member_count
+int
+N
+—
+D
+—
+observed_date_count
+int
+N
+—
+D
+Distinct assigned dates with ≥ 1 member
+complete_date_count
+int
+N
+—
+D
+—
+partial_date_count
+int
+N
+—
+D
+—
+confirmed_zero_date_count
+int
+N
+—
+D
+—
+unobserved_date_count
+int
+N
+—
+D
+—
+denominator_dates
+array<date>
+N
+—
+D
+complete ∪ confirmed_zero ∪ (partial iff include_flagged); never unobserved
+stratum_count
+int
+N
+—
+D
+Distinct (segment, age stratum) across eligible members (§5.4) / Estratos
+record_sha256
+sha256
+N
+U(window_id,record_sha256)
+D
+Over members, days, manifest_id
+E23 WindowSnapshotMember (write-once child of E22)
+Field
+Type
+Null
+Key
+S/D
+Definition
+member_id
+uuid
+N
+PK
+S*
+Addressable key / Clave direccionable
+snapshot_id
+uuid
+N
+FK→E22; U(snapshot_id,intake_version_id)
+S*
+—
+intake_version_id
+uuid
+N
+FK→E17
+S*
+One version per intake_id per snapshot
+binding_id
+uuid
+N
+FK→E18
+S*
+Current at frozen_at
+profile_segment_id
+uuid
+Y
+FK→E03
+D
+Pinned timeline’s segment containing assigned_local_date; null ⇒ timeline_conflict
+resolved_age
+decimal(6,3)
+Y
+—
+D
+Age on assigned_local_date per §5.2
+assigned_local_date
+date
+N
+—
+D
+—
+in_daily_mean
+bool
+N
+—
+D
+assigned_local_date ∈ denominator_dates
+in_window_total
+bool
+N
+—
+D
+Per window_inclusion_policy
+E24 WindowSnapshotDay (write-once child of E22)
+Field
+Type
+Null
+Key
+S/D
+Definition
+snapshot_day_id
+uuid
+N
+PK
+S*
+—
+snapshot_id
+uuid
+N
+FK→E22; U(snapshot_id,local_date)
+S*
+—
+local_date
+date
+N
+—
+S*
+In analysis_timezone
+day_start_utc
+timestamptz
+N
+—
+D
+—
+day_end_utc
+timestamptz
+N
+—
+D
+Exclusive
+day_assessment_id
+uuid
+Y
+FK→E20
+S*
+Pinned only when interval_match
+interval_match
+bool
+N
+—
+D
+Assessment interval under logging_timezone equals [day_start_utc, day_end_utc)
+status
+enum:day_status
+N
+—
+D
+Assessment status when matched, else unobserved
+in_denominator
+bool
+N
+—
+D
+—
+E25 VersionManifest
+Field
+Type
+Null
+Key
+S/D
+Definition
+manifest_id
+uuid
+N
+PK
+S*
+—
+timeline_as_of
+timestamptz
+N
+—
+S*
+—
+tzdata_version
+text
+N
+—
+S*
+IANA release
+run_mode
+enum:run_mode
+N
+—
+S*
+production or validation (R41, R42)
+profile_timeline_version_id
+uuid
+N
+FK→E02
+S*
+—
+binding_ids
+array<uuid>
+N
+—
+S*
+Ordered by member
+food_source_version_ids
+array<uuid>
+N
+—
+D
+Transitive closure
+nutrient_source_version_ids
+array<uuid>
+N
+—
+D
+—
+recipe_version_ids
+array<uuid>
+N
+—
+D
+—
+retention_decision_ids
+array<uuid>
+N
+—
+D
+—
+conversion_mapping_ids
+array<uuid>
+N
+—
+D
+Mappings reachable for nutrients in scope
+day_assessments
+json
+N
+—
+S*
+Ordered [{date, day_assessment_id or null}]
+reference_set_version_id
+uuid
+N
+FK→E26
+S*
+—
+rule_version_ids
+array<uuid>
+N
+—
+S*
+Exactly one per rule_family (seven)
+assessment_method_approval_id
+uuid
+Y
+FK→E30
+S*
+—
+stratified_rule_version_id
+uuid
+Y
+FK→E19
+S*
+Declared stratified calculation for multi-stratum windows (§5.4); null ⇒ blocked
+record_sha256
+sha256
+N
+U
+D
+Canonical record; equal hash ⇒ same row reused
+E26 ReferenceSetVersion
+Field
+Type
+Null
+Key
+S/D
+Definition
+reference_set_version_id
+uuid
+N
+PK
+S*
+—
+reference_set_id
+uuid
+N
+—
+S*
+Series identity
+supersedes_nullable
+uuid
+Y
+FK→E26
+S*
+—
+name
+text
+N
+U(reference_set_id,publication_version)
+S*
+—
+publisher
+text
+N
+—
+S*
+—
+publication_version
+text
+N
+—
+S*
+—
+source_url
+url
+N
+—
+S*
+—
+is_clinical_set
+bool
+N
+—
+S*
+Only clinical_target rows, and vice versa
+reviewer
+text
+N
+—
+S*
+—
+reviewed_at
+timestamptz
+N
+—
+S*
+—
+record_sha256
+sha256
+N
+U
+D
+Over all child Reference rows
+E27 Reference (write-once child of E26)
+Field
+Type
+Null
+Key
+S/D
+Definition
+reference_id
+uuid
+N
+PK
+S*
+—
+reference_set_version_id
+uuid
+N
+FK→E26
+S*
+—
+nutrient_id
+uuid
+N
+FK→E05
+S*
+—
+reference_type
+enum:reference_type
+N
+—
+S*
+—
+value
+decimal(14,6)
+N
+—
+S*
+—
+unit
+text
+N
+—
+S*
+Convertible to canonical_unit
+life_stage
+enum:life_stage
+N
+—
+S*
+—
+reference_sex_category
+enum:reference_sex_category
+N
+—
+S*
+—
+age_min
+decimal(5,2)
+N
+—
+S*
+Inclusive, years
+age_max
+decimal(5,2)
+N
+—
+S*
+Exclusive, years
+pregnancy_applicability
+enum:applicability
+N
+—
+S*
+§5.1
+lactation_applicability
+enum:applicability
+N
+—
+S*
+§5.1
+applicable_sources
+text
+Y
+—
+S*
+UL scope
+applicable_forms
+text
+Y
+—
+S*
+—
+clinical_indication
+text
+Y
+—
+S*
+Iff clinical_target
+clinical_reviewer
+text
+Y
+—
+S*
+Iff clinical_target
+clinical_profile_id
+uuid
+Y
+FK→E01
+S*
+Iff clinical_target
+effective_from
+date
+N
+—
+S*
+—
+effective_to
+date
+Y
+—
+S*
+—
+record_sha256
+sha256
+N
+—
+D
+—
+Uniqueness: general U(reference_set_version_id, nutrient_id, reference_type, life_stage, reference_sex_category, age_min, pregnancy_applicability, lactation_applicability); clinical U(clinical_profile_id, nutrient_id, reference_type, effective_from).
+E28 AssessmentMethod
+Field
+Type
+Null
+Key
+S/D
+Definition
+assessment_method_id
+uuid
+N
+PK
+S*
+Stable identity / Identidad
+name
+text
+N
+U
+S*
+—
+current_approval_outcome
+enum:review_outcome
+Y
+—
+D
+From latest E30 on the latest E29
+E29 AssessmentMethodVersion (immutable specification)
+Field
+Type
+Null
+Key
+S/D
+Definition
+method_version_id
+uuid
+N
+PK
+S*
+—
+assessment_method_id
+uuid
+N
+FK→E28
+S*
+—
+supersedes_nullable
+uuid
+Y
+FK→E29
+S*
+A change is a new version / Cambio = versión nueva
+version_label
+text
+N
+U(assessment_method_id,version_label)
+S*
+—
+population_scope
+text
+N
+—
+S*
+individual or group
+nutrient_scope
+array<uuid>
+N
+—
+S*
+—
+source
+text
+N
+—
+S*
+—
+usual_intake_method
+text
+N
+—
+S*
+—
+min_observed_days
+int
+N
+—
+S*
+—
+within_person_variability_method
+text
+N
+—
+S*
+—
+requirement_uncertainty_method
+text
+N
+—
+S*
+—
+assumptions
+text
+N
+—
+S*
+—
+applicability_checks
+json
+N
+—
+S*
+—
+uncertainty_output
+text
+N
+—
+S*
+—
+record_sha256
+sha256
+N
+—
+D
+Specification fields only; no review state / Solo especificación
+E30 AssessmentMethodApproval
+Field
+Type
+Null
+Key
+S/D
+Definition
+approval_id
+uuid
+N
+PK
+S*
+—
+method_version_id
+uuid
+N
+FK→E29
+S*
+Approves one immutable version
+outcome
+enum:review_outcome
+N
+—
+S*
+—
+reviewer
+text
+N
+—
+S*
+—
+reviewed_at
+timestamptz
+N
+—
+S*
+—
+supersedes_nullable
+uuid
+Y
+FK→E30
+S*
+Same method_version_id
+E31 Comparison
+Field
+Type
+Null
+Key
+S/D
+Definition
+comparison_id
+uuid
+N
+PK
+S*
+—
+snapshot_id
+uuid
+N
+FK→E22; U(snapshot_id,nutrient_id,aggregation_basis,reference_id)
+S*
+—
+nutrient_id
+uuid
+N
+FK→E05
+S*
+—
+aggregation_basis
+enum:aggregation_basis
+N
+—
+S*
+—
+eligible_member_ids
+array<uuid>
+N
+—
+D
+E23.member_id with in_daily_mean (daily_mean) or in_window_total (window_total); each must belong to snapshot_id
+selected_profile_segment_id
+uuid
+Y
+FK→E03
+D
+Null when multi_stratum or timeline_conflict
+selected_age_stratum
+json
+Y
+—
+D
+{age_min, age_max} of the matched reference; null when blocked
+expected_contribution_count
+int
+N
+—
+D
+Leaves across eligible members
+known_contribution_count
+int
+N
+—
+D
+—
+known_total
+decimal(14,6)
+Y
+—
+D
+Σ known amounts; 0 when all eligible dates are confirmed_zero and no contributions exist (§5.3); null when no known value and no confirmed-zero basis
+denominator_date_count
+int
+Y
+—
+D
+daily_mean only
+daily_mean
+decimal(14,6)
+Y
+—
+D
+known_total ÷ denominator_date_count; null on 0
+coverage_status
+enum:coverage_status
+N
+—
+D
+§5.3 definition
+missing_item_count
+int
+N
+—
+D
+—
+missing_contribution_ids
+array<uuid>
+N
+—
+D
+—
+reference_id
+uuid
+Y
+FK→E27
+D
+Null when blocked
+selection_block_reason
+enum:selection_block_reason
+Y
+—
+D
+—
+reference_percent
+decimal(8,3)
+Y
+—
+D
+Only when coverage complete, reference set, basis compatible
+partial_subtotal_ratio
+decimal(8,3)
+Y
+—
+D
+Never implies adequacy or absence of excess
+adequacy_inference
+json
+Y
+—
+D
+Null unless manifest approval outcome = reviewed and method applicable
+calculation_artifact_id
+uuid
+N
+FK→E34
+D
+—
+interpretation
+text
+N
+—
+D
+Canonical token
+E32 ComparisonContribution
+Field
+Type
+Null
+Key
+S/D
+Definition
+contribution_id
+uuid
+N
+PK
+S*
+—
+comparison_id
+uuid
+N
+FK→E31
+S*
+—
+member_id
+uuid
+N
+FK→E23
+D
+Must be in eligible_member_ids
+binding_id
+uuid
+N
+FK→E18
+D
+= member’s binding
+ingredient_path
+array<uuid>
+N
+U(comparison_id,member_id,ingredient_path)
+D
+E14 ids from binding root; empty for simple food
+food_source_version_id
+uuid
+Y
+FK→E08
+D
+Leaf
+nutrient_source_version_id
+uuid
+Y
+FK→E11
+D
+—
+conversion_mapping_id
+uuid
+Y
+FK→E06
+D
+When a form mapping was applied
+leaf_grams
+decimal(10,3)
+N
+—
+D
+After per-batch share scaling (R39)
+retention_steps_applied
+int
+N
+—
+D
+—
+cumulative_retention
+decimal(8,6)
+N
+—
+D
+Π factor_applied
+amount
+decimal(14,6)
+Y
+—
+D
+Canonical unit
+status
+enum:contribution_status
+N
+—
+D
+—
+missing_reason
+enum:missing_reason
+Y
+—
+D
+Iff status ≠ known
+conversion_rule_version_id
+uuid
+N
+FK→E19
+D
+—
+retention_rule_version_id
+uuid
+Y
+FK→E19
+D
+—
+E33 ContributionRetentionStep (write-once child of E32)
+Field
+Type
+Null
+Key
+S/D
+Definition
+step_id
+uuid
+N
+PK
+S*
+—
+contribution_id
+uuid
+N
+FK→E32; U(contribution_id,step_ordinal)
+D
+—
+step_ordinal
+int
+N
+—
+D
+1 = outermost
+recipe_version_id
+uuid
+N
+FK→E13
+D
+—
+recipe_ingredient_id
+uuid
+N
+FK→E14
+D
+—
+retention_decision_id
+uuid
+N
+FK→E15
+D
+Never null
+concentration_share
+decimal(10,6)
+N
+—
+D
+w_k ÷ Y_k per batch
+leaf_grams_through
+decimal(10,3)
+N
+—
+D
+—
+amount_before
+decimal(14,6)
+N
+—
+D
+Canonical unit
+factor_applied
+decimal(6,4)
+N
+—
+D
+Decision factor, or 1 for no_adjustment
+amount_after
+decimal(14,6)
+N
+—
+D
+—
+E34 CalculationArtifact
+Field
+Type
+Null
+Key
+S/D
+Definition
+calculation_artifact_id
+uuid
+N
+PK
+S*
+—
+comparison_id
+uuid
+N
+FK→E31; U
+D
+—
+manifest_id
+uuid
+N
+FK→E25
+D
+—
+serialized_tree
+json
+N
+—
+D
+—
+artifact_sha256
+sha256
+N
+U
+D
+Domain: artifact
+executable_sha256
+sha256
+N
+—
+D
+Engine that produced it
+produced_at
+timestamptz
+N
+—
+D
+—
+E35 Translation
+Field
+Type
+Null
+Key
+S/D
+Definition
+translation_id
+uuid
+N
+PK
+S*
+—
+entity_name
+text
+N
+U(entity_name,entity_id,field_key,target_language,source_string_sha256,translated_at)
+S*
+—
+entity_id
+uuid
+N
+—
+S*
+—
+field_key
+text
+N
+—
+S*
+Text columns only
+source_language
+text
+N
+—
+S*
+—
+target_language
+text
+N
+—
+S*
+—
+source_string
+text
+N
+—
+S*
+—
+source_string_sha256
+sha256
+N
+—
+D
+Domain: string
+translated_string
+text
+N
+—
+S*
+—
+translator_type
+enum:translator_type
+N
+—
+S*
+—
+translator_id
+text
+N
+—
+S*
+—
+tool_model_version
+text
+Y
+—
+S*
+Iff automated
+translated_at
+timestamptz
+N
+—
+S*
+—
+status
+enum:translation_status
+N
+—
+D
+stale when live source hash differs
+reviewer_id
+text
+Y
+—
+S
+—
+reviewed_at
+timestamptz
+Y
+—
+S
+—
+supersedes_nullable
+uuid
+Y
+FK→E35
+S*
+—
+safety_relevant
+bool
+N
+—
+S*
+—
+record_sha256
+sha256
+N
+—
+D
+—
+E36 Intervention
+Field
+Type
+Null
+Key
+S/D
+Definition
+intervention_id
+uuid
+N
+PK
+S*
+—
+hypothesis_id
+uuid
+N
+FK→E04
+S*
+—
+supersedes_nullable
+uuid
+Y
+FK→E36
+S*
+—
+components
+json
+N
+—
+S*
+[{binding_id or recipe_version_id or food_source_version_id, grams, frequency}]
+dose
+text
+N
+—
+S*
+—
+duration_days
+int
+N
+—
+S*
+—
+adherence_definition
+text
+N
+—
+S*
+—
+co_interventions
+json
+Y
+—
+S*
+—
+authorization_ref
+text
+N
+—
+S*
+—
+record_sha256
+sha256
+N
+—
+D
+—
+E37 Outcome
+Field
+Type
+Null
+Key
+S/D
+Definition
+endpoint_id
+uuid
+N
+PK
+S*
+—
+hypothesis_id
+uuid
+N
+FK→E04
+S*
+—
+definition
+text
+N
+—
+S*
+—
+unit
+text
+N
+—
+S*
+—
+denominator
+int
+N
+—
+S*
+—
+timepoint
+date
+N
+—
+S*
+—
+procedure
+text
+N
+—
+S*
+—
+assessor
+text
+N
+—
+S*
+—
+missingness
+text
+N
+—
+S*
+—
+baseline_link
+uuid
+Y
+FK→E37
+S*
+—
+value
+decimal(14,6)
+Y
+—
+S*
+Null = unmeasured
+E38 Evidence
+Field
+Type
+Null
+Key
+S/D
+Definition
+record_id
+uuid
+N
+PK
+S*
+—
+hypothesis_id
+uuid
+N
+FK→E04
+S*
+—
+supersedes_nullable
+uuid
+Y
+FK→E38
+S*
+—
+date_logged
+date
+N
+—
+S*
+—
+evidence_family
+enum:evidence_family
+N
+—
+S*
+—
+claim
+text
+N
+—
+S*
+—
+source
+text
+N
+—
+S*
+—
+population
+text
+N
+—
+S*
+—
+design
+text
+N
+—
+S*
+—
+counterevidence
+text
+Y
+—
+S*
+—
+limitations
+text
+N
+—
+S*
+—
+competing_explanations
+text
+N
+—
+S*
+—
+falsification_threshold
+text
+N
+—
+S*
+—
+disposition
+enum:disposition
+N
+—
+S*
+—
+next_test
+text
+Y
+—
+S*
+—
+record_sha256
+sha256
+N
+—
+D
+—
+E39 Amendment
+Field
+Type
+Null
+Key
+S/D
+Definition
+event_id
+uuid
+N
+PK
+S*
+—
+actor
+text
+N
+—
+S*
+—
+timestamp
+timestamptz
+N
+—
+S*
+—
+reason
+text
+N
+—
+S*
+—
+entity_name
+text
+N
+—
+S*
+—
+previous_record_id
+uuid
+N
+—
+S*
+—
+replacement_record_id
+uuid
+N
+U
+S*
+—
+E40 ValidationRun
+Field
+Type
+Null
+Key
+S/D
+Definition
+run_id
+uuid
+N
+PK
+S*
+—
+spec_version
+text
+N
+—
+S*
+e.g. 0.3.3
+schema_sha256
+sha256
+N
+—
+S*
+Domain: executable (schema DDL bytes)
+executable_sha256
+sha256
+N
+—
+S*
+Engine
+tzdata_version
+text
+N
+—
+S*
+—
+run_at
+timestamptz
+N
+—
+S*
+—
+runner
+text
+N
+—
+S*
+—
+E41 ValidationResult
+Field
+Type
+Null
+Key
+S/D
+Definition
+result_id
+uuid
+N
+PK
+S*
+—
+run_id
+uuid
+N
+FK→E40; U(run_id,fixture_id)
+S*
+—
+fixture_id
+text
+N
+—
+S*
+—
+rule_ids
+array<text>
+N
+—
+S*
+—
+outcome
+enum:validation_outcome
+N
+—
+S*
+—
+expected
+json
+N
+—
+S*
+—
+observed
+json
+Y
+—
+S*
+—
+detail
+text
+Y
+—
+S*
+—
+5. Selection semantics / Semántica de selección
+These four decisions are closed in this revision and marked author-confirmable: the spec is not final until the author confirms or amends them. / Cuatro decisiones cerradas, sujetas a confirmación del autor.
+5.1 Applicability truth table (author-confirmable) / Tabla de aplicabilidad
+A Reference row is a candidate for a member only when both its pregnancy and lactation applicabilities are satisfied by the member’s segment statuses under this table. / Una referencia es candidata solo si ambas aplicabilidades se satisfacen.
+Segment status / Estado
+vs required
+vs excluded
+vs any
+yes
+satisfies
+fails
+satisfies
+no
+fails
+satisfies
+satisfies
+not_applicable, basis_source ∈ {clinician, record}
+fails
+satisfies
+satisfies
+not_applicable, basis_source = self_report
+fails
+fails → block basis_insufficient if any candidate differs by this status
+satisfies
+unknown or declined
+fails
+fails → block unresolved_status if any candidate differs by this status
+satisfies
+Blocking applies per nutrient: if every candidate reference for the nutrient is any on that status, selection proceeds; if candidates differ (some required/excluded), selection is blocked with the stated reason. yes on both pregnancy and lactation requires a row satisfying both; none ⇒ concurrent_status_unspecified. / El bloqueo es por nutriente; si todas las candidatas son any, se selecciona; si difieren, se bloquea.
+5.2 Age resolution (author-confirmable) / Resolución de edad
+resolved_age(d) = age_reference + (d − age_as_of) ÷ 365.25 in years, computed per member on assigned_local_date by the pinned age_resolution rule. Reference age strata use age_min ≤ resolved_age < age_max. A window whose eligible members fall in more than one age stratum, or more than one segment, is a multi-stratum window (§5.4). No date of birth is stored. / Edad resuelta por fecha de miembro; sin fecha de nacimiento.
+5.3 Confirmed zero intake (author-confirmable) / Cero confirmado
+A confirmed_zero_intake DayAssessment establishes nutrient zero for every nutrient on that day interval, not merely denominator eligibility. Consequences: the date enters denominator_dates; any member assigned to it is refused zero_day_conflict; a Comparison whose eligible dates are all confirmed-zero has known_total = 0, coverage_status = complete, expected_contribution_count = 0; a daily mean of 0 is reportable. coverage_status is therefore defined over eligible dates and contributions together: complete when every eligible date is complete or confirmed_zero_intake and every contribution is known; partial when at least one known value or confirmed-zero date exists but something is unresolved or a partial date is included; unavailable when the eligible set is empty or nothing is known. / El cero confirmado establece cero nutricional; una ventana solo de ceros confirmados es completa con total 0.
+5.4 Multi-stratum windows (author-confirmable) / Ventanas con varios estratos
+A snapshot may span profile segments and age strata; composition totals and daily means remain available. A personalized comparison (reference_id, reference_percent, adequacy_inference) requires either one stratum across all eligible members, or a declared stratified_rule_version_id in the manifest that specifies how per-date reference values are combined; otherwise reference_id is null with multi_stratum. The former split_required behavior is withdrawn. / La instantánea puede abarcar segmentos; la comparación personalizada exige un estrato o una regla estratificada declarada.
+6. Relationships and invariants / Relaciones e invariantes
+Parent → Child
+Cardinality
+Constraint
+E01 → E02
+1 → 1..*
+Linear chain; superseded derived
+E02 → E03
+1 → 1..*
+Write-once; non-overlapping; ≤ 1 open
+E04 → E36, E37, E38
+1 → 0..* each
+—
+E05 → E05
+0..1 → 0..1
+Immutable rows; change = new row
+E05 → E06 (from, to)
+1 → 0..*
+is_bioactivity required across equivalence systems
+E07 → E08
+1 → 1..*
+payload_sha256 unique per food; E09 row must exist
+E08 → E09
+1 → 1
+By payload hash
+E07 → E10 → E11
+1 → 0..* → 1..*
+One E11 per E08
+E12 → E13
+1 → 1..*
+—
+E13 → E14
+1 → 1..*
+Write-once when sealed; XOR; acyclic; depth ≤ 8
+E14 → E15
+1 → 0..*
+U(ingredient, nutrient); write-once when sealed
+E16 → E17
+1 → 1..*
+Linear; correction_reason after first
+E17 → E18
+1 → 1..*
+Linear; initial binding in same transaction; XOR target
+E01 → E20
+1 → 0..*
+Chain per (profile, local_date, logging_timezone)
+E01 → E21 → E22
+1 → 0..* → 1..*
+Linear snapshot chain
+E25 → E22
+1 → 0..*
+Shared manifest; record_sha256 unique
+E22 → E23
+1 → 0..*
+member_id PK; U(snapshot, intake_version); one version per intake_id; zero allowed
+E22 → E24
+1 → 1..*
+One per expected date
+E24 → E20
+1 → 0..1
+Pinned iff interval_match
+E23 → E18
+1 → 1
+Current binding at frozen_at
+E23 → E03
+1 → 0..1
+Null ⇒ timeline_conflict
+E25 → E02
+1 → 1
+—
+E25 → E19
+1 → 7
+One per rule_family (+ optional stratified rule)
+E25 → E30
+1 → 0..1
+Approval of one immutable E29
+E26 → E27
+1 → 1..*
+Write-once; uniqueness per E27 note
+E27 → E01
+0..1 → 1
+Iff clinical_target
+E28 → E29 → E30
+1 → 1..* → 0..*
+Method change = new E29; approval per E29
+E22 → E31
+1 → 0..*
+U(snapshot, nutrient, basis, reference)
+E31 → E23 (eligible)
+1 → 0..*
+Via eligible_member_ids; every id must belong to the same snapshot (R48)
+E31 → E32
+1 → 0..*
+member_id ∈ eligible_member_ids
+E32 → E33
+1 → 0..*
+One step per declaring level; never null decision
+E31 → E34
+1 → 1
+—
+any row → E35
+1 → 0..*
+Text columns only
+any version → E39
+1 → 1
+—
+E40 → E41
+1 → 1..*
+U(run, fixture)
+Invariants / Invariantes
+1. Reference selection follows §5.1–5.4; reference_id null carries a selection_block_reason.
+2. reference_percent requires daily_mean against a daily reference; else basis_incompatible.
+3. Snapshots are immutable; any upstream change yields a superseding snapshot with its reason.
+4. Translations never hold numeric, enum, or key fields.
+5. amount = 0 in E11 only with is_verified_zero.
+6. Version chains: same entity, one root, one successor, no cycles; superseded state derived.
+7. Transitive sealing per §2.4.4.
+8. Every E08 has an E09; every E19 has a retrievable executable; every E31 has an E34.
+9. Contribution binding and path agree with the member’s binding tree.
+10. Numerator and denominator share dates per basis (R42).
+11. Empty eligible set ⇒ unavailable; zero denominator ⇒ daily_mean null; no division executed.
+12. Day intervals must match (R43); a date string alone never qualifies.
+13. Production (run_mode = production) rejects any reachable E15 with synthetic = true or reuse_rights_verified_at null (R41, R42).
+14. Hash fields are computed in their declared domain only (§2.3).
+7. Rules R01–R50 / Reglas
+Renumbered and consolidated; the VR numbering of earlier revisions is retired. Each rule is machine-checkable at the stated time and linked to fixtures in §8. / Renumeradas; cada regla verificable y vinculada a pruebas.
+Rule
+Check
+When
+Fixtures
+R01
+Calculations (E23, E25, E31–E34) reference version rows or write-once children only; an FK to an identity row is refused
+insert
+V01
+R02
+A version whose record_sha256 equals its predecessor’s is refused
+insert
+V02
+R03
+A superseding insert without an E39 Amendment in the same transaction is refused
+insert
+V03
+R04
+Version-chain integrity: same entity, one root, one successor, no cycles; superseded state derived from successor
+insert
+V04, P07
+R05
+Transitive sealing (§2.4.4): child insert/update/delete under a sealed parent refused
+insert
+V05, V06
+R06
+E14 has exactly one of food_source_version_id / nested_recipe_version_id; acyclic; depth ≤ 8
+insert
+R01
+R07
+finished_edible_yield_g > 0; stock fraction grams_consumed ÷ (Y₁ × m₁) ≤ 1 else yield_exceeded
+insert
+R02
+R08
+Nutrient scaling at every level uses w_k ÷ Y_k per batch; batch_multiplier never enters scaling
+snapshot
+R04, R02
+R09
+Every relevant (ingredient, nutrient) stage on a path has exactly one E15; absent ⇒ contribution missing retention_missing; one step per declaring level
+snapshot
+R05, R03
+R10
+factor_applied = E15.factor when decision_kind = factor (1.0000 allowed when sourced); = 1 when no_adjustment
+snapshot
+R06
+R11
+basis_unit ≠ g blocks gram-dependent conversion: gram_basis_missing
+snapshot
+C01
+R12
+Form or unit not mapped by E06 to canonical_unit ⇒ incompatible; crossing equivalence systems requires is_bioactivity = true
+snapshot
+C02, L02
+R13
+life_stage ∈ {pregnancy, lactation} requires matching status = yes; conflict refused
+insert
+P01
+R14
+Snapshots may span segments and age strata; personalized comparison requires one stratum or stratified_rule_version_id else multi_stratum (§5.4)
+snapshot
+P08, A01
+R15
+adequacy_inference non-null only when manifest E30.outcome = reviewed for the pinned E29, population_scope matches, nutrient in scope, complete_date_count ≥ min_observed_days
+snapshot
+E01, X02
+R16
+Ambiguous local hour with null offset ⇒ ambiguous_unresolved, excluded from snapshots; nonexistent local time ⇒ insert refused
+insert
+T02
+R17
+Membership: start_utc ≤ observed_at_utc < end_utc; assigned_local_date by pinned day-assignment rule
+snapshot
+T01, T02
+R18
+observed_date_count counts distinct assigned dates, not rows
+snapshot
+T01
+R19
+denominator_dates per E22 definition; unobserved never included
+snapshot
+T03, D01
+R20
+A snapshot’s members, days, totals, and record_sha256 are identical on re-read after any later change elsewhere
+re-read
+T04a–f
+R21
+Translation status = stale when live string hash ≠ source_string_sha256; release blocked while any safety_relevant translation is not reviewed
+read, release
+L01
+R22
+EN/ES views render identical canonical tokens, numbers, units, statuses from one E31 row
+render
+L02
+R23
+Segments of one E02 do not overlap; ≤ 1 open; a correction is a whole new E02; predecessor never written
+insert
+P03, P04
+R24
+E32.binding_id = member’s binding; ingredient_path resolves through that binding’s tree; else binding_mismatch
+snapshot
+B01
+R25
+A new E08/E13 never alters an E17; it may create an E18 with reason source_refresh/recipe_edit
+insert
+B02, T04d, T04e
+R26
+Exactly one E24 per expected date; status from pinned assessment or unobserved
+snapshot
+D01
+R27
+A member assigned to a confirmed_zero_intake date ⇒ zero_day_conflict
+snapshot
+D02
+R28
+known_total = Σ known amounts; = 0 when eligible dates are all confirmed-zero and no contributions; null when nothing known and no confirmed-zero basis (§5.3)
+snapshot
+M01, M02, W01
+R29
+coverage_status per §5.3 over eligible dates and contributions together
+snapshot
+M01, M02, W01, W02
+R30
+reference_percent null unless coverage complete, reference_id set, basis compatible
+snapshot
+M01, T03
+R31
+Applicability per §5.1 truth table; block reasons unresolved_status, basis_insufficient, concurrent_status_unspecified
+snapshot
+P01, P02, P05, P09
+R32
+not_applicable requires status_basis and basis_source; basis never derived from sex
+insert
+P02
+R33
+Clinical target uniqueness; is_clinical_set sets hold only clinical rows
+insert
+P06
+R34
+manifest record_sha256 over canonical content (§2.3); equal hash ⇒ same E25 row reused by many snapshots
+insert
+S01
+R35
+Hash domains: payload/executable/string/record/artifact computed only from their declared inputs; a domain mix is a defect
+insert, read
+H02
+R36
+Empty eligible set ⇒ unavailable; denominator_date_count = 0 ⇒ daily_mean null; no division
+snapshot
+W01
+R37
+tzdata_version required; E09 exists for every E08 in closure; E34 exists before an E31 is readable
+snapshot, read
+X01
+R38
+E36, E37, E38.hypothesis_id → E04
+insert
+H01
+R39
+Stock fraction computed with m₁ only at the top level; shares below use per-batch concentration
+snapshot
+R04
+R40
+AssessmentMethod change = new E29; E30 approves one E29; record_sha256 of E29 excludes review state
+insert
+X02
+R41
+run_mode = production refuses any reachable E15 with reuse_rights_verified_at null
+snapshot
+R07
+R42
+run_mode = production refuses any reachable E15 with synthetic = true, regardless of licensing; validation runs accept them
+snapshot
+R07
+R43
+E24 pins an E20 only when its interval under logging_timezone equals [day_start_utc, day_end_utc) under manifest tzdata_version
+snapshot
+D04
+R44
+daily_mean contributions only from in_daily_mean members; window_total only from in_window_total; else date_ineligible
+snapshot
+D03
+R45
+E35 uniqueness includes translated_at; correction chains via supersedes
+insert
+L03
+R46
+E19.implementation_uri and E09.storage_uri resolve inside the governed boundary; provenance_url never used for retrieval
+insert
+X01
+R47
+E06 mapping applied only when applicability_conditions pass; result recorded in E32.conversion_mapping_id
+snapshot
+C03
+R48
+Every id in E31.eligible_member_ids is an E23.member_id with the same snapshot_id; every E32.member_id ∈ eligible_member_ids
+insert
+B03
+R49
+resolved_age per §5.2; reference stratum age_min ≤ resolved_age < age_max; threshold crossing inside a window ⇒ multi-stratum
+snapshot
+A01
+R50
+Every required field declared in §3–§4 exists in the schema; a rule or fixture referencing an undeclared field fails schema generation
+generate
+—
+8. Fixtures / Pruebas
+One authoritative definition per ID; earlier ✱ variants are retired. All specified, none executed; results belong in E41, never E38. Synthetic values only. / Una definición por identificador; nada ejecutado; valores sintéticos.
+ID
+Given → required result
+Rules
+M01
+Item A: X = 30 mg, Y = null; B: X = null, Y = 5 mg → X known_total 30, Y 5; both partial; missing_contribution_ids name B/X and A/Y; reference_percent null
+R28–R30
+M02
+All X null → known_total null, unavailable. One item with is_verified_zero as the only X → 0, complete. Recipe leaf lacking an E15 → missing, retention_missing, path retained
+R09, R28, R29
+C01
+basis_unit = serving → gram_basis_missing
+R11
+C02
+Nutrient form with no E06 mapping to canonical form → incompatible; mapping across equivalence systems with is_bioactivity = false → refused
+R12
+C03
+Mapping with applicability_conditions failing for the source → not applied, contribution incompatible; passing → applied, conversion_mapping_id set
+R47
+E01
+One day, no reviewed approval → adequacy_inference null; group analysis without usual-intake method → null; reviewed approval of pinned E29 with complete_date_count ≥ min_observed_days → uncertainty-qualified result only
+R15
+P01
+pregnancy unknown; candidates differ (required vs excluded) → reference_id null, unresolved_status; intake insert succeeds. All candidates any → selection proceeds. life_stage = pregnancy with status no → refused
+R13, R31
+P02
+not_applicable with null basis → refused. not_applicable + basis + basis_source = clinician → satisfies excluded. not_applicable + self_report with differing candidates → basis_insufficient; with all-any candidates → proceeds
+R31, R32
+P03
+TV1 = S1 [2026-09-01, open). Snapshot X1 pins TV1. Insert TV2 ⊃ {S2 [2026-09-01, 2026-10-20), S3 [2026-10-20, open)} superseding TV1; TV1.is_superseded derives true, no write to TV1/S1. X1 re-read resolves S1. New snapshot pins TV2; member dated 2026-10-25 → S3
+R23, R04
+P04
+TV3 with overlapping segments → refused segment_overlap; two open segments → refused
+R23
+P05
+pregnancy yes, lactation yes: a (required, any) row applies; only (required, excluded) and (excluded, required) → concurrent_status_unspecified
+R31
+P06
+Duplicate clinical target (profile, nutrient, type, effective_from) → refused; clinical row in a general set → refused
+R33
+P07
+Two successors of TV2 → second refused; supersedes to another profile’s version → refused
+R04
+P08
+Window spans S2/S3 with different reference strata; no stratified rule → totals and daily_mean available; reference_id null, multi_stratum. With stratified_rule_version_id declared → per-date references combined by that rule; reference_id reported as the rule’s output stratum
+R14
+P09
+declined behaves exactly as unknown under §5.1
+R31
+A01
+Segment age_reference 50.9 at age_as_of 2026-10-01; strata [31,51) and [51,71). Window 2026-10-20 → 2026-12-10. Members on 2026-10-25 → resolved_age 50.966, stratum [31,51); on 2026-12-05 → 51.078, stratum [51,71) → multi_stratum unless stratified rule; each member’s resolved_age stored
+R49, R14
+T01
+Event at start_utc included; at end_utc excluded; two meals one date → observed_date_count 1
+R17, R18
+T02
+America/Los_Angeles 2026-11-01 → 25 h, one date; 2026-03-08 → 23 h. 01:30 on 2026-11-01 null offset → ambiguous_unresolved; 02:30 on 2026-03-08 → refused
+R16, R17
+T03
+Two complete days 30 and 50 mg → window_total 80; daily_mean 40, denominator 2; vs daily 60 mg → 66.7 % on daily_mean; window_total row has reference_percent null
+R30, R19
+T04a
+Later intake entered in another timezone → frozen snapshot unchanged
+R20
+T04b
+Display language change → snapshot and E31 unchanged
+R20, R22
+T04c
+Member intake corrected 150 → 120 g → original snapshot byte-identical; new snapshot supersedes, reason intake_correction, new intake_version_id, E39 written
+R03, R20
+T04d
+E08 F1 refreshed to F2 (new payload_sha256) → E17 unchanged; new E18 (source_refresh) supersedes; new snapshot (binding_change) lists F2; old manifest unchanged
+R25, R20
+T04e
+E13 R1 edited to R2 (R1 sealed, untouched) → new E18 (recipe_edit); new snapshot; paths re-resolve through R2
+R25, R05
+T04f
+New E02 timeline version inserted → original snapshot unchanged; new snapshot pins the new version (timeline_change); members resolve new segments; no split
+R20, R14
+L01
+Source string edited → translation stale; missing translator_id or translated_at → refused; predecessor readable
+R21
+L02
+EN/ES for one E31 show identical known_total, coverage_status, reference_type, disposition; AI and EAR tokens never swap
+R22, R12
+L03
+Unchanged source; corrected translation with later translated_at and supersedes → accepted; identical translated_at → refused
+R45
+V01
+E32 citing food_source_id instead of food_source_version_id → refused
+R01
+V02
+Second E08 with identical record_sha256 → refused
+R02
+V03
+Superseding E17 without E39 → refused; with E39 → accepted, correction_reason required
+R03
+V04
+Cross-entity supersedes, second root, two successors, cycle → each refused
+R04
+V05
+E15 inserted under sealed E13 → refused; before sealing → accepted
+R05
+V06
+Outer recipe bound, inner not directly bound: E15 under inner → refused (transitive). Update E05.canonical_unit on a referenced nutrient → refused; new nutrient_id with supersedes → accepted
+R05
+B01
+E32 citing a binding other than the member’s → binding_mismatch; path outside the binding’s tree → refused
+R24
+B02
+As T04d: I1 record_sha256 identical before and after; b2 (I1 → F2) supersedes b1; old snapshot cites b1
+R25
+B03
+eligible_member_ids containing a member_id from another snapshot → refused; E32 with member_id not in eligible_member_ids → refused
+R48
+D01
+3 expected dates: d1 complete, d2 confirmed_zero_intake, d3 none → statuses complete/confirmed_zero/unobserved; denominator_date_count 2
+R19, R26
+D02
+Member assigned to d2 → zero_day_conflict. Two meals on d1 with no E20 → d1 unobserved, excluded from denominator
+R26, R27
+D03
+d1 complete (30 mg), d3 unobserved (50 mg member). daily_mean: eligible = d1; known_total 30, denominator 1, mean 30. window_total: denominator_dates_only → 30; all_observed_dates → 80, labeled. d3 contribution in the daily_mean E31 → date_ineligible
+R44
+D04
+E20 for 2026-11-01 in Asia/Tokyo vs window day in America/Los_Angeles (25 h) → interval_match false, unobserved despite equal date string; reassessment in America/Los_Angeles → pinned
+R43
+R01
+A nests B nests A → cycle refused; depth 9 → refused; both references set → refused
+R06
+R02
+Y 400 g, m 1, consumed 100 g → stock fraction 0.25, accepted. 500 g, m 1 → yield_exceeded. 500 g, m 2 → stock fraction 0.625, accepted; scaling uses 500 × (w ÷ 400). Yield null → refused
+R07, R08
+R03
+Outer O: Y 800 g, 1 batch, ingredient 400 g of inner N, E15 factor 0.90 for X. Inner N: Y 500 g, ingredient 200 g of F (X = 10 mg/100 g), E15 factor 0.80. Intake 200 g of O. Steps: O share 400/800 = 0.5 → N grams 100; N share 200/500 = 0.4 → F grams 40; amount_before 4.00 mg → ×0.90 = 3.60 → ×0.80 = 2.88 mg. Applying 0.80 again at O → refused
+R08, R09
+R04
+Y 400 g, ingredient 100 g of F (10 mg/100 g), no_adjustment. Consumed 100 g, m 1 → leaf 25 g → 2.5 mg. Same 100 g, m 2 → 25 g → 2.5 mg, identical. 500 g, m 2 → leaf 125 g → 12.5 mg
+R08, R39
+R05
+R03 with N’s (F, X) E15 absent → missing, retention_missing, no step. With no_adjustment at N (reason, source) → steps 0.90, 1.00; 3.60 mg
+R09, R10
+R06
+E15 decision_kind factor, factor 1.0000, source “measured full retention” → step factor_applied 1.0000, recorded as factor (distinct from no_adjustment)
+R10
+R07
+Manifest run_mode production: reachable E15 with synthetic = true and reuse_rights_verified_at set → refused synthetic_in_production; synthetic = false, rights null → refused; run_mode validation → both accepted
+R41, R42
+S01
+Two windows with identical pinned content → identical record_sha256; second snapshot reuses E25 row. day_assessments order differs → different hash. Serialization including manifest_id or own hash → mismatch, refused
+R34
+W01
+Window, 0 members, 0 denominator dates → unavailable, known_total null, daily_mean null. 0 members, 2 confirmed_zero dates → known_total 0, coverage complete, daily_mean 0, denominator 2 (§5.3)
+R28, R29, R36
+W02
+1 confirmed_zero date + 1 complete date with known 30 mg → known_total 30, complete, daily_mean 15
+R29
+X01
+Manifest without tzdata_version → refused. E08 without E09 → snapshot refused. E31 read before E34 exists → refused. storage_uri outside boundary → refused
+R37, R46
+X02
+E29 v1 approved; new E29 v2 inserted (v1 untouched) → snapshots pinning v1’s approval reproduce unchanged; a manifest pinning v2 without an E30 for v2 → adequacy_inference null; after approval of v2 → non-null
+R40, R15
+H01
+E36 with hypothesis_id not in E04 → refused; valid → accepted; two E38 rows sharing one hypothesis_id → accepted
+R38
+H02
+E08.payload_sha256 ≠ sha256 of E09 bytes → refused; E19.executable_sha256 ≠ sha256 of bytes at implementation_uri → refused; E35.source_string_sha256 computed over non-NFC bytes → mismatch
+R35
+9. Open decisions, amendment, provenance / Decisiones abiertas, enmienda y procedencia
+Open decisions (author-confirmable) / Decisiones abiertas. The specification is PROVISIONAL and not ready for schema generation until the author confirms or amends each of these; the text above records the proposed disposition so that confirmation is a yes/no per row. / Provisional hasta confirmar cada fila.
+#
+Decision
+Proposed disposition in this tab
+Status
+1
+not_applicable vs excluded
+Satisfies excluded only with basis_source ∈ {clinician, record}; self_report blocks when candidates differ (§5.1)
+Pending author
+2
+Confirmed-zero semantics
+Establishes nutrient zero for all nutrients on that day; all-zero windows are complete with total 0 (§5.3)
+Pending author
+3
+Multi-stratum windows
+Snapshot permitted; composition available; personalized comparison needs one stratum or a declared stratified rule; split_required withdrawn (§5.4)
+Pending author
+4
+Age resolution
+age_reference + (d − age_as_of) ÷ 365.25 per member date; no DOB stored (§5.2)
+Pending author
+5
+Stratified calculation rule content
+Not specified; only its pin point (E25.stratified_rule_version_id) exists. Define before any multi-stratum personalized comparison is enabled
+Open
+v0.3.3 amendment / Enmienda v0.3.3. Revision dated November 2, 2026. Consolidates v0.3–v0.3.2 into one operative tab; the prior tab is retained as non-normative history. Resolves the eight audit findings on v0.3.2: declared-but-missing fields added (E19.implementation_uri, E05.supersedes_nullable, E21.window_inclusion_policy) and ConversionMapping defined (E06); split_required withdrawn in favor of §5.4 and R14; five hash domains defined (§2.3) and FoodSourceVersion split into payload_sha256 + record_sha256; E23.member_id added with R48 integrity; AssessmentMethod split into immutable E29 versions approved by E30, X02 rewritten; applicability truth table (§5.1); sourced factor 1.0000 permitted and distinguished from no_adjustment (R10, R06); synthetic retention barred from production independently of licensing (R42, R07); confirmed-zero and age semantics decided (§5.2–5.3, A01, W01, W02). Rule and fixture numbering reset (R01–R50; one definition per fixture ID). Entity count 41. / Consolida v0.3–v0.3.2; resuelve los ocho hallazgos; renumera reglas y pruebas; 41 entidades.
+Readiness / Preparación. No schema, migration, fixture run, preregistration, or validation has been executed. Human bilingual review pending; all Spanish text would carry translator_type = automated, status draft. Schema generation starts only after the five rows above are confirmed or amended by the author. / Nada ejecutado; revisión bilingüe pendiente; esquema solo tras confirmar las cinco filas.
+Sequence / Secuencia.
+1. Author confirms or amends decisions 1–5.
+2. Generate schema from §3–§4 with R01–R50 as constraints or triggers; R50 gate must pass.
+3. Encode §8 fixtures; record results as E41 rows under an E40 run with run_mode = validation.
+4. Implementation and the v0.2 §9 preregistered comparison, drafted before the first participant record.
+Sources / Fuentes. v0.1 and v0.2 specifications supplied in this conversation; three audit exchanges (v0.3, v0.3.1–v0.3.2, v0.3.3). External references [1]–[5] carried from v0.2 §10 without renewed verification on November 2, 2026; no new external source consulted. / Especificaciones v0.1 y v0.2 y tres intercambios de auditoría; referencias externas sin nueva verificación.

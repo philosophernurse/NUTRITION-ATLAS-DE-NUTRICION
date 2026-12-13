@@ -14,3 +14,7 @@ install_intake_energy_route(app)
 from mohim.public_access import install_public_access
 
 install_public_access(app)
+
+from mohim.nutrient_guidance import install_nutrient_guidance
+
+install_nutrient_guidance(app)

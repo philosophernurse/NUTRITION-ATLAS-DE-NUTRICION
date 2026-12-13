@@ -373,3 +373,6 @@ $('researchFoodShortcuts')?.addEventListener('click', event => {
   $('query').focus();
   $('searchForm').requestSubmit();
 });
+
+// Nutrient gaps and similar foods (adapted from Nutri-ATLAS); kept in its own file.
+document.head.append(Object.assign(document.createElement('script'), {src: '/static/nutrient-guidance.js?v=1', defer: true}));

@@ -1,0 +1,1 @@
+document.getElementById("lang").addEventListener("click",()=>{const b=document.body;const v=b.dataset.lang==="en"?"es":"en";b.dataset.lang=v;document.documentElement.lang=v;document.getElementById("lang").textContent=v==="en"?"ES":"EN";});

@@ -302,6 +302,17 @@ const researchFoodEvidence = [
     source_url: 'https://pubmed.ncbi.nlm.nih.gov/25866155/',
     citation: 'Dai et al. J Am Coll Nutr. 2015;34:478–487. PMID 25866155.',
   },
+  {
+    id: 'INFL-AICR-2026',
+    topic: {en: 'Anti-inflammatory eating pattern (AICR dietitian guidance)', es: 'Patrón de alimentación antiinflamatorio (guía de dietistas de AICR)'},
+    claim: {
+      en: 'AICR dietitians describe an overall plant-rich pattern: vegetables, fruit, legumes, whole grains, nuts and seeds, fatty fish, extra-virgin olive oil, herbs and spices, coffee and tea. They advise limiting sugary drinks, refined grains, fast food, processed meat and alcohol. This is a consumer article built on dietitian interviews; it cites no individual studies and does not grade evidence. It notes that research on whole dietary patterns is stronger than research on single foods or nutrients.',
+      es: 'Dietistas de AICR describen un patrón general rico en plantas: verduras, frutas, leguminosas, granos integrales, frutos secos y semillas, pescado graso, aceite de oliva extra virgen, hierbas y especias, café y té. Recomiendan limitar bebidas azucaradas, granos refinados, comida rápida, carnes procesadas y alcohol. Es un artículo de divulgación basado en entrevistas con dietistas; no cita estudios individuales ni gradúa la evidencia. Señala que la investigación sobre patrones alimentarios completos es más sólida que la de alimentos o nutrientes aislados.',
+    },
+    state: {en: 'Secondary guidance · organization blog, not primary evidence', es: 'Guía secundaria · blog institucional, no evidencia primaria'},
+    source_url: 'https://www.aicr.org/resources/blog/anti-inflammatory-foods-what-dietitians-recommend/',
+    citation: 'Rosenbloom, C. (2026, November 16). Anti-inflammatory foods: What dietitians recommend. American Institute for Cancer Research.',
+  },
 ];
 
 async function loadEvidence(){

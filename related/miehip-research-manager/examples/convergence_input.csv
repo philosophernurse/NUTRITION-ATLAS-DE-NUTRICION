@@ -1,0 +1,4 @@
+participant_code,dimension,qs,qcs,mw,crs,tension_flag
+P-001,MD-1,0.90,0.86,0.80,0.75,0
+P-001,MD-2,0.62,0.55,0.70,0.60,1
+P-001,MD-3,0.30,0.25,0.40,0.35,1

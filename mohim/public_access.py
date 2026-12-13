@@ -120,7 +120,7 @@ def install_public_access(app):
             return response_identity(account, login, max(0, int((as_utc(login.expires_at) - utc()).total_seconds())))
         reference = limit(session, request, "public_guest_created", 30, 24)
         account = Account(
-            email=secrets.token_hex(24) + GUEST_SUFFIX, role="researcher",
+            email=secrets.token_hex(24) + GUEST_SUFFIX, role="guest",
             password_hash=password_hash(secrets.token_urlsafe(40)),
             mfa_secret_encrypted=encrypt_secret(new_totp_secret(), settings.mfa_encryption_key),
         )
@@ -198,11 +198,12 @@ def install_public_access(app):
             for login in session.scalars(select(LoginSession).where(LoginSession.account_id == account.id)):
                 login.revoked_at = utc()
             account.email = payload["email"]
+            account.role = "member"
             account.password_hash = payload["password_hash"]
             account.mfa_secret_encrypted = encrypt_secret(payload["secret"], settings.mfa_encryption_key)
             account.last_totp_counter = counter
         else:
-            account = Account(email=payload["email"], role="researcher",
+            account = Account(email=payload["email"], role="member",
                               password_hash=payload["password_hash"],
                               mfa_secret_encrypted=encrypt_secret(payload["secret"], settings.mfa_encryption_key),
                               last_totp_counter=counter)

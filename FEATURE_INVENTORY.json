@@ -4,42 +4,229 @@
   "classification": "Review candidate; not production verified or clinically validated",
   "authority": "This register distinguishes recovered implementation from specifications. Generated Markdown and in-app inventory derive only from this file. The original submitted candidate remains archived unchanged.",
   "source": "Application recovered from the current production deployment, not from GitHub main. The source-baseline manifest records hashes of all 119 recovered files. Existing README.md, LICENSE and research assets are preserved.",
-  "validation": "Local deterministic checks are not live USDA, PostgreSQL, security, clinical or native-speaker certification. No feature is declared production validated.",
+  "validation": "Local deterministic checks are not live USDA, PostgreSQL, security, clinical or native-speaker certification. No feature is declared production validated. Consolidation audit 2026-12-12 added local PostgreSQL 16 migration and headless-browser smoke checks; still not live or clinical certification.",
   "licensing": "Existing Apache-2.0 LICENSE remains unchanged. Original content and third-party assets require an ownership and rights review before a release or redistribution. This inventory neither revokes existing Apache permissions nor asserts exclusive rights over third-party content.",
   "features": [
-    {"name":"USDA search, sync and snapshots","status":"implemented; live integration unverified","code":["mohim/usda.py","mohim/main.py","web/app.js"],"gate":"Private server-side FDC key, precise real record IDs, live response checks, snapshot reuse/history and provenance acceptance tests."},
-    {"name":"Meal journal, dates, grams and nutrient totals","status":"implemented; local checks required","code":["web/guest-journal.js","web/app.js","mohim/main.py","mohim/intake_energy.py"],"gate":"Test guest and account persistence separately, date validation, portion scaling, zero versus missing, mixed units and absent energy. Guest local copies are editable, not immutable server records."},
-    {"name":"Daily DRI/RDI and food history","status":"partially implemented / specified","code":["mohim/main.py","web/framework-core.js"],"gate":"Snapshot history endpoint exists. Individualized DRI comparison remains specified: obtain versioned DRI metadata and assumptions; do not infer requirements from totals."},
-    {"name":"Aguas frescas, horchata, atoles, verdolagas and botanicals","status":"reference content present; scientifically unverified","code":["web/recipes.json","web/recipes.js","RECIPES.md"],"gate":"Verify ingredient records, recipe arithmetic, bilingual safety wording and exact source links."},
-    {"name":"BP Today/Trend/Review/Learn, DASH and exercise","status":"reference/prototype content; clinical workflows unverified","code":["web/framework-core.js","web/exercise-evidence.html"],"gate":"Clinical guardrails, longitudinal accuracy and evidence review required; no patient-specific advice."},
-    {"name":"Inflammation pathways and early/late signs","status":"research specification; related content unverified","code":["web/framework-document.html","web/microbiome-immunity-cancer-poster.html"],"gate":"Evidence grading, organ/context and timing caveats. Content presence does not establish the requested feature."},
-    {"name":"Breast cancer, mushrooms and food/exercise evidence","status":"research content present; not clinically validated","code":["web/breast-cancer-evidence.html","web/breast-cancer-umbrella.html","web/breast-cancer-review-v0.2-amendment-ledger.txt"],"gate":"APA 7 source audit, quality and counterevidence; preserve original versions and null/contradictory findings."},
-    {"name":"Chinese Medicine / Ayurveda crosswalk","status":"specified; not validated","code":[],"gate":"Qualified traditional-terminology review; no untested equivalences or medical recommendations."},
-    {"name":"Evidence ledger, DOI, APA 7 and MOHIM RDE","status":"partial implementation; governance contract blocked","code":["mohim/models.py","mohim/main.py","web/research-schema.json","seed/research_public.json"],"gate":"Require verified URLs/DOIs for scientific claims, append-only provenance and falsification tests. Current governance reports full v0.3.3 contract/decisions unavailable; v0.3.4 proposal only."},
-    {"name":"Community programs, social integration and QR","status":"community reference UI present; integrations unverified","code":["web/community.html","web/community.js"],"gate":"Privacy, consent, authorization, platform-specific acceptance and QR destination checks."},
-    {"name":"Optional signup, guests and researcher roles","status":"implemented access paths; threat-model decision unresolved","code":["mohim/public_access.py","mohim/invitations.py","mohim/recovery.py","web/guest-journal.js"],"gate":"Decide public/account boundaries; validate MFA, role isolation, recovery, CSRF, data retention and transfer. No patient-data use."},
-    {"name":"Multilingual navigation","status":"implemented navigation; provisional translations","code":["web/atlas-addon-language.js","web/atlas-ui.js"],"gate":"EN/ES functional acceptance before expanding medical translations. Native-speaker, keyboard, screen-reader and RTL review required; untranslated content stays English."},
-    {"name":"Offline and production release","status":"deployment source recovered; offline behavior unverified","code":["web/nourish-guest-sw.js","web/nourish.webmanifest","vercel.json","app.py"],"gate":"Canonical review branch must be reviewed/merged before becoming authoritative production source. Verify PostgreSQL migrations, health, offline cache and release rollback. Do not change production during this review."},
-    {"name":"Copyright and licensing","status":"unresolved release gate","code":["LICENSE"],"gate":"Obtain rights/ownership review before release or relicensing. Preserve Apache-2.0 and existing notices; prior copyright PR is not proof of merged or cleared rights."}
+    {
+      "name": "USDA search, sync and snapshots",
+      "status": "implemented; live integration unverified [Audit 2026-12-12: synthetic-fixture API check and 13 pytest cases pass; live USDA still unverified; public accounts capped and cache-first — see guest row]",
+      "code": [
+        "mohim/usda.py",
+        "mohim/main.py",
+        "web/app.js"
+      ],
+      "gate": "Private server-side FDC key, precise real record IDs, live response checks, snapshot reuse/history and provenance acceptance tests."
+    },
+    {
+      "name": "Meal journal, dates, grams and nutrient totals",
+      "status": "implemented; local checks required [Audit 2026-12-12: guest-journal and API fixture checks pass (zero vs missing, portions, invalid dates)]",
+      "code": [
+        "web/guest-journal.js",
+        "web/app.js",
+        "mohim/main.py",
+        "mohim/intake_energy.py"
+      ],
+      "gate": "Test guest and account persistence separately, date validation, portion scaling, zero versus missing, mixed units and absent energy. Guest local copies are editable, not immutable server records."
+    },
+    {
+      "name": "Daily DRI/RDI and food history",
+      "status": "partially implemented / specified",
+      "code": [
+        "mohim/main.py",
+        "web/framework-core.js"
+      ],
+      "gate": "Snapshot history endpoint exists. Individualized DRI comparison remains specified: obtain versioned DRI metadata and assumptions; do not infer requirements from totals."
+    },
+    {
+      "name": "Aguas frescas, horchata, atoles, verdolagas and botanicals",
+      "status": "reference content present; scientifically unverified [Audit 2026-12-12: 16 drafts; 0 with quantities, servings or nutrition; three uploaded copies byte-identical]",
+      "code": [
+        "web/recipes.json",
+        "web/recipes.js",
+        "RECIPES.md"
+      ],
+      "gate": "Verify ingredient records, recipe arithmetic, bilingual safety wording and exact source links."
+    },
+    {
+      "name": "BP Today/Trend/Review/Learn, DASH and exercise",
+      "status": "reference/prototype content; clinical workflows unverified",
+      "code": [
+        "web/framework-core.js",
+        "web/exercise-evidence.html"
+      ],
+      "gate": "Clinical guardrails, longitudinal accuracy and evidence review required; no patient-specific advice."
+    },
+    {
+      "name": "Inflammation pathways and early/late signs",
+      "status": "research specification; related content unverified",
+      "code": [
+        "web/framework-document.html",
+        "web/microbiome-immunity-cancer-poster.html"
+      ],
+      "gate": "Evidence grading, organ/context and timing caveats. Content presence does not establish the requested feature."
+    },
+    {
+      "name": "Breast cancer, mushrooms and food/exercise evidence",
+      "status": "research content present; not clinically validated [Audit 2026-12-12: umbrella page EN/ES toggle was blocked by CSP; fixed by moving inline script to breast-cancer-umbrella.js]",
+      "code": [
+        "web/breast-cancer-evidence.html",
+        "web/breast-cancer-umbrella.html",
+        "web/breast-cancer-review-v0.2-amendment-ledger.txt"
+      ],
+      "gate": "APA 7 source audit, quality and counterevidence; preserve original versions and null/contradictory findings."
+    },
+    {
+      "name": "Chinese Medicine / Ayurveda crosswalk",
+      "status": "specified; not validated",
+      "code": [],
+      "gate": "Qualified traditional-terminology review; no untested equivalences or medical recommendations."
+    },
+    {
+      "name": "Evidence ledger, DOI, APA 7 and MOHIM RDE",
+      "status": "partial implementation; governance contract blocked [Audit 2026-12-12: 2 of 19 seeded evidence entries carry an HTTPS source/DOI; the other 17 are withheld from the active ledger by the provenance gate]",
+      "code": [
+        "mohim/models.py",
+        "mohim/main.py",
+        "web/research-schema.json",
+        "seed/research_public.json"
+      ],
+      "gate": "Require verified URLs/DOIs for scientific claims, append-only provenance and falsification tests. Current governance reports full v0.3.3 contract/decisions unavailable; v0.3.4 proposal only."
+    },
+    {
+      "name": "Community programs, social integration and QR",
+      "status": "community reference UI present; integrations unverified",
+      "code": [
+        "web/community.html",
+        "web/community.js"
+      ],
+      "gate": "Privacy, consent, authorization, platform-specific acceptance and QR destination checks."
+    },
+    {
+      "name": "Optional signup, guests and researcher roles",
+      "status": "implemented access paths; threat-model decision unresolved [Audit 2026-12-12: FIXED — anonymous guests now get role \"guest\" and public self-registration gets \"member\"; neither is a staff role (migration 0005_public_roles reclassifies existing accounts). Public accounts reuse stored USDA snapshots instead of refreshing them, are limited to 20 searches/40 lookups per hour each, and share one ceiling (PUBLIC_USDA_CALLS_PER_HOUR, default 300). Staff invitation tables migrated by 0004. Open: retention policy for guest accounts and whether registration should stay open]",
+      "code": [
+        "mohim/public_access.py",
+        "mohim/invitations.py",
+        "mohim/recovery.py",
+        "web/guest-journal.js"
+      ],
+      "gate": "Decide public/account boundaries; validate MFA, role isolation, recovery, CSRF, data retention and transfer. No patient-data use."
+    },
+    {
+      "name": "Multilingual navigation",
+      "status": "implemented navigation; provisional translations [Audit 2026-12-12: 17 choices present; Spanish and Arabic RTL nav labels verified in headless Chrome; home page overflows horizontally at 390px width]",
+      "code": [
+        "web/atlas-addon-language.js",
+        "web/atlas-ui.js"
+      ],
+      "gate": "EN/ES functional acceptance before expanding medical translations. Native-speaker, keyboard, screen-reader and RTL review required; untranslated content stays English."
+    },
+    {
+      "name": "Offline and production release",
+      "status": "deployment source recovered; offline behavior unverified [Audit 2026-12-12: Alembic 0001–0004 upgrade verified on fresh PostgreSQL 16; Dockerfile now starts app:app (composed app) instead of app.main:app; offline/service worker still unverified]",
+      "code": [
+        "web/nourish-guest-sw.js",
+        "web/nourish.webmanifest",
+        "vercel.json",
+        "app.py"
+      ],
+      "gate": "Canonical review branch must be reviewed/merged before becoming authoritative production source. Verify PostgreSQL migrations, health, offline cache and release rollback. Do not change production during this review."
+    },
+    {
+      "name": "Copyright and licensing",
+      "status": "unresolved release gate",
+      "code": [
+        "LICENSE"
+      ],
+      "gate": "Obtain rights/ownership review before release or relicensing. Preserve Apache-2.0 and existing notices; prior copyright PR is not proof of merged or cleared rights."
+    }
   ],
   "languages": [
-    {"code":"en","name":"English","scope":"Base interface; requires functional acceptance"},
-    {"code":"es","name":"Spanish","scope":"Base interface; requires functional and native-speaker review"},
-    {"code":"nl","name":"Dutch","scope":"Provisional interface/navigation; English content fallback"},
-    {"code":"de","name":"German","scope":"Provisional interface/navigation; English content fallback"},
-    {"code":"nah","name":"Nahuatl","scope":"Explicit placeholder; English fallback pending language-variety and qualified translation review"},
-    {"code":"fr","name":"French","scope":"Provisional interface/navigation; English content fallback"},
-    {"code":"yue-Hant","name":"Cantonese (Traditional Chinese)","scope":"Provisional interface/navigation; English content fallback"},
-    {"code":"ja","name":"Japanese","scope":"Provisional main navigation only; English fallback"},
-    {"code":"tl","name":"Tagalog","scope":"Provisional interface/navigation; English content fallback"},
-    {"code":"hy","name":"Armenian","scope":"Provisional main navigation only; English fallback"},
-    {"code":"ar","name":"Arabic","scope":"Provisional RTL navigation labels only; English fallback"},
-    {"code":"fa","name":"Persian","scope":"Provisional RTL navigation labels only; English fallback"},
-    {"code":"he","name":"Hebrew","scope":"Provisional RTL navigation labels only; English fallback"},
-    {"code":"sa","name":"Sanskrit","scope":"Explicit placeholder; English fallback pending qualified translation"},
-    {"code":"hi","name":"Hindi","scope":"Provisional main navigation only; English fallback"},
-    {"code":"und-IN","name":"Indian (unspecified)","scope":"Not a language; selection placeholder requests a specific language and uses English"},
-    {"code":"pt","name":"Portuguese","scope":"Previously deployed provisional interface preserved; English content fallback"}
+    {
+      "code": "en",
+      "name": "English",
+      "scope": "Base interface; requires functional acceptance"
+    },
+    {
+      "code": "es",
+      "name": "Spanish",
+      "scope": "Base interface; requires functional and native-speaker review"
+    },
+    {
+      "code": "nl",
+      "name": "Dutch",
+      "scope": "Provisional interface/navigation; English content fallback"
+    },
+    {
+      "code": "de",
+      "name": "German",
+      "scope": "Provisional interface/navigation; English content fallback"
+    },
+    {
+      "code": "nah",
+      "name": "Nahuatl",
+      "scope": "Explicit placeholder; English fallback pending language-variety and qualified translation review"
+    },
+    {
+      "code": "fr",
+      "name": "French",
+      "scope": "Provisional interface/navigation; English content fallback"
+    },
+    {
+      "code": "yue-Hant",
+      "name": "Cantonese (Traditional Chinese)",
+      "scope": "Provisional interface/navigation; English content fallback"
+    },
+    {
+      "code": "ja",
+      "name": "Japanese",
+      "scope": "Provisional main navigation only; English fallback"
+    },
+    {
+      "code": "tl",
+      "name": "Tagalog",
+      "scope": "Provisional interface/navigation; English content fallback"
+    },
+    {
+      "code": "hy",
+      "name": "Armenian",
+      "scope": "Provisional main navigation only; English fallback"
+    },
+    {
+      "code": "ar",
+      "name": "Arabic",
+      "scope": "Provisional RTL navigation labels only; English fallback"
+    },
+    {
+      "code": "fa",
+      "name": "Persian",
+      "scope": "Provisional RTL navigation labels only; English fallback"
+    },
+    {
+      "code": "he",
+      "name": "Hebrew",
+      "scope": "Provisional RTL navigation labels only; English fallback"
+    },
+    {
+      "code": "sa",
+      "name": "Sanskrit",
+      "scope": "Explicit placeholder; English fallback pending qualified translation"
+    },
+    {
+      "code": "hi",
+      "name": "Hindi",
+      "scope": "Provisional main navigation only; English fallback"
+    },
+    {
+      "code": "und-IN",
+      "name": "Indian (unspecified)",
+      "scope": "Not a language; selection placeholder requests a specific language and uses English"
+    },
+    {
+      "code": "pt",
+      "name": "Portuguese",
+      "scope": "Previously deployed provisional interface preserved; English content fallback"
+    }
   ],
   "release_gates": [
     "Review restored source against the baseline manifest and establish a reviewed canonical branch; do not replace production blindly.",

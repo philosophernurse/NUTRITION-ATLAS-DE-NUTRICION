@@ -28,7 +28,7 @@ class Account(Base):
     last_totp_counter: Mapped[int | None] = mapped_column(Integer)
     locked_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
-    __table_args__ = (CheckConstraint("role IN ('admin','researcher','reviewer','patient')", name="account_role_allowed"),)
+    __table_args__ = (CheckConstraint("role IN ('admin','researcher','reviewer','patient','member','guest')", name="account_role_allowed"),)
 
 
 class LoginSession(Base):

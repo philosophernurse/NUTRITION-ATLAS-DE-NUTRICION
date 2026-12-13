@@ -115,6 +115,19 @@ def create_app(settings: Settings | None = None, engine=None, transport=None):
         if count >= max_calls:
             raise HTTPException(429, "Local USDA request quota reached; try again later")
 
+    PUBLIC_ROLES = {"guest", "member"}
+
+    def public_quota(session, account):
+        """Per-account and shared ceilings for public (non-staff) accounts."""
+        if account.role not in PUBLIC_ROLES:
+            return
+        recent = utc() - timedelta(hours=1)
+        shared = session.scalar(select(func.count(USDARequestEvent.id))
+            .join(Account, Account.id == USDARequestEvent.actor_id)
+            .where(Account.role.in_(PUBLIC_ROLES), USDARequestEvent.created_at >= recent)) or 0
+        if shared >= settings.public_usda_calls_per_hour:
+            raise HTTPException(429, "Public USDA lookups are busy; please try again later")
+
     register_recovery_routes(app, settings, db, current_session, audit)
 
     @app.get("/healthz")
@@ -181,7 +194,8 @@ def create_app(settings: Settings | None = None, engine=None, transport=None):
     @app.get("/api/foods/search")
     def search_foods(q: str = Query(min_length=2, max_length=120), identity=Depends(current_session), session: Session = Depends(db)):
         account, _ = identity
-        quota(session, account.id, "search", 60)
+        quota(session, account.id, "search", 20 if account.role in PUBLIC_ROLES else 60)
+        public_quota(session, account)
         usda = external_client()
         try:
             payload = usda.search(q, 15)
@@ -201,10 +215,19 @@ def create_app(settings: Settings | None = None, engine=None, transport=None):
 
     @app.post("/api/foods/{fdc_id}/sync")
     def sync_food(fdc_id: int, identity=Depends(current_session), session: Session = Depends(db)):
-        account = restrict(identity, {"admin", "researcher"})
+        account = restrict(identity, {"admin", "researcher"} | PUBLIC_ROLES)
         if not 1 <= fdc_id <= 999999999:
             raise HTTPException(422, "Invalid FoodData Central ID")
-        quota(session, account.id, "detail", 120)
+        if account.role in PUBLIC_ROLES:
+            # Public accounts reuse an existing snapshot and never refresh it; only foods not
+            # yet stored trigger an upstream call. Staff syncs still re-check USDA.
+            cached = session.scalar(select(FoodSnapshot).where(FoodSnapshot.fdc_id == fdc_id)
+                                    .order_by(FoodSnapshot.id.desc()))
+            if cached:
+                count = session.scalar(select(func.count(FoodNutrient.id)).where(FoodNutrient.snapshot_id == cached.id)) or 0
+                return {"snapshot_id": cached.id, "fdc_id": fdc_id, "status": "cached", "nutrient_count": count}
+        quota(session, account.id, "detail", 40 if account.role in PUBLIC_ROLES else 120)
+        public_quota(session, account)
         usda = external_client()
         try:
             raw = usda.details(fdc_id)

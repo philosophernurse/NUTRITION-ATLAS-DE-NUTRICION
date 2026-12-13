@@ -14,6 +14,9 @@ class Settings:
     patient_data_enabled: bool = os.getenv("PATIENT_DATA_ENABLED", "false").lower() == "true"
     allow_demo_key: bool = os.getenv("ALLOW_DEMO_USDA_KEY", "false").lower() == "true"
     session_hours: int = 8
+    # Shared ceiling on upstream USDA calls made by all public accounts (guest + member)
+    # together, so anonymous traffic cannot exhaust the operator key that staff rely on.
+    public_usda_calls_per_hour: int = int(os.getenv("PUBLIC_USDA_CALLS_PER_HOUR", "300"))
     environment: str = os.getenv("APP_ENV", "production")
 
     def validate(self):

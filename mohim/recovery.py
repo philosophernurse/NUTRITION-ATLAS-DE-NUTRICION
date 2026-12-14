@@ -99,12 +99,22 @@ def register_recovery_routes(app,settings,db,current_session,audit):
     def generate(body:IssueCodes,identity=Depends(current_session),session:Session=Depends(db)):
         account,_=identity
         account=session.scalar(select(Account).where(Account.id==account.id).with_for_update())
-        if not password_matches(account.password_hash,body.password):raise HTTPException(401,"Reauthentication failed")
-        try:
-            counter=matching_totp_counter(decrypt_secret(account.mfa_secret_encrypted,settings.mfa_encryption_key),body.otp)
-        except Exception:counter=None
-        if counter is None or (account.last_totp_counter is not None and counter<=account.last_totp_counter):raise HTTPException(401,"Use a fresh authenticator code")
-        account.last_totp_counter=counter
+        # Reauthentication shares the login attempt budget: honour an active lockout and
+        # count every failure (committed before responding), so a stolen session cannot be
+        # used to brute-force the six-digit authenticator code.
+        if account.locked_until and as_utc(account.locked_until)>utc():
+            session.rollback();raise HTTPException(429,"Account temporarily locked")
+        counter=None
+        if password_matches(account.password_hash,body.password):
+            try:
+                counter=matching_totp_counter(decrypt_secret(account.mfa_secret_encrypted,settings.mfa_encryption_key),body.otp)
+            except Exception:counter=None
+        if counter is None or (account.last_totp_counter is not None and counter<=account.last_totp_counter):
+            account.failed_logins+=1
+            if account.failed_logins>=5:account.locked_until=utc()+timedelta(minutes=15);account.failed_logins=0
+            audit(session,account.id,"recovery_codes_denied","account",account.id);session.commit()
+            raise HTTPException(401,"Reauthentication failed")
+        account.last_totp_counter=counter;account.failed_logins=0
         codes=[secrets.token_hex(12).upper() for _ in range(10)]
         session.execute(update(BackupCode).where(BackupCode.account_id==account.id,BackupCode.used_at.is_(None)).values(used_at=utc()))
         for code in codes:session.add(BackupCode(account_id=account.id,code_hash=digest_token(code)))

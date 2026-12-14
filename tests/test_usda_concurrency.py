@@ -13,7 +13,7 @@ import httpx
 import pytest
 from cryptography.fernet import Fernet
 from fastapi.testclient import TestClient
-from sqlalchemy import create_engine, func, select
+from sqlalchemy import create_engine, func, select, text
 
 from mohim.config import Settings
 from mohim.main import create_app
@@ -38,6 +38,11 @@ def build(ceiling):
     engine = create_engine(PG, pool_size=40, max_overflow=0)
     Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
+    with engine.begin() as conn:  # same append-only trigger as migration 0001 installs in production
+        conn.execute(text("""CREATE OR REPLACE FUNCTION mohim_reject_provenance_mutation() RETURNS trigger
+            LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'Immutable research provenance'; END $$;"""))
+        conn.execute(text("CREATE TRIGGER immut_usda_request_events BEFORE UPDATE OR DELETE ON usda_request_events "
+                          "FOR EACH ROW EXECUTE FUNCTION mohim_reject_provenance_mutation()"))
     settings = Settings(database_url=PG, fdc_api_key="synthetic", environment="test", cookie_secure=False,
                         allowed_hosts="testserver", public_origin="http://testserver",
                         mfa_encryption_key=Fernet.generate_key().decode(), public_usda_calls_per_hour=ceiling)
@@ -65,8 +70,9 @@ def test_shared_public_ceiling_holds_under_concurrency():
     assert codes.count(200) == 10 and codes.count(429) == 14
     assert calls["n"] == 10
     with engine.connect() as conn:
-        assert conn.scalar(select(func.count(USDARequestEvent.id))) == 10
-        assert conn.scalar(select(func.count(USDARequestEvent.id)).where(USDARequestEvent.outcome == "reserved")) == 0
+        # append-only: one "reserved" row per admitted call plus one separate result row
+        assert conn.scalar(select(func.count(USDARequestEvent.id)).where(USDARequestEvent.outcome == "reserved")) == 10
+        assert conn.scalar(select(func.count(USDARequestEvent.id)).where(USDARequestEvent.outcome == "ok")) == 10
 
 
 def test_per_account_limit_holds_under_concurrency():

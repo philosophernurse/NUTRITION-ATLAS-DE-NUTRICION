@@ -12,8 +12,9 @@ depends_on = None
 dimension_enum = postgresql.ENUM(
     "MD_1", "MD_2", "MD_3", "MD_4", "MD_5", "MD_6", "MD_7", "MD_8", "MD_9",
     name="dimension",
+    create_type=False,  # created explicitly in upgrade(); tables must not create it again
 )
-zone_enum = postgresql.ENUM("GREEN", "YELLOW", "RED", name="zone")
+zone_enum = postgresql.ENUM("GREEN", "YELLOW", "RED", name="zone", create_type=False)
 
 
 def upgrade() -> None:

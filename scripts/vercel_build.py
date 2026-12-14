@@ -13,8 +13,6 @@ from alembic.script import ScriptDirectory
 from sqlalchemy import create_engine, text
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-KNOWN = {None, "0001_research_staging", "0002_evidence_state_text", "0003_account_recovery",
-         "0004_staff_invitations", "0005_public_roles"}
 
 
 def current_revision(engine):
@@ -44,12 +42,14 @@ def main():
     sys.path.insert(0, HERE)
     cfg = Config(os.path.join(HERE, "alembic.ini"))
     cfg.set_main_option("script_location", os.path.join(HERE, "alembic"))
-    head = ScriptDirectory.from_config(cfg).get_current_head()
+    script = ScriptDirectory.from_config(cfg)
+    head = script.get_current_head()
+    known = {None} | {rev.revision for rev in script.walk_revisions()}
     engine = create_engine(url, pool_pre_ping=True)
     before = current_revision(engine)
     print(f"[migrate] database revision before: {before}; target head: {head}")
     print(f"[migrate] account roles before: {role_summary(engine)}")
-    if before not in KNOWN:
+    if before not in known:
         print("[migrate] unknown revision in database; refusing to migrate.")
         return 1
     if before != head:

@@ -112,6 +112,9 @@ def create_app(settings: Settings | None = None, engine=None, transport=None):
         lock: one lock shared by all public (guest/member) accounts, one per staff
         account. Concurrent requests therefore see every in-flight call, so neither
         the per-account limit nor the shared public ceiling can be exceeded.
+        usda_request_events is append-only (database trigger), so each call writes a
+        "reserved" row here and a separate result row in finish_usda(); quotas count
+        reservations only, one per call.
         """
         public = account.role in PUBLIC_ROLES
         if session.bind.dialect.name == "postgresql":
@@ -121,6 +124,7 @@ def create_app(settings: Settings | None = None, engine=None, transport=None):
         own = session.scalar(select(func.count(USDARequestEvent.id)).where(
             USDARequestEvent.actor_id == account.id,
             USDARequestEvent.operation == operation,
+            USDARequestEvent.outcome == "reserved",
             USDARequestEvent.created_at >= recent)) or 0
         if own >= PER_ACCOUNT_HOURLY[(operation, public)]:
             session.rollback()
@@ -128,20 +132,20 @@ def create_app(settings: Settings | None = None, engine=None, transport=None):
         if public:
             shared = session.scalar(select(func.count(USDARequestEvent.id))
                 .join(Account, Account.id == USDARequestEvent.actor_id)
-                .where(Account.role.in_(PUBLIC_ROLES), USDARequestEvent.created_at >= recent)) or 0
+                .where(Account.role.in_(PUBLIC_ROLES), USDARequestEvent.outcome == "reserved",
+                       USDARequestEvent.created_at >= recent)) or 0
             if shared >= settings.public_usda_calls_per_hour:
                 session.rollback()
                 raise HTTPException(429, "Public USDA lookups are busy; please try again later")
         event = USDARequestEvent(actor_id=account.id, operation=operation, fdc_id=fdc_id, outcome="reserved")
         session.add(event)
         session.commit()  # releases the lock with the reservation already visible
-        return event.id
+        return event
 
-    def finish_usda(session, event_id, status, remaining, outcome):
-        event = session.get(USDARequestEvent, event_id)
-        event.response_status = status
-        event.upstream_remaining = remaining
-        event.outcome = outcome
+    def finish_usda(session, reservation, status, remaining, outcome):
+        session.add(USDARequestEvent(actor_id=reservation.actor_id, operation=reservation.operation,
+                                     fdc_id=reservation.fdc_id, response_status=status,
+                                     upstream_remaining=remaining, outcome=outcome))
         session.commit()
 
     register_recovery_routes(app, settings, db, current_session, audit)
@@ -157,7 +161,8 @@ def create_app(settings: Settings | None = None, engine=None, transport=None):
     @app.post("/api/auth/login")
     def login(body: LoginPayload, response: Response, session: Session = Depends(db)):
         email = body.email.strip().lower()
-        account = session.scalar(select(Account).where(Account.email == email))
+        # Row lock: overlapping logins serialize, so one authenticator code is accepted once.
+        account = session.scalar(select(Account).where(Account.email == email).with_for_update())
         failure = HTTPException(401, "Invalid credentials or one-time code")
         if account and account.locked_until and as_utc(account.locked_until) > utc():
             raise HTTPException(429, "Account temporarily locked; retry later")

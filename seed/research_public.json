@@ -1,0 +1,776 @@
+{
+  "food_aliases": [
+    {
+      "internal_id": "CAB-GREEN-RAW",
+      "name_en": "Green cabbage, raw",
+      "name_es": "Repollo verde crudo",
+      "expected_fdc_id": 169975,
+      "verification_state": "pending"
+    },
+    {
+      "internal_id": "CAB-RED-RAW",
+      "name_en": "Red cabbage, raw",
+      "name_es": "Repollo morado crudo",
+      "expected_fdc_id": 169977,
+      "verification_state": "pending"
+    },
+    {
+      "internal_id": "MUSH-WHITE-RAW",
+      "name_en": "White button mushroom, raw",
+      "name_es": "Champiñón blanco crudo",
+      "expected_fdc_id": null,
+      "verification_state": "pending"
+    },
+    {
+      "internal_id": "MUSH-SHIITAKE-RAW",
+      "name_en": "Shiitake mushroom, raw",
+      "name_es": "Hongo shiitake crudo",
+      "expected_fdc_id": null,
+      "verification_state": "pending"
+    },
+    {
+      "internal_id": "MUSH-MAITAKE-RAW",
+      "name_en": "Maitake mushroom, raw",
+      "name_es": "Hongo maitake crudo",
+      "expected_fdc_id": null,
+      "verification_state": "pending"
+    },
+    {
+      "internal_id": "LENTILS-COOKED-198G",
+      "name_en": "Cooked lentils, 1 cup",
+      "name_es": "Lentejas cocidas, 1 taza",
+      "expected_fdc_id": 172421,
+      "verification_state": "pending"
+    },
+    {
+      "internal_id": "PUMPKIN-SEEDS-28G",
+      "name_en": "Roasted pumpkin seeds, 1 oz",
+      "name_es": "Semillas de calabaza tostadas, 1 oz",
+      "expected_fdc_id": null,
+      "verification_state": "pending"
+    },
+    {
+      "internal_id": "LENTILS-IRON-99G",
+      "name_en": "Boiled lentils, half cup",
+      "name_es": "Lentejas hervidas, media taza",
+      "expected_fdc_id": null,
+      "verification_state": "pending"
+    },
+    {
+      "internal_id": "CLAMS-COOKED-85G",
+      "name_en": "Cooked clams, 3 oz",
+      "name_es": "Almejas cocidas, 3 oz",
+      "expected_fdc_id": null,
+      "verification_state": "pending"
+    },
+    {
+      "internal_id": "SPINACH-BOILED-HALFCUP",
+      "name_en": "Boiled spinach, half cup",
+      "name_es": "Espinaca hervida, media taza",
+      "expected_fdc_id": null,
+      "verification_state": "pending"
+    }
+  ],
+  "evidence_entries": [
+    {
+      "source_id": "EBP-MUSH-BA-2021",
+      "topic": "mushroom cancer epidemiology",
+      "claim": {
+        "en": "Higher mushroom consumption was associated with lower cancer incidence in pooled observational studies; it does not demonstrate prevention.",
+        "es": "Un mayor consumo de hongos se asoció con menor incidencia de cáncer en estudios observacionales; no demuestra prevención."
+      },
+      "state": "observational association; high heterogeneity; no causal claim",
+      "source_url": "https://doi.org/10.1093/advances/nmab015",
+      "full_record": {
+        "id": "EBP-MUSH-BA-2021",
+        "topic": "mushroom cancer epidemiology",
+        "claim": {
+          "en": "Higher mushroom consumption was associated with lower cancer incidence in pooled observational studies; it does not demonstrate prevention.",
+          "es": "Un mayor consumo de hongos se asoció con menor incidencia de cáncer en estudios observacionales; no demuestra prevención."
+        },
+        "design": "systematic review/meta-analysis of observational studies",
+        "studies": 17,
+        "results": {
+          "all_cancer_RR": 0.66,
+          "all_cancer_CI": [
+            0.55,
+            0.78
+          ],
+          "breast_cancer_RR": 0.65,
+          "breast_cancer_CI": [
+            0.52,
+            0.81
+          ],
+          "I2_percent": 77
+        },
+        "source": {
+          "title": "Ba et al., Higher Mushroom Consumption Is Associated with Lower Risk of Cancer",
+          "year": 2021,
+          "doi": "10.1093/advances/nmab015"
+        },
+        "evidence_state": "observational association; high heterogeneity; no causal claim",
+        "quality_note": "Prior-chat extraction; original paper should be checked independently before publication"
+      },
+      "reviewed_for_clinical_use": false
+    },
+    {
+      "source_id": "EBP-MUSH-LEE-2019",
+      "topic": "contradictory cohort",
+      "claim": {
+        "en": "Large U.S. cohorts did not demonstrate the pooled mushroom cancer-prevention association.",
+        "es": "Cohortes estadounidenses grandes no demostraron la asociación protectora agrupada."
+      },
+      "state": "null/conflicting cohort finding; preserves counterevidence",
+      "source_url": null,
+      "full_record": {
+        "id": "EBP-MUSH-LEE-2019",
+        "topic": "contradictory cohort",
+        "claim": {
+          "en": "Large U.S. cohorts did not demonstrate the pooled mushroom cancer-prevention association.",
+          "es": "Cohortes estadounidenses grandes no demostraron la asociación protectora agrupada."
+        },
+        "design": "prospective cohorts",
+        "population_n": 112991,
+        "cases": 22469,
+        "results": {
+          "HR": 1.06,
+          "CI": [
+            0.98,
+            1.14
+          ],
+          "contrast": "≥5 servings/week vs almost never"
+        },
+        "source": {
+          "title": "Lee et al. Mushroom consumption and risk of total and site-specific cancer in two large U.S. prospective cohorts",
+          "year": 2019
+        },
+        "evidence_state": "null/conflicting cohort finding; preserves counterevidence",
+        "quality_note": "Prior-chat extraction; verify subgroup and endpoint definitions"
+      },
+      "reviewed_for_clinical_use": false
+    },
+    {
+      "source_id": "EBP-MUSH-MED-2019",
+      "topic": "medicinal mushroom oncology extracts",
+      "claim": {
+        "en": "A prior pooled analysis of complementary medicinal-mushroom products reported overall survival associations; the breast-cancer subgroup did not clearly benefit.",
+        "es": "Un análisis de productos medicinales de hongos informó asociación global con supervivencia; el subgrupo de cáncer de mama no mostró beneficio claro."
+      },
+      "state": "needs primary-source re-extraction; product and disease heterogeneity; not evidence for culinary mushrooms",
+      "source_url": null,
+      "full_record": {
+        "id": "EBP-MUSH-MED-2019",
+        "topic": "medicinal mushroom oncology extracts",
+        "claim": {
+          "en": "A prior pooled analysis of complementary medicinal-mushroom products reported overall survival associations; the breast-cancer subgroup did not clearly benefit.",
+          "es": "Un análisis de productos medicinales de hongos informó asociación global con supervivencia; el subgrupo de cáncer de mama no mostró beneficio claro."
+        },
+        "design": "reported synthesis of 23 randomized trials",
+        "trials": 23,
+        "participants": 4246,
+        "results": {
+          "overall_HR": 0.82,
+          "overall_CI": [
+            0.72,
+            0.94
+          ],
+          "breast_cancer_HR": 0.95,
+          "breast_cancer_CI": [
+            0.65,
+            1.4
+          ]
+        },
+        "evidence_state": "needs primary-source re-extraction; product and disease heterogeneity; not evidence for culinary mushrooms"
+      },
+      "reviewed_for_clinical_use": false
+    },
+    {
+      "source_id": "EBP-REISHI-COCHRANE",
+      "topic": "reishi cancer treatment",
+      "claim": {
+        "en": "Reishi evidence was insufficient as first-line cancer treatment or for survival benefit.",
+        "es": "La evidencia de reishi fue insuficiente como tratamiento de primera línea o para mejorar supervivencia."
+      },
+      "state": "insufficient evidence; no replacement for oncology therapy",
+      "source_url": null,
+      "full_record": {
+        "id": "EBP-REISHI-COCHRANE",
+        "topic": "reishi cancer treatment",
+        "claim": {
+          "en": "Reishi evidence was insufficient as first-line cancer treatment or for survival benefit.",
+          "es": "La evidencia de reishi fue insuficiente como tratamiento de primera línea o para mejorar supervivencia."
+        },
+        "design": "Cochrane review reported 5 trials, n=373",
+        "evidence_state": "insufficient evidence; no replacement for oncology therapy"
+      },
+      "reviewed_for_clinical_use": false
+    },
+    {
+      "source_id": "EBP-MUSH-CARDIO-2024",
+      "topic": "culinary mushrooms cardiometabolic health",
+      "claim": {
+        "en": "Combined cohort and trial evidence was insufficient to establish prevention of cardiovascular disease, stroke or type 2 diabetes.",
+        "es": "La evidencia combinada fue insuficiente para establecer prevención de enfermedad cardiovascular, accidente cerebrovascular o diabetes tipo 2."
+      },
+      "state": "insufficient clinical outcome evidence",
+      "source_url": null,
+      "full_record": {
+        "id": "EBP-MUSH-CARDIO-2024",
+        "topic": "culinary mushrooms cardiometabolic health",
+        "claim": {
+          "en": "Combined cohort and trial evidence was insufficient to establish prevention of cardiovascular disease, stroke or type 2 diabetes.",
+          "es": "La evidencia combinada fue insuficiente para establecer prevención de enfermedad cardiovascular, accidente cerebrovascular o diabetes tipo 2."
+        },
+        "design": "reported review of 5 cohorts and 4 trials",
+        "source": {
+          "pmid": "38584813"
+        },
+        "evidence_state": "insufficient clinical outcome evidence"
+      },
+      "reviewed_for_clinical_use": false
+    },
+    {
+      "source_id": "EBP-WATERCRESS-GILL-2007",
+      "topic": "watercress biomarker",
+      "claim": {
+        "en": "A watercress trial reported a 17% reduction in basal lymphocyte DNA damage; this is a biomarker, not cancer prevention.",
+        "es": "Un ensayo de berro informó 17 % menos daño basal del ADN en linfocitos; es un biomarcador, no prevención de cáncer."
+      },
+      "state": "human surrogate marker only",
+      "source_url": null,
+      "full_record": {
+        "id": "EBP-WATERCRESS-GILL-2007",
+        "topic": "watercress biomarker",
+        "claim": {
+          "en": "A watercress trial reported a 17% reduction in basal lymphocyte DNA damage; this is a biomarker, not cancer prevention.",
+          "es": "Un ensayo de berro informó 17 % menos daño basal del ADN en linfocitos; es un biomarcador, no prevención de cáncer."
+        },
+        "design": "randomized crossover trial",
+        "participants": 60,
+        "results": {
+          "lymphocyte_DNA_damage_change_percent": -17
+        },
+        "evidence_state": "human surrogate marker only"
+      },
+      "reviewed_for_clinical_use": false
+    },
+    {
+      "source_id": "EBP-WATERCRESS-TOXICANT",
+      "topic": "watercress detoxification biomarker",
+      "claim": {
+        "en": "A watercress beverage altered urinary metabolites of selected toxicants; excretion markers do not establish illness prevention.",
+        "es": "Una bebida de berro modificó metabolitos urinarios de tóxicos específicos; la excreción no demuestra prevención de enfermedad."
+      },
+      "state": "biomarker; adherence-restricted analysis and possible selection bias",
+      "source_url": null,
+      "full_record": {
+        "id": "EBP-WATERCRESS-TOXICANT",
+        "topic": "watercress detoxification biomarker",
+        "claim": {
+          "en": "A watercress beverage altered urinary metabolites of selected toxicants; excretion markers do not establish illness prevention.",
+          "es": "Una bebida de berro modificó metabolitos urinarios de tóxicos específicos; la excreción no demuestra prevención de enfermedad."
+        },
+        "design": "randomized crossover trial",
+        "recruited": 240,
+        "adherence_analysis_completers": 188,
+        "evidence_state": "biomarker; adherence-restricted analysis and possible selection bias"
+      },
+      "reviewed_for_clinical_use": false
+    },
+    {
+      "source_id": "EBP-WHI-BC",
+      "topic": "dietary fat and breast cancer",
+      "claim": {
+        "en": "Diet modification evidence did not establish a decisive breast-cancer prevention benefit on its own.",
+        "es": "La modificación dietética no estableció por sí sola un beneficio definitivo en prevención de cáncer de mama."
+      },
+      "state": "clinically inconclusive effect in prior synthesis",
+      "source_url": null,
+      "full_record": {
+        "id": "EBP-WHI-BC",
+        "topic": "dietary fat and breast cancer",
+        "claim": {
+          "en": "Diet modification evidence did not establish a decisive breast-cancer prevention benefit on its own.",
+          "es": "La modificación dietética no estableció por sí sola un beneficio definitivo en prevención de cáncer de mama."
+        },
+        "design": "randomized trial comparison",
+        "results": {
+          "HR": 0.91,
+          "CI": [
+            0.83,
+            1.01
+          ]
+        },
+        "evidence_state": "clinically inconclusive effect in prior synthesis"
+      },
+      "reviewed_for_clinical_use": false
+    },
+    {
+      "source_id": "EBP-PREDIMED-OLIVE",
+      "topic": "Mediterranean diet and breast cancer",
+      "claim": {
+        "en": "A secondary comparison suggested benefit for an olive-oil Mediterranean diet; corrected analyses and small event counts require scrutiny.",
+        "es": "Una comparación secundaria sugirió beneficio de dieta mediterránea con aceite de oliva; las correcciones analíticas y pocos eventos requieren revisión."
+      },
+      "state": "hypothesis-supporting but not definitive; randomization deviations caution",
+      "source_url": null,
+      "full_record": {
+        "id": "EBP-PREDIMED-OLIVE",
+        "topic": "Mediterranean diet and breast cancer",
+        "claim": {
+          "en": "A secondary comparison suggested benefit for an olive-oil Mediterranean diet; corrected analyses and small event counts require scrutiny.",
+          "es": "Una comparación secundaria sugirió beneficio de dieta mediterránea con aceite de oliva; las correcciones analíticas y pocos eventos requieren revisión."
+        },
+        "design": "randomized trial secondary outcome",
+        "results": {
+          "olive_oil_HR": 0.31,
+          "olive_oil_CI": [
+            0.13,
+            0.77
+          ],
+          "nuts_HR": 0.53,
+          "nuts_CI": [
+            0.23,
+            1.26
+          ]
+        },
+        "evidence_state": "hypothesis-supporting but not definitive; randomization deviations caution"
+      },
+      "reviewed_for_clinical_use": false
+    },
+    {
+      "source_id": "EBP-WHEL",
+      "topic": "breast cancer recurrence diet",
+      "claim": {
+        "en": "A vegetable-and-fruit-rich intervention showed no clear breast-cancer event reduction.",
+        "es": "Una intervención rica en verduras y frutas no redujo de modo claro los eventos de cáncer de mama."
+      },
+      "state": "null; preserve conflicting evidence",
+      "source_url": null,
+      "full_record": {
+        "id": "EBP-WHEL",
+        "topic": "breast cancer recurrence diet",
+        "claim": {
+          "en": "A vegetable-and-fruit-rich intervention showed no clear breast-cancer event reduction.",
+          "es": "Una intervención rica en verduras y frutas no redujo de modo claro los eventos de cáncer de mama."
+        },
+        "design": "randomized trial",
+        "results": {
+          "HR": 0.96,
+          "CI": [
+            0.8,
+            1.14
+          ]
+        },
+        "evidence_state": "null; preserve conflicting evidence"
+      },
+      "reviewed_for_clinical_use": false
+    },
+    {
+      "source_id": "EBP-WINS",
+      "topic": "breast cancer recurrence and fat reduction",
+      "claim": {
+        "en": "Reported benefit requires separating dietary fat change, concurrent weight change and analysis choices.",
+        "es": "El beneficio informado requiere separar cambio de grasa dietética, cambio concomitante de peso y decisiones analíticas."
+      },
+      "state": "confounded interpretation and endpoint-specific",
+      "source_url": null,
+      "full_record": {
+        "id": "EBP-WINS",
+        "topic": "breast cancer recurrence and fat reduction",
+        "claim": {
+          "en": "Reported benefit requires separating dietary fat change, concurrent weight change and analysis choices.",
+          "es": "El beneficio informado requiere separar cambio de grasa dietética, cambio concomitante de peso y decisiones analíticas."
+        },
+        "design": "randomized trial",
+        "results": {
+          "HR": 0.76,
+          "CI": [
+            0.6,
+            0.98
+          ]
+        },
+        "evidence_state": "confounded interpretation and endpoint-specific"
+      },
+      "reviewed_for_clinical_use": false
+    },
+    {
+      "source_id": "EBP-MEDITERRANEAN-NMA-2023",
+      "topic": "cardiovascular outcomes dietary patterns",
+      "claim": {
+        "en": "Mediterranean-style dietary programs have stronger trial-based cardiovascular outcome evidence than many branded diets.",
+        "es": "Los programas de alimentación mediterránea tienen evidencia cardiovascular de ensayos más sólida que muchas dietas comerciales."
+      },
+      "state": "clinical outcome synthesis; recheck population and absolute-risk assumptions",
+      "source_url": null,
+      "full_record": {
+        "id": "EBP-MEDITERRANEAN-NMA-2023",
+        "topic": "cardiovascular outcomes dietary patterns",
+        "claim": {
+          "en": "Mediterranean-style dietary programs have stronger trial-based cardiovascular outcome evidence than many branded diets.",
+          "es": "Los programas de alimentación mediterránea tienen evidencia cardiovascular de ensayos más sólida que muchas dietas comerciales."
+        },
+        "design": "reported network meta-analysis",
+        "trials": 40,
+        "participants": 35548,
+        "results": {
+          "approx_deaths_prevented_per_1000_over_5y": 17
+        },
+        "evidence_state": "clinical outcome synthesis; recheck population and absolute-risk assumptions"
+      },
+      "reviewed_for_clinical_use": false
+    },
+    {
+      "source_id": "EBP-CORDIOPREV",
+      "topic": "Mediterranean vs low-fat diet secondary prevention",
+      "claim": {
+        "en": "Mediterranean eating pattern showed favorable cardiovascular event comparisons in prior trial review.",
+        "es": "El patrón mediterráneo mostró comparaciones favorables de eventos cardiovasculares en revisión previa."
+      },
+      "state": "clinical outcome evidence; verify exact endpoint and time horizon",
+      "source_url": null,
+      "full_record": {
+        "id": "EBP-CORDIOPREV",
+        "topic": "Mediterranean vs low-fat diet secondary prevention",
+        "claim": {
+          "en": "Mediterranean eating pattern showed favorable cardiovascular event comparisons in prior trial review.",
+          "es": "El patrón mediterráneo mostró comparaciones favorables de eventos cardiovasculares en revisión previa."
+        },
+        "design": "randomized trial",
+        "participants": 1002,
+        "results": {
+          "events_mediterranean": 87,
+          "events_low_fat": 111
+        },
+        "evidence_state": "clinical outcome evidence; verify exact endpoint and time horizon"
+      },
+      "reviewed_for_clinical_use": false
+    },
+    {
+      "source_id": "EBP-BEET-NITRATE-BP",
+      "topic": "dietary nitrates and hypertension",
+      "claim": {
+        "en": "Small trials suggest beetroot-derived nitrate can modestly lower clinic systolic blood pressure, with low certainty and inconsistent ambulatory outcomes.",
+        "es": "Ensayos pequeños sugieren que nitratos de remolacha pueden reducir modestamente la presión sistólica en consulta, con baja certeza y resultados ambulatorios inconsistentes."
+      },
+      "state": "low-certainty, not medication substitute",
+      "source_url": null,
+      "full_record": {
+        "id": "EBP-BEET-NITRATE-BP",
+        "topic": "dietary nitrates and hypertension",
+        "claim": {
+          "en": "Small trials suggest beetroot-derived nitrate can modestly lower clinic systolic blood pressure, with low certainty and inconsistent ambulatory outcomes.",
+          "es": "Ensayos pequeños sugieren que nitratos de remolacha pueden reducir modestamente la presión sistólica en consulta, con baja certeza y resultados ambulatorios inconsistentes."
+        },
+        "design": "reported 11-RCT meta-analysis",
+        "trials": 11,
+        "participants": 349,
+        "results": {
+          "office_systolic_change_mmHg": -5.31
+        },
+        "source": {
+          "pmids": [
+            "40318878",
+            "39069465"
+          ]
+        },
+        "evidence_state": "low-certainty, not medication substitute"
+      },
+      "reviewed_for_clinical_use": false
+    },
+    {
+      "source_id": "EBP-DASH-SODIUM",
+      "topic": "DASH sodium",
+      "claim": {
+        "en": "DASH and sodium reduction are supported by blood-pressure intervention evidence.",
+        "es": "DASH y la reducción de sodio cuentan con evidencia de intervención sobre presión arterial."
+      },
+      "state": "intermediate clinical BP endpoint",
+      "source_url": null,
+      "full_record": {
+        "id": "EBP-DASH-SODIUM",
+        "topic": "DASH sodium",
+        "claim": {
+          "en": "DASH and sodium reduction are supported by blood-pressure intervention evidence.",
+          "es": "DASH y la reducción de sodio cuentan con evidencia de intervención sobre presión arterial."
+        },
+        "design": "controlled feeding trial",
+        "participants": 412,
+        "evidence_state": "intermediate clinical BP endpoint"
+      },
+      "reviewed_for_clinical_use": false
+    },
+    {
+      "source_id": "EBP-POLLEN",
+      "topic": "popular dietary writers",
+      "claim": {
+        "en": "Pollan’s whole-food principle overlaps general dietary guidance; individual slogans are not independent clinical trials.",
+        "es": "El enfoque de alimentos integrales de Pollan coincide parcialmente con guías; sus lemas no son ensayos clínicos."
+      },
+      "state": "contextual, not independent efficacy evidence",
+      "source_url": null,
+      "full_record": {
+        "id": "EBP-POLLEN",
+        "topic": "popular dietary writers",
+        "claim": {
+          "en": "Pollan’s whole-food principle overlaps general dietary guidance; individual slogans are not independent clinical trials.",
+          "es": "El enfoque de alimentos integrales de Pollan coincide parcialmente con guías; sus lemas no son ensayos clínicos."
+        },
+        "design": "literary/public-health perspective",
+        "evidence_state": "contextual, not independent efficacy evidence"
+      },
+      "reviewed_for_clinical_use": false
+    },
+    {
+      "source_id": "EBP-GERSON",
+      "topic": "Gerson regimen and oncology",
+      "claim": {
+        "en": "Gerson-style cancer regimens lack convincing evidence for cure and may carry serious safety risks.",
+        "es": "Los regímenes tipo Gerson carecen de evidencia convincente de curación del cáncer y pueden suponer riesgos importantes."
+      },
+      "state": "do not promote as oncology treatment",
+      "source_url": null,
+      "full_record": {
+        "id": "EBP-GERSON",
+        "topic": "Gerson regimen and oncology",
+        "claim": {
+          "en": "Gerson-style cancer regimens lack convincing evidence for cure and may carry serious safety risks.",
+          "es": "Los regímenes tipo Gerson carecen de evidencia convincente de curación del cáncer y pueden suponer riesgos importantes."
+        },
+        "design": "historical protocol / insufficient controlled efficacy evidence",
+        "evidence_state": "do not promote as oncology treatment"
+      },
+      "reviewed_for_clinical_use": false
+    },
+    {
+      "source_id": "EBP-PRICE",
+      "topic": "Weston A. Price",
+      "claim": {
+        "en": "Historical cross-cultural dental/nutrition observations are hypothesis-generating and do not establish modern causal clinical efficacy.",
+        "es": "Observaciones históricas transculturales dentales/nutricionales generan hipótesis pero no establecen eficacia clínica causal."
+      },
+      "state": "do not use as primary treatment guideline",
+      "source_url": null,
+      "full_record": {
+        "id": "EBP-PRICE",
+        "topic": "Weston A. Price",
+        "claim": {
+          "en": "Historical cross-cultural dental/nutrition observations are hypothesis-generating and do not establish modern causal clinical efficacy.",
+          "es": "Observaciones históricas transculturales dentales/nutricionales generan hipótesis pero no establecen eficacia clínica causal."
+        },
+        "design": "historical observational",
+        "evidence_state": "do not use as primary treatment guideline"
+      },
+      "reviewed_for_clinical_use": false
+    },
+    {
+      "source_id": "EBP-CRUCIFER",
+      "topic": "cabbage and cruciferous vegetables",
+      "claim": {
+        "en": "Cabbage provides measured nutrients; glucosinolate breakdown products have food-processing and preclinical mechanisms, but no proven cabbage-specific cancer cure or recurrence prevention.",
+        "es": "El repollo aporta nutrientes medidos; los productos de glucosinolatos muestran mecanismos de procesamiento y preclínicos, pero no hay cura ni prevención de recurrencia demostrada."
+      },
+      "state": "composition established; clinical efficacy bridge absent",
+      "source_url": "https://doi.org/10.3390/foods10122908",
+      "full_record": {
+        "id": "EBP-CRUCIFER",
+        "topic": "cabbage and cruciferous vegetables",
+        "claim": {
+          "en": "Cabbage provides measured nutrients; glucosinolate breakdown products have food-processing and preclinical mechanisms, but no proven cabbage-specific cancer cure or recurrence prevention.",
+          "es": "El repollo aporta nutrientes medidos; los productos de glucosinolatos muestran mecanismos de procesamiento y preclínicos, pero no hay cura ni prevención de recurrencia demostrada."
+        },
+        "design": "food composition + experimental + observational",
+        "source": {
+          "doi": "10.3390/foods10122908",
+          "national_cancer_institute_url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/diet/cruciferous-vegetables-fact-sheet"
+        },
+        "evidence_state": "composition established; clinical efficacy bridge absent"
+      },
+      "reviewed_for_clinical_use": false
+    }
+  ],
+  "condition_contexts": [
+    {
+      "source_id": "CKD",
+      "label": {
+        "en": "Chronic kidney disease",
+        "es": "Enfermedad renal crónica"
+      },
+      "priorities": {
+        "en": "Stage, dialysis status, serum potassium/phosphate, protein needs, sodium, medicines, food preparation and access. Do not automatically ban produce or set a fixed protein/potassium limit.",
+        "es": "Etapa, diálisis, potasio/fósforo séricos, necesidad de proteína, sodio, medicamentos, preparación y acceso. No prohibir automáticamente vegetales ni fijar límites universales."
+      },
+      "guardrail": "requires individualized renal dietitian/clinician guidance",
+      "reviewed_for_clinical_use": false
+    },
+    {
+      "source_id": "DIABETES",
+      "label": {
+        "en": "Diabetes / prediabetes",
+        "es": "Diabetes / prediabetes"
+      },
+      "priorities": {
+        "en": "Carbohydrate quality, fiber, meal patterns, culturally familiar foods, medications and glucose monitoring; no unsupported food-as-drug claims.",
+        "es": "Calidad de carbohidratos, fibra, patrón alimentario, alimentos culturales, medicamentos y medición de glucosa; no afirmar que los alimentos sustituyen medicamentos."
+      },
+      "guardrail": "Individualize; no restrictive diet targets",
+      "reviewed_for_clinical_use": false
+    },
+    {
+      "source_id": "HTN",
+      "label": {
+        "en": "Hypertension / heart health",
+        "es": "Hipertensión / salud cardiovascular"
+      },
+      "priorities": {
+        "en": "DASH/Mediterranean pattern, sodium context, potassium from foods where appropriate, activity and medication adherence.",
+        "es": "Patrón DASH/mediterráneo, contexto de sodio, potasio alimentario según corresponda, actividad y adherencia terapéutica."
+      },
+      "guardrail": "Sodium AI, CDRR and treatment targets are not interchangeable",
+      "reviewed_for_clinical_use": false
+    },
+    {
+      "source_id": "CANCER",
+      "label": {
+        "en": "Cancer prevention and supportive nutrition",
+        "es": "Prevención del cáncer y nutrición de apoyo"
+      },
+      "priorities": {
+        "en": "Overall dietary quality, adequate nutrition, treatment-associated symptoms, food safety and outcomes. Distinguish prevention vs recurrence vs survival vs biomarkers.",
+        "es": "Calidad del patrón alimentario, suficiencia nutricional, síntomas de tratamiento, inocuidad y desenlaces. Distinguir prevención, recurrencia, supervivencia y biomarcadores."
+      },
+      "guardrail": "No substitution for diagnostic imaging, biopsy or oncology treatment",
+      "reviewed_for_clinical_use": false
+    },
+    {
+      "source_id": "THYROID",
+      "label": {
+        "en": "Hyperthyroidism and micronutrient safety",
+        "es": "Hipertiroidismo y seguridad de micronutrientes"
+      },
+      "priorities": {
+        "en": "Assess iodine exposure and nutritional adequacy; avoid concentrated kelp/iodine, ashwagandha and “thyroid-support” blends without clinician review. Nutrition does not replace antithyroid treatment.",
+        "es": "Evaluar exposición a yodo y suficiencia nutricional; evitar kelp/yodo concentrados, ashwagandha y mezclas de “apoyo tiroideo” sin evaluación clínica. La nutrición no sustituye tratamiento."
+      },
+      "guardrail": "Do not prescribe thyroid treatments from food databases",
+      "reviewed_for_clinical_use": false
+    },
+    {
+      "source_id": "ANEMIA",
+      "label": {
+        "en": "Iron / folate / B12 deficiency and anemia",
+        "es": "Deficiencia de hierro / folato / B12 y anemia"
+      },
+      "priorities": {
+        "en": "Food iron plus vitamin C, B12 and folate; assess diagnosis, absorption and need for medical treatment.",
+        "es": "Hierro alimentario con vitamina C, B12 y folato; evaluar diagnóstico, absorción y necesidad de tratamiento clínico."
+      },
+      "guardrail": "Dietary intake is not laboratory diagnosis",
+      "reviewed_for_clinical_use": false
+    },
+    {
+      "source_id": "BONE",
+      "label": {
+        "en": "Osteoporosis / bone health",
+        "es": "Osteoporosis / salud ósea"
+      },
+      "priorities": {
+        "en": "Calcium, vitamin D, protein, resistance activity and individualized care.",
+        "es": "Calcio, vitamina D, proteínas, actividad de fuerza y atención individualizada."
+      },
+      "guardrail": "UV mushroom vitamin D varies enormously by exposure/product",
+      "reviewed_for_clinical_use": false
+    },
+    {
+      "source_id": "B12",
+      "label": {
+        "en": "Vitamin B12 deficiency",
+        "es": "Deficiencia de vitamina B12"
+      },
+      "priorities": {
+        "en": "Document food sources, absorption issues, testing and clinician-directed replacement when needed.",
+        "es": "Documentar fuentes, absorción, pruebas y reposición indicada por profesional cuando sea necesaria."
+      },
+      "guardrail": "Food alone may not correct clinical deficiency",
+      "reviewed_for_clinical_use": false
+    },
+    {
+      "source_id": "PEDIATRIC",
+      "label": {
+        "en": "Infants/toddlers and development",
+        "es": "Lactantes/niños pequeños y desarrollo"
+      },
+      "priorities": {
+        "en": "Life-stage diet, responsive feeding, adequate iron/zinc, sleep and caregiver context; evaluate outcomes beyond food exposure.",
+        "es": "Alimentación por etapa, alimentación responsiva, hierro/zinc, sueño y contexto del cuidador; evaluar desenlaces más allá del consumo."
+      },
+      "guardrail": "No attribution of behavioral outcomes to a nutrient without evidence",
+      "reviewed_for_clinical_use": false
+    },
+    {
+      "source_id": "MED-SAFETY",
+      "label": {
+        "en": "Food–medication interactions",
+        "es": "Interacciones alimento–medicamento"
+      },
+      "priorities": {
+        "en": "Cabbage/vitamin K consistency with warfarin, renal electrolytes, supplement quality and interactions, pregnancy/lactation context.",
+        "es": "Constancia de vitamina K con warfarina, electrólitos en riñón, calidad e interacciones de suplementos y embarazo/lactancia."
+      },
+      "guardrail": "Medical review for interactions and high-risk supplements",
+      "reviewed_for_clinical_use": false
+    },
+    {
+      "source_id": "GASTRITIS_ULCER",
+      "label": {
+        "en": "Gastritis and peptic-ulcer nutrition",
+        "es": "Nutrición para gastritis y úlcera péptica"
+      },
+      "priorities": {
+        "en": "Symptom-guided food tolerability and adequate nutrition; document H. pylori testing/treatment and medication factors; avoid unsupported universal food bans.",
+        "es": "Tolerancia según síntomas y nutrición suficiente; documentar diagnóstico y tratamiento de H. pylori y medicamentos; evitar prohibiciones alimentarias universales."
+      },
+      "guardrail": "provisional context; not a personalized clinical prescription",
+      "reviewed_for_clinical_use": false
+    },
+    {
+      "source_id": "GI_MICROBIOME",
+      "label": {
+        "en": "Gut microbiome and probiotics",
+        "es": "Microbioma intestinal y probióticos"
+      },
+      "priorities": {
+        "en": "Separate fermented foods, strains, and supplements; evidence is indication-specific, and outcomes must not be generalized to cancer cure.",
+        "es": "Separar alimentos fermentados, cepas y suplementos; la evidencia depende de la indicación y no se extrapola a curación del cáncer."
+      },
+      "guardrail": "provisional context; not a personalized clinical prescription",
+      "reviewed_for_clinical_use": false
+    },
+    {
+      "source_id": "PAPAYA",
+      "label": {
+        "en": "Papaya fruit, leaf, and seed safety",
+        "es": "Papaya, hojas y semillas: evidencia y seguridad"
+      },
+      "priorities": {
+        "en": "Distinguish everyday edible ripe fruit from leaf and seed extracts. Candidate exploratory mechanisms are not treatment proof.",
+        "es": "Separar la fruta madura comestible de extractos de hojas y semillas. Los mecanismos propuestos no prueban tratamiento."
+      },
+      "guardrail": "provisional context; not a personalized clinical prescription",
+      "reviewed_for_clinical_use": false
+    },
+    {
+      "source_id": "FOOD_ALLERGIES",
+      "label": {
+        "en": "Food allergies and individual tolerability",
+        "es": "Alergias alimentarias y tolerancia individual"
+      },
+      "priorities": {
+        "en": "Avoid automatic recommendations without allergy review and culturally appropriate substitutions.",
+        "es": "Evitar recomendaciones automáticas sin verificar alergias y sustituciones culturalmente adecuadas."
+      },
+      "guardrail": "provisional context; not a personalized clinical prescription",
+      "reviewed_for_clinical_use": false
+    }
+  ]
+}

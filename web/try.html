@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#176c5b">
+<link rel="manifest" href="/static/nourish.webmanifest">
+<link rel="apple-touch-icon" href="/static/nourish-192.png">
+<link rel="stylesheet" href="/static/community.css">
+<link rel="stylesheet" href="/static/try.css">
+<link rel="stylesheet" href="/static/atlas-language.css?v=inventory-20261112">
+<script defer src="/static/atlas-addon-language.js?v=inventory-20261112"></script>
+<script defer src="/static/read-aloud.js"></script>
+<script defer src="/static/local-profile.js"></script>
+<script defer src="/static/try.js?v=inventory-20261112"></script>
+<title>Try Nourish Atlas / Pruebe Nourish Atlas</title>
+</head>
+<body><main>
+<header id="guest-intro">
+<a href="/"><span lang="en">Nourish Atlas home</span><span lang="es" hidden>Inicio de Nourish Atlas</span></a>
+<div data-atlas-language></div>
+<h1><span lang="en">Try Nourish Atlas</span><span lang="es" hidden>Pruebe Nourish Atlas</span></h1>
+<p><span lang="en">Start here. You can explore, plan meals, and try a simple food journal without signing up.</span><span lang="es" hidden>Comience aquí. Puede explorar, planificar comidas y probar un diario de alimentos sin registrarse.</span></p>
+<div class="guest-actions">
+<a href="#guest-tools"><span lang="en">Explore as a guest</span><span lang="es" hidden>Explorar como visitante</span></a>
+<a href="#install"><span lang="en">Install the app</span><span lang="es" hidden>Instalar la aplicación</span></a>
+</div>
+<div class="access-actions"><button type="button" data-read-target="#guest-intro"><span lang="en">Read aloud</span><span lang="es" hidden>Leer en voz alta</span></button> <button type="button" data-read-stop><span lang="en">Stop reading</span><span lang="es" hidden>Detener lectura</span></button></div><p data-read-status aria-live="polite"></p></header>
+<section id="guest-tools">
+<h2><span lang="en">What would you like to do?</span><span lang="es" hidden>¿Qué le gustaría hacer?</span></h2>
+<ul class="guest-links">
+<li><a href="/static/language-guides.html" data-lang-link data-atlas-copy="languageAccess"><span lang="en">Language guides</span><span lang="es" hidden>Guías de idiomas</span></a></li>
+<li><a href="https://fdc.nal.usda.gov/food-search/"><span lang="en">Search USDA foods</span><span lang="es" hidden>Buscar alimentos en el USDA</span></a></li>
+<li><a data-guest-link href="/static/community.html#daily"><span lang="en">Plan meals</span><span lang="es" hidden>Planificar comidas</span></a></li>
+<li><a href="#guest-journal"><span lang="en">Try the food journal</span><span lang="es" hidden>Probar el diario de alimentos</span></a></li>
+<li><a data-guest-link href="/static/community.html#fluid"><span lang="en">Track fluids</span><span lang="es" hidden>Registrar líquidos</span></a></li>
+<li><a data-guest-link href="/static/community.html#pantry"><span lang="en">Find food assistance</span><span lang="es" hidden>Buscar ayuda alimentaria</span></a></li>
+<li><a data-guest-link href="/static/community.html#gym"><span lang="en">Visit Gym Bunny</span><span lang="es" hidden>Visitar Gym Bunny</span></a></li>
+<li><a data-guest-link href="/static/community.html"><span lang="en">See all community resources</span><span lang="es" hidden>Ver todos los recursos comunitarios</span></a></li>
+</ul>
+</section>
+<section id="guest-help">
+<h2><span lang="en">Atlas Help Assistant</span><span lang="es" hidden>Asistente de Nourish Atlas</span></h2>
+<p><span lang="en">Ask where to find a tool. On supported computers, the assistant can use your browser’s on-device AI to match your question to an Atlas resource. Built-in help answers are available on other devices. Keep names and medical details out of your question.</span><span lang="es" hidden>Pregunte dónde encontrar una herramienta. En computadoras compatibles, el asistente puede usar la IA del navegador para relacionar la pregunta con un recurso del Atlas. En otros dispositivos encontrará respuestas de ayuda integradas. Evite escribir nombres o datos médicos.</span></p>
+<form id="guest-help-form">
+<label for="guest-question" data-atlas-copy="helpQuestion"><span lang="en">Your question, for example “Where can I find a food bank?”</span><span lang="es" hidden>Su pregunta, por ejemplo «¿Dónde encuentro un banco de alimentos?»</span></label>
+<input id="guest-question" type="text" maxlength="300" required autocomplete="off">
+<button id="guest-ask" data-atlas-copy="ask" type="submit"><span lang="en">Ask</span><span lang="es" hidden>Preguntar</span></button>
+</form>
+<p id="guest-answer" aria-live="polite"></p>
+<p><a id="guest-answer-link" hidden></a></p>
+<button type="button" data-read-target="#guest-answer" hidden><span lang="en">Read answer aloud</span><span lang="es" hidden>Leer la respuesta en voz alta</span></button>
+</section>
+<section id="guest-journal"><p><a data-lang-link data-atlas-copy="takePhoto" data-atlas-diary-link="#guest-date" href="/static/photo-diary.html"><span lang="en">Take meal photo</span><span lang="es" hidden>Tomar foto de la comida</span></a></p>
+<h2><span lang="en">Guest food journal</span><span lang="es" hidden>Diario de alimentos para visitantes</span></h2>
+<p><span lang="en">Use your own words to note what you ate. Saving here keeps your notes in this browser. Download a copy before clearing browser data or changing devices. Guest notes and plans do not sync to an account.</span><span lang="es" hidden>Anote con sus propias palabras lo que comió. Al guardar, las notas quedan en este navegador. Descargue una copia antes de borrar datos del navegador o cambiar de dispositivo. Las notas y planes de visitante no se sincronizan con una cuenta.</span></p>
+
+<div id="device-profile">
+<h3><span lang="en">Private profile on this device</span><span lang="es" hidden>Perfil privado en este dispositivo</span></h3>
+<p><span lang="en">Protect your journal with a passphrase. Creating a profile encrypts the guest journal already saved in this browser and opens it here. No name, email, or phone number is requested. Avoid including identifying details in your notes.</span><span lang="es" hidden>Proteja su diario con una frase de contraseña. Al crear un perfil se cifra el diario de visitante ya guardado en este navegador y se abre aquí. No se solicita nombre, correo ni teléfono. Evite incluir datos de identificación en sus notas.</span></p>
+<form id="device-profile-form" method="post" hidden>
+<p id="profile-create-hint"><span lang="en">Choose a unique passphrase of at least 12 characters. Keep it private. If you forget it, the encrypted journal cannot be recovered.</span><span lang="es" hidden>Elija una frase de contraseña única de al menos 12 caracteres. Manténgala en privado. Si la olvida, no se podrá recuperar el diario cifrado.</span></p>
+<label for="profile-passphrase"><span lang="en">Passphrase</span><span lang="es" hidden>Frase de contraseña</span></label>
+<input id="profile-passphrase" type="password" maxlength="256" autocomplete="off" required>
+<div id="profile-confirm-row">
+<label for="profile-confirm"><span lang="en">Repeat passphrase</span><span lang="es" hidden>Repita la frase de contraseña</span></label>
+<input id="profile-confirm" type="password" maxlength="256" autocomplete="off">
+</div>
+<button id="profile-submit" type="submit">
+<span id="profile-create-label"><span lang="en">Create private profile</span><span lang="es" hidden>Crear perfil privado</span></span>
+<span id="profile-open-label" hidden><span lang="en">Unlock journal</span><span lang="es" hidden>Desbloquear diario</span></span>
+</button>
+</form>
+<p id="profile-open-info" hidden><span lang="en">The journal locks after 15 minutes of inactivity or when you leave this page. Save your edits before locking.</span><span lang="es" hidden>El diario se bloquea tras 15 minutos de inactividad o al salir de esta página. Guarde sus cambios antes de bloquearlo.</span></p>
+<button id="profile-lock" type="button" hidden><span lang="en">Lock journal</span><span lang="es" hidden>Bloquear diario</span></button>
+<p id="profile-status" aria-live="polite"></p>
+<details><summary><span lang="en">Profile privacy</span><span lang="es" hidden>Privacidad del perfil</span></summary>
+<p><span lang="en">Only this journal is protected by the profile. Meal plans and fluid records have separate browser storage. A downloaded journal copy is readable by anyone with access to the file. Clearing this browser’s site data deletes the profile and journal.</span><span lang="es" hidden>El perfil solo protege este diario. Los planes de comidas y los registros de líquidos se guardan por separado en el navegador. Cualquiera con acceso a una copia descargada puede leerla. Borrar los datos de este sitio elimina el perfil y el diario.</span></p>
+<p><span lang="en">Keep your passphrase unique and lock the journal before stepping away.</span><span lang="es" hidden>Use una frase de contraseña única y bloquee el diario antes de alejarse.</span> <a href="https://apps.dhs.lacounty.gov/Content/CEF/ACNHandbook.pdf"><span lang="en">LA County DHS security guidance</span><span lang="es" hidden>Orientación de seguridad de DHS del condado de Los Ángeles</span></a></p>
+</details>
+</div>
+<form id="guest-journal-form">
+<label for="guest-date" data-atlas-copy="date"><span lang="en">Day</span><span lang="es" hidden>Día</span></label>
+<input id="guest-date" type="date" required>
+<label for="guest-meals" data-atlas-copy="journal"><span lang="en">Meals, snacks, and portions</span><span lang="es" hidden>Comidas, refrigerios y porciones</span></label>
+<textarea id="guest-meals" rows="4" maxlength="4000" required></textarea>
+<button type="submit" data-atlas-copy="save"><span lang="en">Save on this device</span><span lang="es" hidden>Guardar en este dispositivo</span></button>
+<button type="button" id="guest-export"><span lang="en">Download journal copy</span><span lang="es" hidden>Descargar copia del diario</span></button>
+<button type="button" id="guest-delete"><span lang="en">Delete saved day</span><span lang="es" hidden>Borrar día guardado</span></button>
+<p id="guest-journal-status" aria-live="polite"></p>
+</form>
+</section>
+<section id="install"><div class="access-actions"><button type="button" data-read-target="#install"><span lang="en">Read aloud</span><span lang="es" hidden>Leer en voz alta</span></button> <button type="button" data-read-stop><span lang="en">Stop reading</span><span lang="es" hidden>Detener lectura</span></button></div>
+<h2><span lang="en">Put Nourish Atlas on your screen</span><span lang="es" hidden>Agregue Nourish Atlas a su pantalla</span></h2>
+<button type="button" id="guest-install" hidden><span lang="en">Install Nourish Atlas</span><span lang="es" hidden>Instalar Nourish Atlas</span></button>
+<ul>
+<li><strong>iPhone / iPad</strong> <span lang="en">Open this page in Safari. Tap Share → Add to Home Screen. If shown, turn on Open as Web App, then tap Add.</span><span lang="es" hidden>Abra esta página en Safari. Toque Compartir → Agregar a inicio. Si aparece la opción, active Abrir como app web y toque Agregar.</span></li>
+<li><strong>Android</strong> <span lang="en">Open this page in Chrome. Tap ⋮ → Add to home screen → Install, if shown.</span><span lang="es" hidden>Abra esta página en Chrome. Toque ⋮ → Agregar a la pantalla principal → Instalar, si aparece.</span></li>
+<li><strong><span lang="en">Computer</span><span lang="es" hidden>Computadora</span></strong> <span lang="en">In Chrome, open ⋮ → Cast, save, and share → Install page as app. On a Mac with Safari, choose File → Add to Dock if available.</span><span lang="es" hidden>En Chrome, abra ⋮ → Enviar, guardar y compartir → Instalar página como aplicación. En una Mac con Safari, elija Archivo → Agregar al Dock si está disponible.</span></li>
+</ul>
+<p><span lang="en">You can also bookmark this page and open it in your browser.</span><span lang="es" hidden>También puede guardar esta página como marcador y abrirla en el navegador.</span></p>
+<p><a href="https://support.apple.com/guide/iphone/iphea86e5236/ios">Apple</a> · <a href="https://support.google.com/chrome/answer/9658361">Chrome</a></p>
+</section>
+<section id="guest-account">
+<h2><span lang="en">Want an account later?</span><span lang="es" hidden>¿Quiere una cuenta más adelante?</span></h2>
+<p><span lang="en">Creating an account is optional. Registration currently uses an invitation from a Nourish Atlas administrator. An account opens the signed-in food journal. You can keep using the guest tools and save a local copy of your journal while you wait.</span><span lang="es" hidden>Crear una cuenta es opcional. Por ahora, el registro requiere una invitación de un administrador de Nourish Atlas. Una cuenta da acceso al diario con sesión iniciada. Mientras tanto, puede seguir usando las herramientas de visitante y guardar una copia local del diario.</span></p>
+<p><a href="#device-profile"><span lang="en">Create or open a private profile on this device</span><span lang="es" hidden>Crear o abrir un perfil privado en este dispositivo</span></a></p>
+<p><a href="/"><span lang="en">Sign in to my account</span><span lang="es" hidden>Iniciar sesión en mi cuenta</span></a> · <a href="/static/register.html"><span lang="en">I have an invitation</span><span lang="es" hidden>Tengo una invitación</span></a></p>
+</section>
+<footer><a data-lang-link href="/static/copyright.html"><span lang="en">Copyright and permissions</span><span lang="es" hidden>Derechos de autor y permisos</span></a></footer></main>
+</body></html>

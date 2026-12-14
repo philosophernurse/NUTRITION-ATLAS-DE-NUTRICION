@@ -1,0 +1,601 @@
+{
+  "recovered_at": "2026-11-22",
+  "origin": "Production deployment source archive; not equivalent to repository main",
+  "files": [
+    {
+      "path": ".python-version",
+      "sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d",
+      "bytes": 5
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    {
+      "path": "README.md",
+      "sha256": "b018dc62bbbd86f25d4baa8f19ecce11bc0a2194514832bc58104fd35a225a1e",
+      "bytes": 15882
+    },
+    {
+      "path": "RECIPES.md",
+      "sha256": "9d2dd3775f12ea82aa7f0b85ef677456e0cb0ff88c6f16c787f8880f834308f3",
+      "bytes": 2686
+    },
+    {
+      "path": "alembic/env.py",
+      "sha256": "a2a94cf690273b7bf2ed308385e7b18334d1a96cdd8ceffe1a3c87bcc6e5b2cb",
+      "bytes": 1287
+    },
+    {
+      "path": "alembic/versions/0001_research_staging.py",
+      "sha256": "26025e71d0e26ea86d8bdb0b1eaa511e857fa947c81579a0cb46a3a77158c53d",
+      "bytes": 1282
+    },
+    {
+      "path": "alembic/versions/0002_evidence_state_text.py",
+      "sha256": "1c3ab6a5b941352c313b3edea93fc475648a0fcc3517df35f1cf4ce1ced18a08",
+      "bytes": 368
+    },
+    {
+      "path": "alembic/versions/0003_account_recovery.py",
+      "sha256": "a674c1d97d9ed10dd3022ed85b2c2b401c36bf6b4161abff15bf5449c4deb0fc",
+      "bytes": 1757
+    },
+    {
+      "path": "alembic.ini",
+      "sha256": "0ad33dd71da7d03284db7c259228aa602e26951f9c7481833bc4c4574ca0b07a",
+      "bytes": 604
+    },
+    {
+      "path": "app.py",
+      "sha256": "c8ed8e8d15b7c4658a3a571afd6af36f4605f4cf2b1107a2cde05da35e592df8",
+      "bytes": 370
+    },
+    {
+      "path": "mise.local.toml",
+      "sha256": "19b8247e3b53e592719b9b8cecc2946fcb193ec8606847864aaa4922bb47b11d",
+      "bytes": 82
+    },
+    {
+      "path": "mohim/__init__.py",
+      "sha256": "40dd82567c4e4cc8de4a837fd3e6e564cff2df32c51a06eb8f8a79498578edef",
+      "bytes": 73
+    },
+    {
+      "path": "mohim/asgi.py",
+      "sha256": "9da5fba907b59f4f2becadec4cb9e4d27ab6d64ec8a555195614ae352157ae2e",
+      "bytes": 21
+    },
+    {
+      "path": "mohim/config.py",
+      "sha256": "c1a4da5a0ba019f900349bcad57412eefc555e9e1dd70f26256f1a90bf7def81",
+      "bytes": 2732
+    },
+    {
+      "path": "mohim/intake_energy.py",
+      "sha256": "fc196f4ad0b84b2c8a7b9a50cd82e9e7c624d20192dc64d76b0e37ff4031ba46",
+      "bytes": 2860
+    },
+    {
+      "path": "mohim/invitations.py",
+      "sha256": "8b55cc5665c44b50bdec9539ae187e0295ac62e3189899f3891e0e4fa35cb658",
+      "bytes": 16866
+    },
+    {
+      "path": "mohim/main.py",
+      "sha256": "50618107febc1f68772aa449b23922a3ecab506d972ba568c9485ac43a920995",
+      "bytes": 20468
+    },
+    {
+      "path": "mohim/manage.py",
+      "sha256": "99dda86f8aa0d449941d02ca4e067188a3e3452e0da0e7052c90a222bfd08bd7",
+      "bytes": 4005
+    },
+    {
+      "path": "mohim/models.py",
+      "sha256": "c7ea6a7b6d4cc6d2f4a6143970e55335ff01bd10e4117ec4d17a655a8b4da8b4",
+      "bytes": 7841
+    },
+    {
+      "path": "mohim/public_access.py",
+      "sha256": "bb2eb95a84a8c3427229769273d111f45456678f1206ff1e1287ab424c5362f7",
+      "bytes": 11288
+    },
+    {
+      "path": "mohim/recovery.py",
+      "sha256": "356ce220749fb53c295a4f2da302cc8d5ca0345d4a768260fcc204733cad946f",
+      "bytes": 10128
+    },
+    {
+      "path": "mohim/safe_logging.py",
+      "sha256": "2f112090cb6d4e9009f98bd2b2f6bbc6189d2a18d44703a4adb127b9e2f784ce",
+      "bytes": 1696
+    },
+    {
+      "path": "mohim/security.py",
+      "sha256": "29e36f72bfec7f091f41a699b2eeca15d426e36aec46c54df74b8b2d90526ab9",
+      "bytes": 2573
+    },
+    {
+      "path": "mohim/usda.py",
+      "sha256": "adc71028cfc3b48741daa041f87aad4dae8a04cfe9f8631641c8ccd86c15321c",
+      "bytes": 4375
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "9e0beab4fd512bb2337df27161d2207adfb029ed3a14c680aa15c7781b2a9657",
+      "bytes": 165
+    },
+    {
+      "path": "seed/research_public.json",
+      "sha256": "77be022a682538e79947d98564a8c7d27710206613ab2b543658386aaa94d27e",
+      "bytes": 35307
+    },
+    {
+      "path": "vercel.json",
+      "sha256": "20cd8b1642efff94c866c7fddefd9ec74f486931da92906c8eb0c177db0a0f18",
+      "bytes": 83
+    },
+    {
+      "path": "web/Exercise_Atlas_Cardiometabolic_EN_ES.docx",
+      "sha256": "f1a826c8210c3261877e674d5c5d32561f665b106d6cba842ee08fc45c5e9960",
+      "bytes": 53978
+    },
+    {
+      "path": "web/account-link.css",
+      "sha256": "705f94a06d568e4e2ef45366a89abcabf40ec769ee3f587146d6c05a2b2b7d49",
+      "bytes": 888
+    },
+    {
+      "path": "web/account.css",
+      "sha256": "db581e7e937831d74359da67bd90b49ecb917cf45609525c16a00ba320e707b1",
+      "bytes": 2631
+    },
+    {
+      "path": "web/account.html",
+      "sha256": "edda5022d9011a3ec3beabd6ec2e4606db974666ae81d6b58b3ecbeaece3ca6c",
+      "bytes": 4538
+    },
+    {
+      "path": "web/account.js",
+      "sha256": "339a942d5d875f3ec8617086302c301afe11718b415a3bc89697b804e67bcc44",
+      "bytes": 2502
+    },
+    {
+      "path": "web/allen-functional-cognition-source.txt",
+      "sha256": "75bc027bc2600677a445dd012e749a53971c6088a3ea24ecf19199ba0742e02a",
+      "bytes": 141350
+    },
+    {
+      "path": "web/allen-functional-cognition-v1.pdf",
+      "sha256": "7e8490d95512e26a71cad05f8b0cb2a8107bd03782d31761461904ce8b827765",
+      "bytes": 768085
+    },
+    {
+      "path": "web/allen-functional-cognition.css",
+      "sha256": "52071b7cfdda32fd9ca5a53df6c0ff09cbc1513c92c122ecf6bf2e7ce2a29ded",
+      "bytes": 1540
+    },
+    {
+      "path": "web/allen-functional-cognition.html",
+      "sha256": "77e88ac6402a4b326d2b0759b7a837e0748281d9c2aaf1abbef84d395654241e",
+      "bytes": 11650
+    },
+    {
+      "path": "web/allen-functional-cognition.js",
+      "sha256": "c11642bfb825ab39b3a33e3df943271a909072a4258cda4eaca895ecff547e08",
+      "bytes": 579
+    },
+    {
+      "path": "web/allen-functional-cognition.json",
+      "sha256": "4e008005fbb15580ea53b5b908c799bb071289816d45039f7b22a4507e6d3df7",
+      "bytes": 2608
+    },
+    {
+      "path": "web/app.js",
+      "sha256": "9b0d30160f377ee48e2dd9ccda75fd36f3ddcb9657659ec7c828d5ac8820dff4",
+      "bytes": 29578
+    },
+    {
+      "path": "web/atlas-addon-language.js",
+      "sha256": "fecf7b7076afe560854a1e35b539280bd99d82e7d11a2755b22cc912c47d7a77",
+      "bytes": 15375
+    },
+    {
+      "path": "web/atlas-addons.css",
+      "sha256": "6aa7781c27661ead67a6d15851ba8ec61ce25eaabb9b3aa28c1d7b9331b2efca",
+      "bytes": 1666
+    },
+    {
+      "path": "web/atlas-bridge.css",
+      "sha256": "b0ff001d089d58c471e80fa5a2eb8d8e9b3ec844010a64460db416b9bb1020f5",
+      "bytes": 6974
+    },
+    {
+      "path": "web/atlas-language.css",
+      "sha256": "1606e8842235cc3b81cac16f4eaf23b1c128dae52b5a3d3cfbee81407466f492",
+      "bytes": 796
+    },
+    {
+      "path": "web/atlas-reference.css",
+      "sha256": "7404641906e22be911113f6064c31ae4cf80d539bced3b29e064eca60098299e",
+      "bytes": 17032
+    },
+    {
+      "path": "web/atlas-ui.js",
+      "sha256": "26b7c9aed4c98dddc1afa65978c4ddbb02d4673a71ed7271fc20836045828a17",
+      "bytes": 3765
+    },
+    {
+      "path": "web/breast-cancer-evidence.html",
+      "sha256": "09123da53a37795ce7f5d3dcedabdf3244959fe42dea707dce239d4c88d0bf5f",
+      "bytes": 32026
+    },
+    {
+      "path": "web/breast-cancer-review-v0.2-amendment-ledger.txt",
+      "sha256": "08fe34b852028380e0721011089f25bbd5d58a68284911998ec6085891e9e4bc",
+      "bytes": 2749
+    },
+    {
+      "path": "web/breast-cancer-review-v0.2-original-manifest.txt",
+      "sha256": "eb014494aa051d9ab0fc9357ab5226307ccb2341b4c583dae8ebaa98e139aa01",
+      "bytes": 1599
+    },
+    {
+      "path": "web/breast-cancer-review-v0.2-protocol.txt",
+      "sha256": "b1f0dddb9824549525676699100c94cdb602b1aaebb617c0891de91ecf92f46d",
+      "bytes": 96639
+    },
+    {
+      "path": "web/breast-cancer-review-v0.2-reference-audit.txt",
+      "sha256": "f7826a6dccad43ebdcfa2afbe970b13966e69985ffac611f4155e03898c27613",
+      "bytes": 2328
+    },
+    {
+      "path": "web/breast-cancer-review-v0.2-search-strategies.txt",
+      "sha256": "33daf8bebbe93335f234db267da441f47444324c419a16e386546c59f80a8573",
+      "bytes": 42436
+    },
+    {
+      "path": "web/breast-cancer-umbrella.html",
+      "sha256": "b898c1529bf40e6a0d9c0fddf63e2aa44778e0d9603d40431f4747b8f4ffa938",
+      "bytes": 15300
+    },
+    {
+      "path": "web/community.css",
+      "sha256": "ca64c8a84a3c4f3b78d63ff329b2be37e9b1757b63dce8f08d1169f3a7594408",
+      "bytes": 1839
+    },
+    {
+      "path": "web/community.html",
+      "sha256": "4b33f79f9eb0842dcf6c680d5387f8bd25a91baa336e65f4313f8e3315498785",
+      "bytes": 33170
+    },
+    {
+      "path": "web/community.js",
+      "sha256": "dc7cf22aa26444c4294cbcb75c884d5ba854141365dced18e02279fbf7367acb",
+      "bytes": 5283
+    },
+    {
+      "path": "web/copyright.html",
+      "sha256": "d3fe0c74c4ded06b798c78d3598f323fd3c9651e727c192cdd1eea03491815ff",
+      "bytes": 2423
+    },
+    {
+      "path": "web/exercise-atlas.css",
+      "sha256": "2620f9aae10273338534a63b893e8364928205dea1d88f2ecdbe22c8096066c0",
+      "bytes": 2423
+    },
+    {
+      "path": "web/exercise-evidence.html",
+      "sha256": "1225a364dd997308962d8b6895201727ab3c690533ce0e2a52ee0cda9bb7d324",
+      "bytes": 60872
+    },
+    {
+      "path": "web/framework-core.js",
+      "sha256": "b0d17450c298d31328ed66a0c6a6af80341552882d04b905c4efa2022cd34a7a",
+      "bytes": 1233
+    },
+    {
+      "path": "web/framework-document.html",
+      "sha256": "ab0251db46c14cc361c54504c715c0fe60aa4a03ca5a32ade5d5f962fc5ba04d",
+      "bytes": 18243
+    },
+    {
+      "path": "web/framework.css",
+      "sha256": "0692a19421e9b385080177f2efdd4666cc7b8739db25e5d0d0d2d86b80c13ca5",
+      "bytes": 1989
+    },
+    {
+      "path": "web/framework.js",
+      "sha256": "5c976e462e2eb4c65dc09d51b3bc203b297f177d95f41f8cbed77ea6df20c77b",
+      "bytes": 13892
+    },
+    {
+      "path": "web/guest-journal.js",
+      "sha256": "0393895018b73c90c01681a9d23c8ed8b5db6f844d5d87f681749bca31ea1c18",
+      "bytes": 3634
+    },
+    {
+      "path": "web/index.html",
+      "sha256": "c38839b2b226854fedccec8e9a00dbdf2e14e1495d6d8bdcd406fe952a557e88",
+      "bytes": 59381
+    },
+    {
+      "path": "web/invite-access.css",
+      "sha256": "e36b2faf58de364360b3359e7356f3744d4c5756ee3c7436ae96ff0bf82d0830",
+      "bytes": 2009
+    },
+    {
+      "path": "web/invite-admin.html",
+      "sha256": "679a39d1758af6f149e4b4c486e6eabd65b956739daa300e1353f37ca9f97520",
+      "bytes": 6166
+    },
+    {
+      "path": "web/invite-admin.js",
+      "sha256": "2f1c21a75e24d735e91056b9436929bda39de150be2a6997d19fecf9a605f279",
+      "bytes": 4378
+    },
+    {
+      "path": "web/invite-nav.css",
+      "sha256": "fae084634ed3d7f247a05b7a4461fbe3ed3a34d6b27ba7c8ab15cbf11d7954f5",
+      "bytes": 207
+    },
+    {
+      "path": "web/invite-nav.js",
+      "sha256": "00d2228e992c88bba1c73b831ee6ba4fc3b0a33650eb54a804d78329bd713aa5",
+      "bytes": 1174
+    },
+    {
+      "path": "web/language-guides.css",
+      "sha256": "28c84f2041f79cdcee0ea154cc0531290420d41348af6eb7be8f85ade1c3a35e",
+      "bytes": 799
+    },
+    {
+      "path": "web/language-guides.html",
+      "sha256": "21681885f302dc6bba8050fb1d558e730d81b343e0323ecc3ba7bace19365b14",
+      "bytes": 9090
+    },
+    {
+      "path": "web/local-profile.js",
+      "sha256": "ece0e034662452ded7858ea405734fb0d8350a9243bb3c9975b850f44317ef1c",
+      "bytes": 5832
+    },
+    {
+      "path": "web/microbiome-immunity-cancer-poster.html",
+      "sha256": "d75c865b0eddd1edf7ec4fffc3efc230765f5599b6b3151207aff018fcbad0ee",
+      "bytes": 5367
+    },
+    {
+      "path": "web/microbiome-study-poster.css",
+      "sha256": "d8d7a27ea5defaa6fd6a1b440135d76ab8f02f0b31efd04171cafb493b2ce08c",
+      "bytes": 114
+    },
+    {
+      "path": "web/microbiome-study-poster.jpg",
+      "sha256": "5f4b3059e1e7cd24f3a374803f661362623be9e3fbac3c5eb0370174102999de",
+      "bytes": 551877
+    },
+    {
+      "path": "web/mimi-mugi-poster.jpg",
+      "sha256": "ddc1ba6f55cdff0d907aeca8c2dc0c55ff12122c339e59016b23efbef3483d5b",
+      "bytes": 79446
+    },
+    {
+      "path": "web/mimi-mugi-preview.mp4",
+      "sha256": "3c07734d405d4750672fa43f9d1b4d868fda76fae09ad6424a459ffea04cbc69",
+      "bytes": 438993
+    },
+    {
+      "path": "web/mimi-mugi.css",
+      "sha256": "ff4fb6ff6df2c707b671e427871ac987b8c629634798030cfd535fe8dcb56ac4",
+      "bytes": 1261
+    },
+    {
+      "path": "web/mimi-mugi.html",
+      "sha256": "fd65cb781bc632930945b335fbfd1a092d14b66267cffeb4f2ec7674aeb60c4e",
+      "bytes": 1726
+    },
+    {
+      "path": "web/mit-lab-aire-sombra.svg",
+      "sha256": "ac9753a083ae437a3a7445272409467af1d86af441a515bc4a8f2a7ec52c9188",
+      "bytes": 19342
+    },
+    {
+      "path": "web/mit-lab-lagartijas.svg",
+      "sha256": "04fe1ac7e5ee923524c7654144d866373ab7ab7240439b1978618085d5b41c35",
+      "bytes": 17510
+    },
+    {
+      "path": "web/mit-lab-temperatura-6.svg",
+      "sha256": "86ca5b1165f34bdd4c50ad0555aebed057fa07bb4a078682860c7d29eadc71c0",
+      "bytes": 16944
+    },
+    {
+      "path": "web/mit-laboratorio-fuente-es.txt",
+      "sha256": "a112d0984096203029a821184f8c0681f5a4aa927cb8f546df5b207ce75073d1",
+      "bytes": 26011
+    },
+    {
+      "path": "web/mit-laboratorio.css",
+      "sha256": "57b0ef61bc81d5124d8dc2b3d6aaea2e600166c0b627b5f16eff8da49d45947f",
+      "bytes": 2718
+    },
+    {
+      "path": "web/mit-laboratorio.html",
+      "sha256": "6f34a3caea1b710f2b91c1dc5b56d0e164b7af750e5a989213f1ff19595cf7ba",
+      "bytes": 37982
+    },
+    {
+      "path": "web/nourish-192.png",
+      "sha256": "818186c67391a9891107ed64f8471879eec69d52e9a747644bf8dbeec35b2d5a",
+      "bytes": 890
+    },
+    {
+      "path": "web/nourish-512.png",
+      "sha256": "35b6effd9d95250b803615c1f08db81ebab8101fa17dd274f0db2268b912087e",
+      "bytes": 2385
+    },
+    {
+      "path": "web/nourish-guest-sw.js",
+      "sha256": "aef9ac0448005f6822904401ca65e81ff9e0447c2197813cf492c6cb4735a03c",
+      "bytes": 1458
+    },
+    {
+      "path": "web/nourish.webmanifest",
+      "sha256": "cb56cc3d1f69fe49f6d4a63edd9529f10f8cae35b3c13591b43dc34a17ce6f51",
+      "bytes": 549
+    },
+    {
+      "path": "web/nutrition-framework-v0.1.md",
+      "sha256": "4e7822fec0aa124e033c80a2957d04afc24fdd4dc747e651f6fb8fd43d73df79",
+      "bytes": 17846
+    },
+    {
+      "path": "web/photo-depth.js",
+      "sha256": "d1f4b486769a573368df5101d597a59a7ea111f9590f7a5d591dbd5057fb99cb",
+      "bytes": 5629
+    },
+    {
+      "path": "web/photo-diary.html",
+      "sha256": "462227de4f7a91956c5a85294afe84a602fc2a05316324be89a903636c3425d6",
+      "bytes": 11028
+    },
+    {
+      "path": "web/photo-diary.js",
+      "sha256": "d0b2637926b73b8ba51c6acf9dbb23ab0f41386bff2850a835c451a8bde7617c",
+      "bytes": 29733
+    },
+    {
+      "path": "web/read-aloud.js",
+      "sha256": "8e1305356390f53885a432610d7ec124626b8b12a94936dc4aecbceece8c2883",
+      "bytes": 3626
+    },
+    {
+      "path": "web/recipes.css",
+      "sha256": "099f86b3dd140eccd1d1a4a3de6c35b23cf87aea17b1da821d5abf5762573fe6",
+      "bytes": 2325
+    },
+    {
+      "path": "web/recipes.html",
+      "sha256": "35b55c57cdc7f5e82c9c02f487bbe54055ed38083256eee768ce07f2bbf0cafc",
+      "bytes": 2972
+    },
+    {
+      "path": "web/recipes.js",
+      "sha256": "97c96dc30a1798dd054261346068198809cf62c51cba7b84ec87788aa0be6913",
+      "bytes": 4930
+    },
+    {
+      "path": "web/recipes.json",
+      "sha256": "bdeab41947edf8e61e994886f27e6303f7fa38665745b1e59b087b3e5d8760e3",
+      "bytes": 23152
+    },
+    {
+      "path": "web/recover.html",
+      "sha256": "570e2e76aa729926dab0047ec45e18e301d724c90103c7135063b2c277e8d303",
+      "bytes": 2447
+    },
+    {
+      "path": "web/recovery-ui.css",
+      "sha256": "8341f298a83a07d3834a7dbc5dbf6e4eb2de52444a585c2d55f8ee7e1dbc823d",
+      "bytes": 1112
+    },
+    {
+      "path": "web/recovery-ui.js",
+      "sha256": "59956a9091c31cd97ba360609f5b04f0518be5f20c62a6620216c6c873d13e25",
+      "bytes": 1801
+    },
+    {
+      "path": "web/recovery.css",
+      "sha256": "9a26ff885e3f35164ea8c4767283ccee17cb444e68d381ea783a8dd11fbca7be",
+      "bytes": 983
+    },
+    {
+      "path": "web/recovery.js",
+      "sha256": "dccb4943dae166ae4f9a5e7284bfbcede8e1eb2791316b2a80e1be65504c5e60",
+      "bytes": 1801
+    },
+    {
+      "path": "web/register.html",
+      "sha256": "ba8f79dd7f56aa402d11b5931ea5e6fe5e220bcd35189b87f10c57ec9d155c60",
+      "bytes": 5678
+    },
+    {
+      "path": "web/register.js",
+      "sha256": "e08d584a27f33dedb8408528df36ab05962f9b846b88a826d8c3fdaaf88c52b3",
+      "bytes": 4112
+    },
+    {
+      "path": "web/research-methods.html",
+      "sha256": "4938363a18db8f6e0c7b732c6910fa2bfa60c29f4e0416b1459bedf7b0be45cc",
+      "bytes": 6353
+    },
+    {
+      "path": "web/research-schema-source.txt",
+      "sha256": "2aeec7e4bb9024a3dfdd0fade5493f2fdfee8a74faad592f66e9e867c7dcb558",
+      "bytes": 58818
+    },
+    {
+      "path": "web/research-schema.css",
+      "sha256": "acab41c3d8237f9e597e241330c9f46aaaae964ab8c2d8bf104bc424f1d02eb9",
+      "bytes": 2068
+    },
+    {
+      "path": "web/research-schema.html",
+      "sha256": "060b37e96db749adc8ceec421c114c218685f765bbdc7b5f911d53618d3e5266",
+      "bytes": 5790
+    },
+    {
+      "path": "web/research-schema.js",
+      "sha256": "7c524e2c6dc9e522e4f8fd7d571459582f69dfca5c59888552bb10755eed91ca",
+      "bytes": 3432
+    },
+    {
+      "path": "web/research-schema.json",
+      "sha256": "1c3a3938fc76820821997613fce9371f6a98cf3a00dd5eec5103bf4e0a34e239",
+      "bytes": 125944
+    },
+    {
+      "path": "web/research-schema.sql",
+      "sha256": "c24589435cb96a2e013855eef92e17599c83a62a8f81299ea3517151ea64de87",
+      "bytes": 239097
+    },
+    {
+      "path": "web/research-watch-biohub-gates.html",
+      "sha256": "1d1b419c72fbeb844267f6db85ba4c79ac4df3fad676b42cc756703cbe58a7e2",
+      "bytes": 9963
+    },
+    {
+      "path": "web/session-logout.css",
+      "sha256": "53cad7796c40d264d643f57e91ccf566f058e7a0cf047988f5c14d7400cbfd10",
+      "bytes": 689
+    },
+    {
+      "path": "web/session-logout.js",
+      "sha256": "ab477f75ca8724fc230c684ee435f4405f44087a139239226d4f9be2a79ba204",
+      "bytes": 3654
+    },
+    {
+      "path": "web/style.css",
+      "sha256": "70aaf8012e451e27f722d7de76d5479685bd2032ff8375b02ce98a157c99a021",
+      "bytes": 7484
+    },
+    {
+      "path": "web/try.css",
+      "sha256": "1b657c036a6267f00c7886ad9fd293e22eddc42d354cf3b83537b1e6748f0c01",
+      "bytes": 577
+    },
+    {
+      "path": "web/try.html",
+      "sha256": "895de713c52914353543d8a52cee324cfbe079e71960fa1903bfb548733ab5d4",
+      "bytes": 13682
+    },
+    {
+      "path": "web/try.js",
+      "sha256": "adc8976fc3001b9c711c1eb8c85535093bdd6838169316eec863f2461e7acd8a",
+      "bytes": 13030
+    }
+  ]
+}

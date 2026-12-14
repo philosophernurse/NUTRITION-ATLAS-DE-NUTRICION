@@ -1,0 +1,1421 @@
+This is the text extraction of the original 20-page protocol v0.2. Original formatted DOCX/PDF are separately archived and remain layout-authoritative.
+
+<PARSED TEXT FOR PAGE: 1 / 20>
+                                                    MOHIM–MIEHIP RDE | INTERNATIONAL BREAST CANCER UMBRELLA REVIEW
+
+
+
+
+International Breast Cancer
+Evidence Umbrella Review
+Nonpharmacological interventions and clinically meaningful outcomes: multilingual
+overview of systematic reviews and meta-analyses
+PROTOCOL v0.2 | PRE-REGISTRATION CANDIDATE | 31 OCTOBER 2026
+
+MOHIM–MIEHIP Research & Digital Ecosystem (RDE) — v0.2 pre-registration candidate; formal approval, PRESS,
+pilot hit counts and prospective registration PENDING.
+
+Control item                                               Current designation
+
+Review design                                              International umbrella review / overview of systematic reviews
+
+                                                           Systematic review; original trials are indexed for overlap and
+Primary unit of inclusion
+                                                           selectively reassessed
+
+Registration identifier                                    PENDING — no protocol is registered
+
+                                                           PENDING — PI, information specialist, methods and clinical
+Approval
+                                                           reviewers
+
+Search execution                                           NOT STARTED — database translations require PRESS verification
+
+                                                           v0.1 candidate content locked by external SHA-256 manifest;
+Version policy
+                                                           amendments tracked
+
+                                                           Database inception to execution date; final refresh within 30 days
+Search time horizon
+                                                           of submission
+
+
+
+
+Protocol synopsis / structured abstract
+Background: Nonpharmacological interventions are studied for breast-cancer survival, recurrence, quality of life
+and supportive care, but systematic reviews vary in trial coverage, clinical populations, endpoint definitions,
+methodological quality and language access. Uncritical pooling of published meta-analyses would double-count
+trials and may conflate incompatible outcomes.
+
+Primary question: Among people diagnosed with breast cancer, how do defined nonpharmacological
+interventions, compared with usual care or appropriate controls, affect overall survival? Secondary questions
+address recurrence, breast cancer–specific mortality, serious harms, symptoms, function, quality of life and
+treatment support. Objective: Identify, critically appraise and summarize eligible systematic reviews, with trial-
+overlap controls and population- and outcome-specific certainty.
+
+Methods: We will systematically search international and regional sources without language restrictions;
+independently screen and extract eligible systematic reviews; assess reviews with AMSTAR 2; create a trial-by-
+review matrix and corrected covered area (CCA); extract existing GRADE judgments; and selectively reassess
+decision-driving randomized-trial results using RoB 2 and GRADE when sufficient primary data are available.
+Findings will be displayed by stage, receptor status, treatment setting, intervention, endpoint and follow-up. The
+default synthesis will be structured and non-pooling; no de novo trial-level meta-analysis is authorized in this
+protocol.
+
+
+
+
+                                                                           v0.1 • FROZEN CANDIDATE / NOT APPROVED • Page 1
+<PARSED TEXT FOR PAGE: 2 / 20>
+                                                    MOHIM–MIEHIP RDE | INTERNATIONAL BREAST CANCER UMBRELLA REVIEW
+
+
+
+Interpretation: This is a PRE-REGISTRATION CANDIDATE, not a registered protocol, completed umbrella review,
+de novo meta-analysis, verified intervention ranking or evidence of a breast-cancer cure. Formal registration and
+execution require independent approvals and validated database syntax.
+
+1. Rationale and epistemic categories
+The evidence registry will preserve the following noninterchangeable categories: (A) survival/recurrence
+outcomes; (B) patient-reported and functional benefits; (C) treatment-support and rehabilitation outcomes; (D)
+surrogate/mechanistic observations; and (E) null, conflicting, safety, and uncertainty findings. A mechanistic
+response may increase biological plausibility but is not itself proof of longer survival or reduced recurrence. A
+supportive-care improvement is not proof of disease control or cure.
+
+The purpose is to evaluate the reviews, not to treat the aggregate number of review participants as an
+independent new population. Repeated reports of a single randomized trial will be indexed as one study family.
+
+2. Question and intended estimands
+Population: Persons of any age with confirmed breast cancer, including ductal carcinoma in situ (DCIS),
+separately classified stage I–III invasive disease and stage IV/metastatic disease. Mixed-cancer reviews are eligible
+only if breast-cancer data are independently extractable or breast-specific primary trials separable without
+investigator inference. Prespecified primary estimand: effect of an intervention versus stated comparator on all-
+cause mortality, preferably time-to-event OS expressed as HR (95% CI) at the reported follow-up; do not pool
+disparate survival horizons. A missing OS estimate is coded NOT REPORTED, not NO BENEFIT. Reviews can
+qualify on important non-survival outcomes alone, but cannot establish an OS benefit without OS evidence.
+
+Interventions—closed, prespecified taxonomy: (NP01) structured aerobic/resistance/combined exercise; (NP02)
+physical rehabilitation, physiotherapy and occupational rehabilitation; (NP03) food-based dietary patterns and
+nutritional counselling; (NP04) weight-management and supervised lifestyle programmes; (NP05) psychotherapy,
+counselling, cognitive-behavioural and other structured psychosocial therapies; (NP06) mindfulness, meditation,
+yoga, tai chi, qigong and relaxation; (NP07) acupuncture and acupressure; (NP08) therapeutic massage/manual
+therapies; (NP09) music and arts therapies; (NP10) sleep and behavioural interventions; (NP11) patient education,
+navigation, self-management and peer/group support; (NP12) multimodal lifestyle or integrative programmes
+only if components are identifiable. EXPLICITLY SEPARATE stratum NUTRA: nonprescription dietary
+supplements, extracts, concentrated botanicals or nutraceuticals, which are potentially pharmacologically active
+and must never be reclassified as ordinary diet. Classify by active constituents/dose when supplied, route, timing,
+intensity, delivery, fidelity, duration and co-interventions. Any intervention outside NP01–NP12/NUTRA requires
+a substantive prospective amendment. Main effects of anticancer drugs, surgery or radiotherapy are excluded,
+including studies where these are the experimentally varied intervention; all usual oncology treatment is
+recorded as background care.
+
+Comparator: Usual oncology care, active alternative intervention, attention control, sham, waiting list or no
+additional intervention; comparator type must be reported. Direct comparisons of different interventions will be
+labelled as such, not presented as placebo-controlled efficacy.
+
+Setting/intent: Diagnosis-to-survivorship care only, including treatment-support, rehabilitation, metastatic
+symptom support and secondary prevention of recurrence. Exclude primary prevention in cancer-free
+populations, screening, early detection, standalone diagnosis and nonclinical preclinical interventions. DCIS is
+analysed separately and never assumed exchangeable with invasive disease.
+
+2.1 Outcomes and endpoints—identity lock
+Priority                               Construct and operational identity         No substitution
+
+PRIMARY (one designated)               Overall survival (OS): deaths from         OS is the single primary endpoint
+
+
+
+                                                                            v0.1 • FROZEN CANDIDATE / NOT APPROVED • Page 2
+<PARSED TEXT FOR PAGE: 3 / 20>
+                                                      MOHIM–MIEHIP RDE | INTERNATIONAL BREAST CANCER UMBRELLA REVIEW
+
+
+
+
+Priority                               Construct and operational identity              No substitution
+
+                                       any cause, with explicit time origin
+                                                                                       across intervention families;
+                                       and follow-up; HR (95% CI) when
+                                                                                       reviews lacking OS remain eligible
+                                       available. Critical secondary disease
+                                                                                       for secondary outcomes and are
+                                       endpoints: breast cancer–specific
+                                                                                       labelled OS NOT REPORTED. Never
+                                       mortality; ipsilateral/local/distant
+                                                                                       equate OS, DFS/iDFS, RFI, PFS, pCR,
+                                       recurrence; iDFS/DFS/RFI; PFS only
+                                                                                       EFS or surrogate markers.
+                                       in relevant metastatic settings.
+
+                                       Serious adverse events; intervention-
+                                       attributable harms; exercise injuries; falls;
+Critical / harms                       infection; dietary complications; treatment     Absence of reporting ≠ evidence of safety.
+                                       interactions; treatment discontinuation
+                                       due to intervention.
+
+                                       Validated quality-of-life scales, fatigue,
+                                       distress/anxiety/depression, sleep, pain,       No cross-scale pooling without validated
+Important / patient
+                                       physical functioning and participation;         transformation; MCID only when justified.
+                                       record instrument/direction.
+
+                                       Completion/adherence to anticancer
+                                       treatment, rehabilitation attendance,           Treatment completion is not a surrogate
+Important / care
+                                       functional capacity, hospital admissions,       for OS without validation.
+                                       work/social function.
+
+                                       Biomarkers (e.g., inflammatory markers),
+                                                                                       Never use to infer a survival benefit or
+Exploratory / surrogate                immune/metabolic mechanisms, genomic
+                                                                                       cure without supporting outcomes.
+                                       markers, pCR when separately relevant.
+
+
+
+
+For each effect: record study-design stratum, outcome-specific denominator, event count (when available),
+analysis population, effect type (hazard ratio [HR], risk ratio [RR], odds ratio [OR], mean difference [MD],
+standardized mean difference [SMD]), 95% confidence interval, time origin, follow-up, baseline risk/absolute
+effect when valid, adverse events, missingness and certainty. Extract adjusted and unadjusted results separately;
+report competing-risk methods when present.
+
+Time windows (not combined unless clinically justified): early ≤3 months; intermediate >3–12 months; late >12–
+36 months; long-term >36 months. For survival, retain each exact reported follow-up and analysis time instead of
+forcing these bins into a pooled estimate.
+
+3. Prespecified eligibility and exclusions
+Dimension                              Inclusion                                       Exclusion / action
+
+                                       Systematic reviews with explicit question,
+                                                                                       Narrative reviews, single trials, protocols
+                                       reproducible search in at least two distinct
+                                                                                       only, commentaries, editorials and
+Evidence type                          sources, stated selection criteria,
+                                                                                       umbrella reviews are citation-search
+                                       identifiable included studies and synthesis;
+                                                                                       sources but not analytic units.
+                                       meta-analysis optional.
+
+                                       Reviews of randomized trials; mixed
+                                       randomized and nonrandomized reviews if
+                                       design-specific effect estimates can be         Nonrandomized-only effects never pooled
+Primary-study mix
+                                       separated; observational-only intervention      with randomized estimates.
+                                       reviews may be mapped as lower-
+                                       directness contextual strata.
+
+
+
+
+                                                                                 v0.1 • FROZEN CANDIDATE / NOT APPROVED • Page 3
+<PARSED TEXT FOR PAGE: 4 / 20>
+                                                       MOHIM–MIEHIP RDE | INTERNATIONAL BREAST CANCER UMBRELLA REVIEW
+
+
+
+
+Dimension                               Inclusion                                        Exclusion / action
+
+                                        Breast cancer, separate breast-cancer
+                                                                                         Unseparated pooled estimates across
+Population                              subset extractable; DCIS identifiable
+                                                                                         cancers; primary-prevention-only reviews.
+                                        separately.
+
+                                        Nonpharmacological and separately                Surgery, radiotherapy, antineoplastic or
+                                        flagged nutraceutical interventions added        prescription-drug comparisons as the main
+Interventions
+                                        to standard care or compared with a              experimental difference; purely diagnostic
+                                        relevant control.                                tests.
+
+                                        At least one prespecified clinical, safety,
+                                                                                         No usable outcome data or identifiable
+Outcomes                                patient-centered, or explicitly labelled
+                                                                                         relevant breast-cancer subgroup.
+                                        surrogate outcome.
+
+                                        Any language, any publication year, no
+                                                                                         Translation/access failure recorded as
+Language/date                           geographic limits, accessible full text via
+                                                                                         unresolved, not silently excluded.
+                                        permitted means.
+
+
+
+
+Multiple publications of the same systematic review will be linked as one review family; use its most complete
+updated version and retain earlier versions in a source chain. Review updates with materially different included
+trials can be separately represented for overlap analysis but will not be treated as independent corroboration.
+
+4. Search strategy and source coverage
+AMENDED v0.2 SEARCH DESIGN (supersedes v0.1 §4 and Appendix A). Primary platform search = P (breast
+cancer and DCIS/subtypes) AND I (NP01–NP12/NUTRA intervention concepts) AND R (systematic review/meta-
+analysis/overview concepts). The independent P AND U discovery arm captures prior umbrella/overview reviews
+whether or not their intervention terms are explicit. P AND R is a secondary broad rescue/audit search, not an
+unbudgeted automatic wholesale double-screening expansion. Pharmacologic/surgical NOT exclusions are
+prohibited because they can remove eligible mixed-intervention reviews. Full candidate queries for 11
+databases/platforms and regional extensions are provided in Appendix A and the TXT supplement; every query is
+UNEXECUTED and subject to live syntax verification.
+
+SEARCH VALIDATION GATE: Before execution assemble 20–30 independent eligible sentinel reviews across
+intervention families, stages, regions, languages and publication years. Target ≥95% retrieval of sentinels
+confirmed indexed by tested sources (not a guarantee of completeness); investigate each miss. Conduct PRESS,
+platform syntax tests, translation tests and full log of date, interface, complete query, total hits, exports and
+unique records. PubMed P AND R, P AND I AND R and P AND U must each be run as transparent P-I-L-O-T counts
+before authorizing staffing; no count is available at candidate freeze. The number of intervention terms, rescue
+screening scope and staffing plan are fixed only after these empirical tests, through approval before formal
+screening. No language/date limits are permitted.
+
+Search period: inception to the actual execution date; the date is recorded separately for each platform. Searches
+are refreshed within 30 calendar days before manuscript submission or the final search cut-off explicitly
+defended. No language, country or publication-year limits. Language-specific terms and indexed synonyms must
+be tested by bilingual information specialists, especially in regional sources.
+
+4.1 Screening-capacity and rescue-search decision rule
+A public PubMed pilot shall record (a) P AND R broad count, (b) P AND I AND R focused count, and (c) P AND U
+discovery count on the same calendar date. After deduplication, two reviewers time a 200-record masked
+calibration sample of the combined focused/discovery set and 30 full texts; budget title/abstract dual-screen hours
+= N_unique × 2 × median seconds per record / 3,600. Add actual full-text, translation, adjudication, overlap and
+RoB 2 time. Illustrative only: 15,000 unique records × 2 × 45 seconds = 375 reviewer-hours for title/abstract
+
+
+
+                                                                                   v0.1 • FROZEN CANDIDATE / NOT APPROVED • Page 4
+<PARSED TEXT FOR PAGE: 5 / 20>
+                                                     MOHIM–MIEHIP RDE | INTERNATIONAL BREAST CANCER UMBRELLA REVIEW
+
+
+
+screening, excluding full text. These are NOT observed PubMed counts. Publish required FTE, named screeners
+and decision date. If staffed capacity is insufficient: first add trained reviewers or extend the timetable; next
+consider a prospectively approved narrower intervention-family scope and rerun sentinel tests, with the
+resulting review labelled as narrowed. Never silently omit regions, languages or records, nor sample an
+otherwise eligible screening universe while claiming comprehensive coverage.
+
+4.2 Broad rescue arm and scope accountability
+Before formal screening, the information specialist will document incremental reviews found via P AND R in at
+least PubMed and review-specialist sources and decide whether that arm is fully screened. If the broad arm is too
+large, the team must either fund complete screening or revise the scope through a substantive protocol
+amendment; sampling may be performed only as a sensitivity diagnostic and never represented as complete
+eligibility ascertainment. Prior umbrella reviews found by P AND U are citation sources, not automatically
+eligible intervention-effect estimates. Registered but unpublished protocols in PROSPERO/OSF are tracked as
+ongoing work, not effectiveness outcomes.
+
+5. Screening, language handling and extraction
+Two reviewers will independently pilot 50 titles/abstracts and 10 full texts, resolve divergent interpretations, then
+screen all records independently. Decisions: include, exclude with predefined reason, or seek
+clarification/translation. Disagreements go to a third adjudicator. Reviewer identity and decisions are
+independently logged before reconciliation. Automation may prioritize work but cannot auto-exclude records
+without independent validation.
+
+For non-English sources, retain the original-language text; translate titles/abstracts for screening with assisted
+tools and human verification for clinical eligibility; translate relevant full texts through trained bilingual
+reviewers or qualified translation services. Dual assess translated source data where feasible, and require
+specialist verification of all effect estimates, endpoint definitions and harms before inclusion. Document
+language, translation mode, reviewer, confidence, and unresolved ambiguity. No translation-access exclusion will
+be disguised as noneligibility.
+
+Two reviewers independently extract review-level and outcome-level data into fixed forms. One member
+reconciles discrepancies against the source; the adjudicator decides unresolved cases. Extract trial lists and
+linked reports at original-publication identity level; contact review authors when necessary. Missing outcome
+evidence is recorded as not reported, not as a negative finding. The complete exclusion-reason log feeds a PRIOR-
+compatible review-selection flow diagram.
+
+6. Review appraisal, RoB 2 and certainty decisions
+6.1 AMSTAR 2 — all included systematic reviews
+Two reviewers independently evaluate the 16 AMSTAR 2 items and critical-domain weaknesses; report domain-
+level appraisals and the published high/moderate/low/critically-low confidence categories. No additive numerical
+AMSTAR 2 score. Critically low reviews remain in the evidence map and discordance ledger but are not
+privileged as a principal effect estimate when a more credible applicable review exists.
+
+6.2 RoB 2 — option (c), selective trial-level reassessment
+We WILL NOT re-extract/reassess every trial. From review-level metadata, before opening primary trial reports,
+two reviewers independently flag critical-outcome trial-results for targeted RoB 2 when (A) the same
+trial/outcome has conflicting reported event totals, effect directions or bias judgments across included reviews;
+OR (B) a trial provides ≥40% of a published inverse-variance weight for the selected overall-survival, breast-
+cancer–specific mortality or recurrence synthesis AND its risk-of-bias judgment is missing or disputed. Absence of
+weights does not itself trigger assessment: use largest outcome-specific event share, or sample-size share if events
+unavailable, solely as a workload-prioritization PROXY, never report it as inverse-variance influence. If even
+
+
+                                                                          v0.1 • FROZEN CANDIDATE / NOT APPROVED • Page 5
+<PARSED TEXT FOR PAGE: 6 / 20>
+                                                     MOHIM–MIEHIP RDE | INTERNATIONAL BREAST CANCER UMBRELLA REVIEW
+
+
+
+these data are absent, prioritise a conflicting result under (A); otherwise mark NOT REASSESSED. Cap =
+maximum three unique trial–outcome–timepoint results per clinically coherent PICO cluster and forty results
+across the protocol, selected by (1) direct contradiction, (2) reported IV influence, (3) outcome event share, (4)
+trial N, (5) earliest registry ID for ties. If >40 satisfy criteria, the unassessed remainder receive RISK-OF-BIAS
+UNRESOLVED tags, not presumed low risk or a new GRADE rating. Cap, triggers, full prioritized list and reviewer
+labor are frozen before any primary-trial report is opened; independent assessments require two trained
+reviewers. RoB 2 applies only to randomized-trial RESULTS; for separately reassessed nonrandomized designs
+use an appropriate tool. Any cap or threshold expansion requires prospective approval and amendment.
+
+6.3 GRADE — reported judgments first, limited new grading
+GRADE is outcome-, population-, comparison- and time-specific. First, extract and faithfully display any review
+authors’ GRADE level, downgrade reasons and provenance as REVIEW-REPORTED GRADE. Independently verify
+clarity, currency and directness; do not pretend this is a fresh GRADE assessment. If a review omits GRADE, label
+NOT REPORTED/NOT RE-GRADED (not very low). New GRADE judgments are allowed only for pretriggered
+critical outcomes with adequate underlying trial data and bias information, conducted in duplicate with a
+documented evidence profile. Flag them RE-GRADED FROM PRIMARY STUDY DATA. Incomplete data cause an
+UNABLE-TO-ASSESS-RELIABLY status rather than a fabricated certainty score.
+
+7. Overlap, review selection and conflicting findings
+Create a systematic-review × unique-primary-trial citation matrix for each sufficiently comparable
+population/intervention/comparator/outcome cluster. Trial identity is based on registry accession, acronym,
+investigator/site, recruitment dates and study protocol; articles reporting different outcomes/time points are
+grouped under one trial-family identifier. Unresolved trial identities are recorded as provisional, not
+automatically merged.
+
+Compute corrected covered area (CCA) = (N − r) / (r × c − r) × 100%, where N = total study occurrences in the
+cluster citation matrix, r = unique trials, c = number of systematic reviews. If c ≤ 1 or the denominator is zero,
+report CCA as not applicable. Interpret 0–5% slight, >5–10% moderate, >10–15% high, >15% very high as
+descriptive heuristics, not hard eligibility rules. Report global and PICO/outcome-level CCA, noting that CCA does
+not reflect each trial’s statistical weight.
+
+One principal review per truly comparable PICO/outcome cluster will be chosen via a recorded hierarchy: (1) no
+critical AMSTAR 2 flaw where possible; (2) closest match to predefined
+population/intervention/comparator/endpoint; (3) completeness of eligible unique trial coverage and transparent
+outcome reporting; (4) most recent search date; (5) availability of GRADE, harms and subgroup data. Resolve ties
+with documented adjudication. Nonprincipal overlapping reviews are retained in the results and conflict tables,
+never erased. More recent reviews are not favored if their methodology is materially worse or their endpoint is
+less comparable.
+
+Compare concordance/discordance of direction, magnitude, clinical interpretation, confidence intervals, trials
+included and bias judgments. Any substantial disagreement gets a source-specific explanation or unresolved
+label; absence of consensus is not averaged away. If a review pools incompatible disease stages, endpoint
+definitions, or mixed-cancer estimates and cannot yield disaggregated effects, its pooled number is withheld from
+primary effectiveness summaries and reported only descriptively with a reason.
+
+8. Synthesis and statistical analysis plan
+Default synthesis: no new aggregate or network meta-analysis. Summaries report each selected review’s
+published effect estimate within a single clinically coherent stratum, together with its own underlying trial count,
+unique trials, sample size, statistical model, heterogeneity (I²/τ² when given), risk of bias, GRADE, uncertainty and
+follow-up. Avoid treating review point estimates as independent observations. Evidence mapping will compare
+interventions descriptively; no superiority ranking without direct, exchangeable comparative data.
+
+
+                                                                          v0.1 • FROZEN CANDIDATE / NOT APPROVED • Page 6
+<PARSED TEXT FOR PAGE: 7 / 20>
+                                                     MOHIM–MIEHIP RDE | INTERNATIONAL BREAST CANCER UMBRELLA REVIEW
+
+
+
+Meta-analysis from original trial data is OUT OF SCOPE for v0.2. If later warranted it requires a substantive,
+dated, independently approved amendment before pooling specifying estimands, model, unit-of-analysis,
+duplicate trials, multiarm comparators, heterogeneity, missingness and bias. Pooling overlapping published
+review estimates is prohibited.
+
+For binary outcomes report events per 1,000 people in each arm or absolute risk difference when baseline event
+risk, time horizon and relative estimate permit a defensible derivation; state the source of baseline risk. For time-
+to-event outcomes report HR with 95% CI and original follow-up; do not interpret HR as a risk ratio or infer
+absolute risk without appropriate survival data. For continuous patient-reported outcomes report scale units,
+prespecified direction and minimal clinically important difference where validated. Do not interpret a
+nonsignificant p-value as proof of equivalence, nor absent harms reporting as evidence of safety.
+
+Prespecified effect-modifier strata: stage (DCIS, I–III, IV), receptor subtype (HR+/HER2 −, HER2+, triple negative,
+unknown), clinical setting (neoadjuvant, adjuvant, active metastatic treatment, survivorship/palliative), age
+(pediatric/adolescent, <40, 40–64, ≥65 when available), intervention family, dose/intensity, implementation
+context, and follow-up. Report only within-review subgroup analyses or explicit interaction tests when available;
+do not infer subgroup effects from cross-review ecological comparisons. Unavailable strata labelled NOT
+REPORTED.
+
+Sensitivity descriptions: principal versus alternate credible overlapping review; omission of critically low
+AMSTAR 2 reviews; randomized-only versus mixed-design outcomes; high versus low overlap clusters; intention-
+to-treat versus adherence-selected populations; language/region coverage and setting relevance. Publication and
+small-study effects are reported as assessed by reviews with adequacy caveats; do not manufacture funnel tests
+from pooled reviews.
+
+9. Implementation equity and applicability
+Extract country, health-system type, income/resource context, urban/rural delivery, staffing and rehabilitation
+capacity, travel/transport, intervention cost, digital access, language adaptation, culturally appropriate delivery,
+access to standard oncology treatment, adherence and measurement loss. Do not assume an intervention is
+equally feasible or equally effective across settings. Report absence of research in low-resource settings
+separately from a finding that an intervention does not work there. Where data permit, reflect structural and
+interpersonal barriers without using them as unexplained residual causes.
+
+10. Registry identity and evidence governance
+ACCESSION-RESOLVED means every included review and underlying trial is assigned a persistent registry row
+with a resolvable DOI and/or PMID/PMCID and/or trial-registration identifier when available, plus original title,
+authors, year, language, source URL, retrieval timestamp, source version and provenance. Studies lacking
+standard accessions receive an explicit provisional internal ID, stable bibliographic fingerprint, source and
+unresolved-ID flag; the registry will not invent identifiers. A single study family can link multiple reports,
+outcomes and updates.
+
+Object                                                      Required linkage and governance fields
+
+                                                            review_id; DOI/PMID; original language; last search date; design;
+REVIEW
+                                                            AMSTAR2 decisions; reviewer IDs; version
+
+                                                            trial_family_id; registry ID; DOI/PMID reports; country;
+STUDY_FAMILY
+                                                            recruitment dates; alias resolution confidence
+
+                                                            review_id; trial_family_id; included/excluded; cited
+REVIEW_STUDY
+                                                            page/appendix; deduplication decision
+
+PICO_STRATUM                                                stratum_id; diagnosis/stage; receptor; treatment setting;
+
+
+
+
+                                                                           v0.1 • FROZEN CANDIDATE / NOT APPROVED • Page 7
+<PARSED TEXT FOR PAGE: 8 / 20>
+                                                        MOHIM–MIEHIP RDE | INTERNATIONAL BREAST CANCER UMBRELLA REVIEW
+
+
+
+
+Object                                                         Required linkage and governance fields
+
+                                                               intervention; comparator; time origin
+
+                                                               outcome_id; exact definition; denominator; time point; effect
+OUTCOME
+                                                               estimate and CI; harm data; missingness
+
+                                                               review-source RoB/GRADE versus independent assessment;
+EVIDENCE_JUDGMENT
+                                                               rationale; reviewer; date
+
+                                                               immutable action ID; prior version; actor; timestamp; SHA-256
+AUDIT_EVENT
+                                                               hash; approval status; amendment ID
+
+
+
+
+Evidence processing is append-only with source fingerprints and record-level lineage. Every effect estimate is
+linked to the exact review table, supplement, primary report or trial registry page used. The registry enforces the
+MOHIM–RDE minimal-sufficient-mechanism/outcome-bridge principle: mechanistic hypotheses are separate
+evidence states and must not be promoted to patient-outcome claims without valid supporting links. Co-
+interventions, adaptive responses and ascertainment changes are mandatory context fields when reported; their
+absence is explicitly marked missing.
+
+11. Team responsibilities, conflicts and authority
+Role                                    Required responsibility                        Assigned / approved
+
+                                        Scientific accountability; registered scope;
+Principal investigator (PI)                                                            TBD / sign-off pending
+                                        final protocol and amendments
+
+                                        PRIOR/overlap/Cochrane method
+Evidence synthesis methods lead                                                        TBD / sign-off pending
+                                        compliance; conflict arbitration
+
+                                        Build and run searches; logs; translations;
+Information specialist                                                                 TBD / sign-off pending
+                                        export and PRESS response
+
+                                        Review first strategy and platform
+Independent PRESS reviewer                                                             TBD / sign-off pending
+                                        translation, record findings
+
+                                        Validate staging, receptors, endpoint
+Clinical oncology adviser                                                              TBD / sign-off pending
+                                        identity and clinical relevance
+
+                                        Independent screening, extraction,
+Reviewer A and Reviewer B                                                              TBD / sign-off pending
+                                        AMSTAR2 and selected RoB2/GRADE
+
+                                        Resolve eligibility/extraction/appraisal
+Third adjudicator                                                                      TBD / sign-off pending
+                                        disputes with dated rationale
+
+                                        Validate effect measures, heterogeneity
+Biostatistician                                                                        TBD / sign-off pending
+                                        handling and no-pooling plan
+
+                                        Verify translated clinical data and regional
+Language/region specialists                                                            TBD / sign-off pending
+                                        database coverage
+
+                                        Assess relevance, equity, outcomes and
+Patient/community adviser                                                              TBD / sign-off pending
+                                        applicability
+
+
+
+
+All contributors must disclose funding, industry or intervention-provider ties, professional conflicts and
+intellectual interests before access to screening decisions. A conflicted assessor will not be sole adjudicator for the
+relevant evidence. Funding source and sponsor role will be disclosed in registration and publication; currently
+
+
+
+
+                                                                                v0.1 • FROZEN CANDIDATE / NOT APPROVED • Page 8
+<PARSED TEXT FOR PAGE: 9 / 20>
+                                                       MOHIM–MIEHIP RDE | INTERNATIONAL BREAST CANCER UMBRELLA REVIEW
+
+
+
+NOT DECLARED / TO BE COMPLETED. Decisions to publish null or conflicting findings are not conditional on
+sponsor approval.
+
+12. Protocol freeze, registration and amendment control
+CANDIDATE-FREEZE DEFINITION: the exact v0.2 pre-registration DOCX/PDF, updated search supplement,
+reference audit and amendment ledger are SHA-256 fingerprinted in an external manifest. This freezes a
+research-team review candidate only; it does NOT establish approval, registration, live searches, extraction or
+preregistration. Approval requires signed methods, oncology, information-specialist and PI assessments, verified
+PubMed pilot hit counts and successful PRESS validation. The PI then applies to an eligible prospective registry or
+pre-registers via an accepted public repository, recording accession, timestamp and prior protocol version; do not
+imply OSF registration is equivalent to a PROSPERO accession.
+
+A protocol amendment is a new version, never an overwrite. The amendment ledger must record: date/time,
+version, section, old rule, new rule, justification, whether records or outcomes were already seen, likely impact
+on bias, author and independent approver, registration-update status, and old/new SHA-256 hashes. Minor
+administrative corrections may be labelled non-substantive; eligibility, outcome hierarchy, review selection,
+RoB2 triggers, GRADE rules, or statistical pooling changes are substantive and require approval before
+implementation. Deviations discovered after data are seen must be transparently labelled post hoc and evaluated
+in sensitivity analyses.
+
+Gate                                    Required evidence                            Present status
+
+                                        v0.2 DOCX/PDF/search and external            COMPLETE upon manifest
+G0 — candidate frozen                   SHA-256 manifest created and                 generation and independent hash
+                                        fingerprints rechecked                       verification; not scientific approval
+
+                                        PI, method lead, oncology adviser,
+G1 — content approval                                                                PENDING — no signatures
+                                        librarian, statistician signatures
+
+
+                                        PRESS record and syntax-tested searches,     PENDING — no live syntax or
+G2 — search validation
+                                        logged hit counts                            search pilot
+
+
+                                        Registry/repository identifier, timestamp    PENDING — no
+G3 — prospective record
+                                        and public version link                      registration/accession
+
+                                        Team confirmation that G1–G3 are
+G4 — execution authorization                                                         BLOCKED — G1–G3 incomplete
+                                        complete before screening/extraction
+
+                                        Traceability, overlap, outcome/GRADE
+G5 — publication quality                                                             Future; not claimed
+                                        tables, PRIOR checklist, independent audit
+
+
+
+
+13. Dissemination, ethics and reproducibility
+No direct contact with patients or handling of identifiable patient records is planned. Ethics-board review is
+ordinarily not required for analysis of published aggregate studies but local institutional rules prevail. Public
+research outputs will follow PRIOR 2022; search reporting will follow PRISMA-S; supplementary flow data will
+use PRIOR-compatible diagrams, with PRISMA 2020 as a supporting source when appropriate. Registration,
+reproducible search histories, deduplicated review IDs, linkage matrix, variable dictionary, appraisal decisions,
+and RDE append-only audit ledger will be made available subject to database licensing and lawful copyright
+restrictions. No copyrighted full-text articles will be redistributed without permission.
+
+Planned products: main overview manuscript; summary-of-findings tables; forest plots only reproducing source-
+authorized estimands (not synthetic pooling); subgroup/harms matrices; international coverage map; gap
+
+
+                                                                               v0.1 • FROZEN CANDIDATE / NOT APPROVED • Page 9
+<PARSED TEXT FOR PAGE: 10 / 20>
+                                                   MOHIM–MIEHIP RDE | INTERNATIONAL BREAST CANCER UMBRELLA REVIEW
+
+
+
+analysis; evidence-state registry schema; full protocol amendments. Acknowledgement of patient/community
+input will not imply clinical endorsement.
+
+14. Mandatory pre-launch acceptance checklist
+   ☐ All role owners assigned; conflict declarations received; PI and external methods sign-off completed.
+   ☐ Inclusion/exclusion, five evidence-category labels and endpoint identity locks confirmed by clinical
+    reviewers.
+   ☐ All 11 v0.2 strategy translations syntax-tested; independent 20–30-study sentinel target >=95% assessed;
+    PRESS comments resolved; regional/translation/access limitations logged; amendment approved.
+   ☐ Two-reviewer pilot performed only after registration/authorization; no unlogged screening or extraction.
+   ☐ CCA trial-family crosswalk procedure and RoB2 selection-trigger form configured in registry.
+   ☐ GRADE source-versus-regraded distinctions and missingness codes implemented and tested.
+   ☐ v0.1 retained unchanged; v0.2 candidate document, query supplement and amendment ledger
+    independently SHA-256-fingerprinted; registration status recorded.
+   ☐ No claims of benefit, safety, cure or systematic completion in advance of the actual review.
+
+
+
+
+                                                                     v0.1 • FROZEN CANDIDATE / NOT APPROVED • Page 10
+<PARSED TEXT FOR PAGE: 11 / 20>
+                                                         MOHIM–MIEHIP RDE | INTERNATIONAL BREAST CANCER UMBRELLA REVIEW
+
+
+
+
+Appendix A. Full proposed database-specific search strategies
+Scientific amendment v0.2: Full expanded searches are provided in the separately attached UTF-8 TXT (SHA-256 locked). The
+sections below reproduce each platform block for protocol transparency; candidate strings are unexecuted.
+
+01 PubMed / MEDLINE (NLM)
+P = ("Breast Neoplasms"[Mesh] OR "breast cancer"[tiab] OR "breast cancers"[tiab] OR "breast neoplasm*"[tiab] OR
+    "breast carcinoma*"[tiab] OR "breast malignan*"[tiab] OR "breast tumor*"[tiab] OR "breast tumour*"[tiab] OR
+    "mammary cancer"[tiab] OR "mammary carcinoma*"[tiab] OR "mammary neoplasm*"[tiab] OR
+    "breast adenocarcinoma*"[tiab] OR "ductal carcinoma in situ"[tiab] OR (DCIS[tiab] AND breast[tiab]) OR
+    ("triple negative"[tiab] AND breast[tiab]))
+I = ("Exercise"[Mesh] OR "Exercise Therapy"[Mesh] OR "Rehabilitation"[Mesh] OR "Diet Therapy"[Mesh] OR
+    "Psychotherapy"[Mesh] OR "Acupuncture Therapy"[Mesh] OR "Meditation"[Mesh] OR "Yoga"[Mesh] OR exercis*[tiab] OR
+    "physical activ*"[tiab] OR "aerobic train*"[tiab] OR "resistance train*"[tiab] OR walk*[tiab] OR
+    rehabilitat*[tiab] OR physiotherap*[tiab] OR "physical therap*"[tiab] OR nutrition*[tiab] OR diet*[tiab] OR
+    dietary[tiab] OR "food based"[tiab] OR "plant based"[tiab] OR "weight management"[tiab] OR fasting[tiab] OR
+    psychosocial[tiab] OR psychotherap*[tiab] OR counsel*[tiab] OR "cognitive behav*"[tiab] OR mindfulness[tiab] OR
+    meditation[tiab] OR yoga[tiab] OR "tai chi"[tiab] OR qigong[tiab] OR relaxation[tiab] OR acupuncture[tiab] OR
+    acupressure[tiab] OR massage[tiab] OR "music therap*"[tiab] OR "sleep intervention*"[tiab] OR
+    "sleep therap*"[tiab] OR "patient navigation"[tiab] OR "patient education"[tiab] OR "self management"[tiab] OR
+    "self-management"[tiab] OR "behavioral intervention*"[tiab] OR "behavioural intervention*"[tiab] OR
+    "integrative care"[tiab] OR "complementary therap*"[tiab] OR "dietary supplement*"[tiab] OR
+nutraceutical*[tiab])
+R = ("Systematic Review"[Publication Type] OR "Meta-Analysis"[Publication Type] OR systematic[sb] OR
+    "systematic review"[tiab] OR "systematic reviews"[tiab] OR "meta-analysis"[tiab] OR "meta-analyses"[tiab] OR
+    "meta analysis"[tiab] OR "metaanalysis"[tiab] OR "meta-regression"[tiab] OR "meta regression"[tiab] OR
+    "umbrella review"[tiab] OR "overview of reviews"[tiab] OR "overview of systematic reviews"[tiab] OR
+    "review of reviews"[tiab] OR "evidence synthesis"[tiab])
+U = ("umbrella review"[tiab] OR "overview of reviews"[tiab] OR "overview of systematic reviews"[tiab] OR
+    "review of reviews"[tiab] OR "meta-review"[tiab] OR "meta review"[tiab])
+PRIMARY: ("Breast Neoplasms"[Mesh] OR "breast cancer"[tiab] OR "breast cancers"[tiab] OR "breast neoplasm*"[tiab]
+OR
+    "breast carcinoma*"[tiab] OR "breast malignan*"[tiab] OR "breast tumor*"[tiab] OR "breast tumour*"[tiab] OR
+    "mammary cancer"[tiab] OR "mammary carcinoma*"[tiab] OR "mammary neoplasm*"[tiab] OR
+    "breast adenocarcinoma*"[tiab] OR "ductal carcinoma in situ"[tiab] OR (DCIS[tiab] AND breast[tiab]) OR
+    ("triple negative"[tiab] AND breast[tiab])) AND ("Exercise"[Mesh] OR "Exercise Therapy"[Mesh] OR
+    "Rehabilitation"[Mesh] OR "Diet Therapy"[Mesh] OR "Psychotherapy"[Mesh] OR "Acupuncture Therapy"[Mesh] OR
+    "Meditation"[Mesh] OR "Yoga"[Mesh] OR exercis*[tiab] OR "physical activ*"[tiab] OR "aerobic train*"[tiab] OR
+    "resistance train*"[tiab] OR walk*[tiab] OR rehabilitat*[tiab] OR physiotherap*[tiab] OR "physical
+therap*"[tiab]
+    OR nutrition*[tiab] OR diet*[tiab] OR dietary[tiab] OR "food based"[tiab] OR "plant based"[tiab] OR
+    "weight management"[tiab] OR fasting[tiab] OR psychosocial[tiab] OR psychotherap*[tiab] OR counsel*[tiab] OR
+    "cognitive behav*"[tiab] OR mindfulness[tiab] OR meditation[tiab] OR yoga[tiab] OR "tai chi"[tiab] OR
+qigong[tiab]
+    OR relaxation[tiab] OR acupuncture[tiab] OR acupressure[tiab] OR massage[tiab] OR "music therap*"[tiab] OR
+    "sleep intervention*"[tiab] OR "sleep therap*"[tiab] OR "patient navigation"[tiab] OR "patient education"[tiab]
+    OR "self management"[tiab] OR "self-management"[tiab] OR "behavioral intervention*"[tiab] OR
+    "behavioural intervention*"[tiab] OR "integrative care"[tiab] OR "complementary therap*"[tiab] OR
+    "dietary supplement*"[tiab] OR nutraceutical*[tiab]) AND ("Systematic Review"[Publication Type] OR
+    "Meta-Analysis"[Publication Type] OR systematic[sb] OR "systematic review"[tiab] OR "systematic reviews"[tiab]
+OR
+    "meta-analysis"[tiab] OR "meta-analyses"[tiab] OR "meta analysis"[tiab] OR "metaanalysis"[tiab] OR
+    "meta-regression"[tiab] OR "meta regression"[tiab] OR "umbrella review"[tiab] OR "overview of reviews"[tiab] OR
+    "overview of systematic reviews"[tiab] OR "review of reviews"[tiab] OR "evidence synthesis"[tiab])
+UMBRELLA DISCOVERY: ("Breast Neoplasms"[Mesh] OR "breast cancer"[tiab] OR "breast cancers"[tiab] OR
+    "breast neoplasm*"[tiab] OR "breast carcinoma*"[tiab] OR "breast malignan*"[tiab] OR "breast tumor*"[tiab] OR
+    "breast tumour*"[tiab] OR "mammary cancer"[tiab] OR "mammary carcinoma*"[tiab] OR "mammary neoplasm*"[tiab] OR
+    "breast adenocarcinoma*"[tiab] OR "ductal carcinoma in situ"[tiab] OR (DCIS[tiab] AND breast[tiab]) OR
+    ("triple negative"[tiab] AND breast[tiab])) AND ("umbrella review"[tiab] OR "overview of reviews"[tiab] OR
+    "overview of systematic reviews"[tiab] OR "review of reviews"[tiab] OR "meta-review"[tiab] OR "meta
+review"[tiab])
+SENSITIVITY: ("Breast Neoplasms"[Mesh] OR "breast cancer"[tiab] OR "breast cancers"[tiab] OR "breast
+neoplasm*"[tiab]
+    OR "breast carcinoma*"[tiab] OR "breast malignan*"[tiab] OR "breast tumor*"[tiab] OR "breast tumour*"[tiab] OR
+    "mammary cancer"[tiab] OR "mammary carcinoma*"[tiab] OR "mammary neoplasm*"[tiab] OR
+    "breast adenocarcinoma*"[tiab] OR "ductal carcinoma in situ"[tiab] OR (DCIS[tiab] AND breast[tiab]) OR
+    ("triple negative"[tiab] AND breast[tiab])) AND ("Systematic Review"[Publication Type] OR
+    "Meta-Analysis"[Publication Type] OR systematic[sb] OR "systematic review"[tiab] OR "systematic reviews"[tiab]
+OR
+    "meta-analysis"[tiab] OR "meta-analyses"[tiab] OR "meta analysis"[tiab] OR "metaanalysis"[tiab] OR
+    "meta-regression"[tiab] OR "meta regression"[tiab] OR "umbrella review"[tiab] OR "overview of reviews"[tiab] OR
+    "overview of systematic reviews"[tiab] OR "review of reviews"[tiab] OR
+    "evidence synthesis"[tiab]) [run only as prespecified audit stream, not a wholesale unchecked export]
+VALIDATION NOTES: Paste the expressions labelled PRIMARY / UMBRELLA DISCOVERY as single queries; P/I/R/U abbreviations
+above are documentary aliases, not literal PubMed search-history references. PubMed supports phrase wildcards with field
+tags; inspect Search Details translation, MeSH mapping, hit count and quoted-phrase handling. No language or date restrictions.
+
+
+
+
+                                                                             v0.1 • FROZEN CANDIDATE / NOT APPROVED • Page 11
+<PARSED TEXT FOR PAGE: 12 / 20>
+                                                         MOHIM–MIEHIP RDE | INTERNATIONAL BREAST CANCER UMBRELLA REVIEW
+
+
+
+Validate supplementary SENSITIVITY query and retrieve a prespecified reproducible sample or use indexed-review subsets; log
+complete counts and sampling rule.
+
+02 Embase.com (Elsevier; NOT Ovid Embase)
+P = ('breast cancer'/exp OR 'breast tumor'/exp OR ('breast cancer' OR 'breast cancers' OR 'breast neoplasm*' OR
+    'breast carcinoma*' OR 'breast malignan*' OR 'breast tumor*' OR 'breast tumour*' OR 'mammary cancer' OR
+    'mammary carcinoma*' OR 'breast adenocarcinoma*' OR 'ductal carcinoma in situ' OR DCIS OR
+    ('triple negative' AND breast)):ti,ab,kw)
+I = ('exercise'/exp OR 'rehabilitation'/exp OR 'diet therapy'/exp OR 'psychotherapy'/exp OR 'acupuncture'/exp OR
+    (exercis* OR 'physical activ*' OR 'aerobic train*' OR 'resistance train*' OR walk* OR rehabilitat* OR
+    physiotherap* OR 'physical therap*' OR nutrition* OR diet* OR dietary OR 'food based' OR 'plant based' OR
+    'weight management' OR fasting OR psychosocial OR psychotherap* OR counsel* OR 'cognitive behav*' OR
+mindfulness
+    OR meditation OR yoga OR 'tai chi' OR qigong OR relaxation OR acupuncture OR acupressure OR massage OR
+    'music therap*' OR 'sleep intervention*' OR 'patient navigation' OR 'patient education' OR 'self management' OR
+    'self-management' OR 'behavioral intervention*' OR 'behavioural intervention*' OR 'complementary therap*' OR
+    'dietary supplement*' OR nutraceutical*):ti,ab,kw)
+R = ('systematic review'/exp OR 'meta analysis'/exp OR ('systematic review' OR 'systematic reviews' OR 'meta-
+analysis'
+    OR 'meta analyses' OR 'meta analysis' OR metaanalysis OR 'meta-regression' OR 'meta regression' OR
+    'umbrella review' OR 'overview of reviews' OR 'overview of systematic reviews' OR 'review of reviews' OR
+    'evidence synthesis'):ti,ab,kw)
+PRIMARY: ('breast cancer'/exp OR 'breast tumor'/exp OR ('breast cancer' OR 'breast cancers' OR 'breast neoplasm*'
+OR
+    'breast carcinoma*' OR 'breast malignan*' OR 'breast tumor*' OR 'breast tumour*' OR 'mammary cancer' OR
+    'mammary carcinoma*' OR 'breast adenocarcinoma*' OR 'ductal carcinoma in situ' OR DCIS OR
+    ('triple negative' AND breast)):ti,ab,kw) AND ('exercise'/exp OR 'rehabilitation'/exp OR 'diet therapy'/exp OR
+    'psychotherapy'/exp OR 'acupuncture'/exp OR (exercis* OR 'physical activ*' OR 'aerobic train*' OR
+    'resistance train*' OR walk* OR rehabilitat* OR physiotherap* OR 'physical therap*' OR nutrition* OR diet* OR
+    dietary OR 'food based' OR 'plant based' OR 'weight management' OR fasting OR psychosocial OR psychotherap* OR
+    counsel* OR 'cognitive behav*' OR mindfulness OR meditation OR yoga OR 'tai chi' OR qigong OR relaxation OR
+    acupuncture OR acupressure OR massage OR 'music therap*' OR 'sleep intervention*' OR 'patient navigation' OR
+    'patient education' OR 'self management' OR 'self-management' OR 'behavioral intervention*' OR
+    'behavioural intervention*' OR 'complementary therap*' OR 'dietary supplement*' OR
+    nutraceutical*):ti,ab,kw) AND ('systematic review'/exp OR 'meta analysis'/exp OR ('systematic review' OR
+    'systematic reviews' OR 'meta-analysis' OR 'meta analyses' OR 'meta analysis' OR metaanalysis OR 'meta-
+regression'
+    OR 'meta regression' OR 'umbrella review' OR 'overview of reviews' OR 'overview of systematic reviews' OR
+    'review of reviews' OR 'evidence synthesis'):ti,ab,kw)
+UMBRELLA DISCOVERY: ('breast cancer'/exp OR 'breast tumor'/exp OR ('breast cancer' OR 'breast cancers' OR
+    'breast neoplasm*' OR 'breast carcinoma*' OR 'breast malignan*' OR 'breast tumor*' OR 'breast tumour*' OR
+    'mammary cancer' OR 'mammary carcinoma*' OR 'breast adenocarcinoma*' OR 'ductal carcinoma in situ' OR DCIS OR
+    ('triple negative' AND breast)):ti,ab,kw) AND ('umbrella review' OR 'overview of reviews' OR
+    'overview of systematic reviews' OR 'review of reviews' OR 'meta-review'):ti,ab,kw
+VALIDATION NOTES: Candidate Embase.com syntax only. Inspect Emtree headings in local thesaurus, confirm /exp options
+and :ti,ab,kw operator scope, review exact wildcard-in-phrase interpretation, and record export settings. Translation to Ovid
+Embase requires a new separately validated strategy.
+
+03 Cochrane Library Search Manager (Wiley)
+#1 MeSH descriptor: [Breast Neoplasms] explode all trees
+#2 ("breast cancer" OR "breast cancers" OR "breast neoplasm*" OR "breast carcinoma*" OR "breast malignan*" OR
+     "breast tumor*" OR "breast tumour*" OR "mammary cancer" OR "mammary carcinoma*" OR "breast adenocarcinoma*" OR
+     "ductal carcinoma in situ" OR DCIS OR ("triple negative" AND breast)):ti,ab,kw
+#3 #1 OR #2
+#4 MeSH descriptor: [Exercise] explode all trees
+#5 MeSH descriptor: [Rehabilitation] explode all trees
+#6 MeSH descriptor: [Diet Therapy] explode all trees
+#7 MeSH descriptor: [Psychotherapy] explode all trees
+#8 MeSH descriptor: [Acupuncture Therapy] explode all trees
+#9 (exercis* OR "physical activ*" OR "aerobic train*" OR "resistance train*" OR walk* OR rehabilitat* OR
+physiotherap*
+     OR "physical therap*" OR nutrition* OR diet* OR dietary OR "food based" OR "plant based" OR "weight management"
+     OR fasting OR psychosocial OR psychotherap* OR counsel* OR "cognitive behav*" OR mindfulness OR meditation OR
+yoga
+     OR "tai chi" OR qigong OR relaxation OR acupuncture OR acupressure OR massage OR "music therap*" OR
+     "sleep intervention*" OR "patient navigation" OR "patient education" OR "self management" OR "self-management"
+OR
+     "behavioral intervention*" OR "behavioural intervention*" OR "complementary therap*" OR "dietary supplement*"
+OR
+     nutraceutical*):ti,ab,kw
+#10 #4 OR #5 OR #6 OR #7 OR #8 OR #9
+#11 #3 AND #10                  [PRIMARY: Cochrane Reviews only]
+#12 ("umbrella review" OR "overview of reviews" OR "overview of systematic reviews" OR "review of reviews" OR
+     "meta-review"):ti,ab,kw
+#13 #3 AND #12                 [UMBRELLA DISCOVERY: Reviews only]
+#14 #3                          [SENSITIVITY: Reviews collection only]
+
+
+
+
+                                                                              v0.1 • FROZEN CANDIDATE / NOT APPROVED • Page 12
+<PARSED TEXT FOR PAGE: 13 / 20>
+                                                          MOHIM–MIEHIP RDE | INTERNATIONAL BREAST CANCER UMBRELLA REVIEW
+
+
+
+VALIDATION NOTES: Restrict results to Cochrane Database of Systematic Reviews / Reviews collection (not CENTRAL trial
+records). The review collection itself supplies review design, so DO NOT require a second R term in #11. Inspect MeSH headings
+and grouping; use #14 to rescue eligible intervention reviews without specific treatment words. Historical and current reviews
+must be differentiated.
+
+04 CINAHL via EBSCOhost
+S1 (MH "Breast Neoplasms+")
+S2 TI ("breast cancer" OR "breast cancers" OR "breast neoplasm*" OR "breast carcinoma*" OR "breast malignan*" OR
+    "breast tumor*" OR "breast tumour*" OR "mammary cancer" OR "mammary carcinoma*" OR "breast adenocarcinoma*" OR
+    "ductal carcinoma in situ" OR DCIS OR ("triple negative" AND breast)) OR AB ("breast cancer" OR "breast
+cancers"
+    OR "breast neoplasm*" OR "breast carcinoma*" OR "breast malignan*" OR "breast tumor*" OR "breast tumour*" OR
+    "mammary cancer" OR "mammary carcinoma*" OR "breast adenocarcinoma*" OR "ductal carcinoma in situ" OR DCIS OR
+    ("triple negative" AND breast))
+S3 S1 OR S2
+S4 (MH "Exercise+") OR (MH "Rehabilitation+") OR (MH "Diet Therapy") OR (MH "Psychotherapy+") OR (MH
+"Acupuncture+")
+S5 TI (exercis* OR "physical activ*" OR "aerobic train*" OR "resistance train*" OR walk* OR rehabilitat* OR
+    physiotherap* OR "physical therap*" OR nutrition* OR diet* OR dietary OR "food based" OR "plant based" OR
+    "weight management" OR fasting OR psychosocial OR psychotherap* OR counsel* OR "cognitive behav*" OR
+mindfulness
+    OR meditation OR yoga OR "tai chi" OR qigong OR relaxation OR acupuncture OR acupressure OR massage OR
+    "music therap*" OR "sleep intervention*" OR "patient navigation" OR "patient education" OR "self management" OR
+    "self-management" OR "behavioral intervention*" OR "behavioural intervention*" OR "complementary therap*" OR
+    "dietary supplement*" OR nutraceutical*) OR AB (exercis* OR "physical activ*" OR "aerobic train*" OR
+    "resistance train*" OR walk* OR rehabilitat* OR physiotherap* OR "physical therap*" OR nutrition* OR diet* OR
+    dietary OR "food based" OR "plant based" OR "weight management" OR fasting OR psychosocial OR psychotherap* OR
+    counsel* OR "cognitive behav*" OR mindfulness OR meditation OR yoga OR "tai chi" OR qigong OR relaxation OR
+    acupuncture OR acupressure OR massage OR "music therap*" OR "sleep intervention*" OR "patient navigation" OR
+    "patient education" OR "self management" OR "self-management" OR "behavioral intervention*" OR
+    "behavioural intervention*" OR "complementary therap*" OR "dietary supplement*" OR nutraceutical*)
+S6 S4 OR S5
+S7 (MH "Systematic Review") OR (MH "Meta Analysis") OR PT "Systematic Review" OR PT "Meta Analysis"
+S8 TI ("systematic review" OR "systematic reviews" OR "meta-analysis" OR "meta analyses" OR "meta analysis" OR
+    metaanalysis OR "meta-regression" OR "meta regression" OR "umbrella review" OR "overview of reviews" OR
+    "overview of systematic reviews" OR "review of reviews" OR "evidence synthesis") OR AB ("systematic review" OR
+    "systematic reviews" OR "meta-analysis" OR "meta analyses" OR "meta analysis" OR metaanalysis OR "meta-
+regression"
+    OR "meta regression" OR "umbrella review" OR "overview of reviews" OR "overview of systematic reviews" OR
+    "review of reviews" OR "evidence synthesis")
+S9 S7 OR S8
+S10 S3 AND S6 AND S9          [PRIMARY]
+S11 S3 AND (TI ("umbrella review" OR "overview of reviews" OR "overview of systematic reviews" OR "review of
+reviews"
+    OR "meta-review") OR AB ("umbrella review" OR "overview of reviews" OR "overview of systematic reviews" OR
+    "review of reviews" OR "meta-review")) [UMBRELLA DISCOVERY]
+VALIDATION NOTES: EBSCOhost search-history lines S1–S11 are proposed. Verify exact CINAHL Headings and current PT
+publication type values in the subscribed edition, especially Meta Analysis; if unavailable, remove unavailable heading only
+after logging and retain textword arm. Search field syntax TI, AB, MH, PT is platform-specific. Do not use English or peer-
+reviewed limiters.
+
+05 APA PsycINFO via Ovid
+1. ((breast or mammary) adj3 (cancer* or neoplasm* or malignan* or carcinom* or tumor* or tumour* or
+adenocarcinom*)).ti,ab.
+2. ((ductal carcinoma in situ or DCIS or triple negative) and breast).ti,ab.
+3. 1 or 2
+4. (exercis* OR "physical activ*" OR "aerobic train*" OR "resistance train*" OR walk* OR rehabilitat* OR
+physiotherap*
+     OR "physical therap*" OR nutrition* OR diet* OR dietary OR "food based" OR "plant based" OR "weight management"
+     OR fasting OR psychosocial OR psychotherap* OR counsel* OR "cognitive behav*" OR mindfulness OR meditation OR
+yoga
+     OR "tai chi" OR qigong OR relaxation OR acupuncture OR acupressure OR massage OR "music therap*" OR
+     "sleep intervention*" OR "patient navigation" OR "patient education" OR "self management" OR "self-management"
+OR
+     "behavioral intervention*" OR "behavioural intervention*" OR "complementary therap*" OR "dietary supplement*"
+OR
+     nutraceutical*).ti,ab.
+5. ("Systematic Review" or "Meta Analysis").md.
+6. ((systematic adj2 review*) or (meta adj1 analys*) or metaanaly* or (meta adj1 regress*) or metaregress* or
+(umbrella adj1 review*) or (overview adj3 review*) or (review adj2 reviews) or (evidence adj1 synthesis)).ti,ab.
+7. 5 or 6
+8. 3 and 4 and 7            [PRIMARY]
+9. ((umbrella adj1 review*) or (overview adj3 review*) or (review adj2 reviews) or metareview*).ti,ab.
+10. 3 and 9                [UMBRELLA DISCOVERY]
+
+
+
+
+                                                                               v0.1 • FROZEN CANDIDATE / NOT APPROVED • Page 13
+<PARSED TEXT FOR PAGE: 14 / 20>
+                                                          MOHIM–MIEHIP RDE | INTERNATIONAL BREAST CANCER UMBRELLA REVIEW
+
+
+
+VALIDATION NOTES: Ovid uses .md. (Methodology), with indexed values Systematic Review and Meta Analysis; confirm exact
+phrase matching with the local dictionary. Do not use quoted-truncated "meta analy*"; line 6 instead uses adj1, metaanaly*
+variants. Verify Ovid .ti,ab. Boolean grouping and that line 2 correctly retrieves targeted disease variants. Optional APA
+thesaurus subject headings must be added as a documented PRESS-reviewed revision, not guessed.
+
+06 Web of Science Core Collection
+P = TS=("breast cancer" OR "breast cancers" OR "breast neoplasm*" OR "breast carcinoma*" OR "breast malignan*" OR
+    "breast tumor*" OR "breast tumour*" OR "mammary cancer" OR "mammary carcinoma*" OR "breast adenocarcinoma*" OR
+    "ductal carcinoma in situ" OR DCIS OR ("triple negative" AND breast))
+I = TS=(exercis* OR "physical activ*" OR "aerobic train*" OR "resistance train*" OR walk* OR rehabilitat* OR
+    physiotherap* OR "physical therap*" OR nutrition* OR diet* OR dietary OR "food based" OR "plant based" OR
+    "weight management" OR fasting OR psychosocial OR psychotherap* OR counsel* OR "cognitive behav*" OR
+mindfulness
+    OR meditation OR yoga OR "tai chi" OR qigong OR relaxation OR acupuncture OR acupressure OR massage OR
+    "music therap*" OR "sleep intervention*" OR "patient navigation" OR "patient education" OR "self management" OR
+    "self-management" OR "behavioral intervention*" OR "behavioural intervention*" OR "complementary therap*" OR
+    "dietary supplement*" OR nutraceutical*)
+R = TS=("systematic review" OR "systematic reviews" OR "meta-analysis" OR "meta analyses" OR "meta analysis" OR
+    metaanalysis OR "meta-regression" OR "meta regression" OR "umbrella review" OR "overview of reviews" OR
+    "overview of systematic reviews" OR "review of reviews" OR "evidence synthesis")
+PRIMARY: TS=("breast cancer" OR "breast cancers" OR "breast neoplasm*" OR "breast carcinoma*" OR "breast malignan*"
+    OR "breast tumor*" OR "breast tumour*" OR "mammary cancer" OR "mammary carcinoma*" OR "breast adenocarcinoma*"
+OR
+    "ductal carcinoma in situ" OR DCIS OR ("triple negative" AND breast)) AND TS=(exercis* OR "physical activ*" OR
+    "aerobic train*" OR "resistance train*" OR walk* OR rehabilitat* OR physiotherap* OR "physical therap*" OR
+    nutrition* OR diet* OR dietary OR "food based" OR "plant based" OR "weight management" OR fasting OR
+psychosocial
+    OR psychotherap* OR counsel* OR "cognitive behav*" OR mindfulness OR meditation OR yoga OR "tai chi" OR qigong
+OR
+    relaxation OR acupuncture OR acupressure OR massage OR "music therap*" OR "sleep intervention*" OR
+    "patient navigation" OR "patient education" OR "self management" OR "self-management" OR
+    "behavioral intervention*" OR "behavioural intervention*" OR "complementary therap*" OR "dietary supplement*"
+OR
+    nutraceutical*) AND TS=("systematic review" OR "systematic reviews" OR "meta-analysis" OR "meta analyses" OR
+    "meta analysis" OR metaanalysis OR "meta-regression" OR "meta regression" OR "umbrella review" OR
+    "overview of reviews" OR "overview of systematic reviews" OR "review of reviews" OR "evidence synthesis")
+UMBRELLA DISCOVERY: TS=("breast cancer" OR "breast cancers" OR "breast neoplasm*" OR "breast carcinoma*" OR
+    "breast malignan*" OR "breast tumor*" OR "breast tumour*" OR "mammary cancer" OR "mammary carcinoma*" OR
+    "breast adenocarcinoma*" OR "ductal carcinoma in situ" OR DCIS OR
+    ("triple negative" AND breast)) AND TS=("umbrella review" OR "overview of reviews" OR
+    "overview of systematic reviews" OR "review of reviews" OR "meta-review")
+VALIDATION NOTES: Check phrase/wildcard parsing, length limits, citations and document-type options against current
+licensed interface. Do not apply language or year limits; record included indices, license coverage, search-session IDs and
+export availability.
+
+07 Scopus (Elsevier)
+P = TITLE-ABS-KEY("breast cancer" OR "breast cancers" OR "breast neoplasm*" OR "breast carcinoma*" OR
+    "breast malignan*" OR "breast tumor*" OR "breast tumour*" OR "mammary cancer" OR "mammary carcinoma*" OR
+    "breast adenocarcinoma*" OR "ductal carcinoma in situ" OR DCIS OR ("triple negative" AND breast))
+I = TITLE-ABS-KEY(exercis* OR "physical activ*" OR "aerobic train*" OR "resistance train*" OR walk* OR rehabilitat*
+    OR physiotherap* OR "physical therap*" OR nutrition* OR diet* OR dietary OR "food based" OR "plant based" OR
+    "weight management" OR fasting OR psychosocial OR psychotherap* OR counsel* OR "cognitive behav*" OR
+mindfulness
+    OR meditation OR yoga OR "tai chi" OR qigong OR relaxation OR acupuncture OR acupressure OR massage OR
+    "music therap*" OR "sleep intervention*" OR "patient navigation" OR "patient education" OR "self management" OR
+    "self-management" OR "behavioral intervention*" OR "behavioural intervention*" OR "complementary therap*" OR
+    "dietary supplement*" OR nutraceutical*)
+R = TITLE-ABS-KEY("systematic review" OR "systematic reviews" OR "meta-analysis" OR "meta analyses" OR "meta
+analysis"
+    OR metaanalysis OR "meta-regression" OR "meta regression" OR "umbrella review" OR "overview of reviews" OR
+    "overview of systematic reviews" OR "review of reviews" OR "evidence synthesis")
+PRIMARY: TITLE-ABS-KEY("breast cancer" OR "breast cancers" OR "breast neoplasm*" OR "breast carcinoma*" OR
+    "breast malignan*" OR "breast tumor*" OR "breast tumour*" OR "mammary cancer" OR "mammary carcinoma*" OR
+    "breast adenocarcinoma*" OR "ductal carcinoma in situ" OR DCIS OR
+    ("triple negative" AND breast)) AND TITLE-ABS-KEY(exercis* OR "physical activ*" OR "aerobic train*" OR
+    "resistance train*" OR walk* OR rehabilitat* OR physiotherap* OR "physical therap*" OR nutrition* OR diet* OR
+    dietary OR "food based" OR "plant based" OR "weight management" OR fasting OR psychosocial OR psychotherap* OR
+    counsel* OR "cognitive behav*" OR mindfulness OR meditation OR yoga OR "tai chi" OR qigong OR relaxation OR
+    acupuncture OR acupressure OR massage OR "music therap*" OR "sleep intervention*" OR "patient navigation" OR
+    "patient education" OR "self management" OR "self-management" OR "behavioral intervention*" OR
+    "behavioural intervention*" OR "complementary therap*" OR "dietary supplement*" OR
+    nutraceutical*) AND TITLE-ABS-KEY("systematic review" OR "systematic reviews" OR "meta-analysis" OR
+    "meta analyses" OR "meta analysis" OR metaanalysis OR "meta-regression" OR "meta regression" OR "umbrella
+review"
+    OR "overview of reviews" OR "overview of systematic reviews" OR "review of reviews" OR "evidence synthesis")
+
+
+
+
+                                                                               v0.1 • FROZEN CANDIDATE / NOT APPROVED • Page 14
+<PARSED TEXT FOR PAGE: 15 / 20>
+                                                           MOHIM–MIEHIP RDE | INTERNATIONAL BREAST CANCER UMBRELLA REVIEW
+
+
+
+UMBRELLA DISCOVERY: TITLE-ABS-KEY("breast cancer" OR "breast cancers" OR "breast neoplasm*" OR "breast carcinoma*"
+OR
+    "breast malignan*" OR "breast tumor*" OR "breast tumour*" OR "mammary cancer" OR "mammary carcinoma*" OR
+    "breast adenocarcinoma*" OR "ductal carcinoma in situ" OR DCIS OR
+    ("triple negative" AND breast)) AND TITLE-ABS-KEY("umbrella review" OR "overview of reviews" OR
+    "overview of systematic reviews" OR "review of reviews" OR "meta-review")
+VALIDATION NOTES: Check phrase/wildcard parsing, length limits, citations and document-type options against current
+licensed interface. Do not apply language or year limits; record included indices, license coverage, search-session IDs and
+export availability.
+
+08 Epistemonikos Advanced Search
+PRIMARY: (title:("breast cancer" OR "breast neoplasm*" OR "breast malignan*" OR "mammary cancer" OR
+    "ductal carcinoma in situ" OR DCIS OR "triple negative") OR abstract:("breast cancer" OR "breast neoplasm*" OR
+    "breast malignan*" OR "mammary cancer" OR "ductal carcinoma in situ" OR DCIS OR
+    "triple negative")) AND (title:(exercis* OR rehabilitat* OR nutrition* OR diet* OR psychosocial OR
+psychotherap*
+    OR mindfulness OR yoga OR acupuncture OR physiotherap* OR "patient navigation" OR "patient education" OR
+    "complementary therap*") OR abstract:(exercis* OR rehabilitat* OR nutrition* OR diet* OR psychosocial OR
+    psychotherap* OR mindfulness OR yoga OR acupuncture OR physiotherap* OR "patient navigation" OR
+    "patient education" OR "complementary therap*"))
+UMBRELLA DISCOVERY: (title:("breast cancer" OR "breast neoplasm*" OR "breast malignan*" OR "mammary cancer" OR
+    "ductal carcinoma in situ" OR DCIS OR "triple negative") OR abstract:("breast cancer" OR "breast neoplasm*" OR
+    "breast malignan*" OR "mammary cancer" OR "ductal carcinoma in situ" OR DCIS OR
+    "triple negative")) AND (title:("umbrella review" OR "overview of reviews" OR "overview of systematic reviews"
+OR
+    "review of reviews") OR abstract:("umbrella review" OR "overview of reviews" OR "overview of systematic
+reviews"
+    OR "review of reviews"))
+Apply content-type filter: "Systematic reviews" to PRIMARY; record filter name/state/version.
+VALIDATION NOTES: Advanced-search interface supports title:(...) and abstract:(...), parentheses, OR, AND, and wildcard but no
+MeSH/proximity. It may not automatically translate spelling or plural forms. Run complementary simple searches in supported
+languages where possible; do not assume multilingual support of advanced syntax. Verify the current interface, review-type
+filter, and returned review-to-trial linkages.
+
+09 LILACS via BVS (source facet LILACS)
+P = (mh:("Breast Neoplasms") OR mh:("Neoplasias de la Mama") OR mh:("Neoplasias da Mama") OR tw:("breast cancer" OR
+    "breast neoplasms" OR "breast malignancy" OR "ductal carcinoma in situ" OR "triple negative" OR "cáncer de
+mama"
+    OR "cancer de mama" OR "neoplasias de la mama" OR "câncer de mama" OR "neoplasias da mama"))
+I = (tw:("exercise" OR "rehabilitation" OR "nutrition" OR "diet" OR "psychosocial" OR "acupuncture" OR
+"mindfulness"
+    OR "exercicio" OR "exercício" OR "ejercicio" OR "atividade física" OR "actividad física" OR "reabilitação" OR
+    "rehabilitación" OR "alimentação" OR "alimentación" OR "nutrição" OR "nutrición" OR "psicossocial" OR
+    "psicosocial" OR "acupuntura"))
+R = (mh:("Systematic Review") OR mh:("Meta-Analysis") OR tw:("systematic review" OR "meta-analysis" OR
+    "umbrella review" OR "overview of reviews" OR "overview of systematic reviews" OR "meta-regression" OR
+    "revisión sistemática" OR "revisão sistemática" OR "metanálisis" OR "meta-análisis" OR "metaanálisis" OR
+    "metanálise" OR "meta-análise" OR "metaanálise" OR "revisão guarda-chuva" OR "revisión paraguas"))
+PRIMARY: (mh:("Breast Neoplasms") OR tw:("breast cancer" OR "breast neoplasms" OR "breast malignancy" OR
+    "ductal carcinoma in situ" OR "triple negative" OR "cáncer de mama" OR "cancer de mama" OR "neoplasias de la
+mama"
+    OR "câncer de mama" OR "neoplasias da mama")) AND (tw:("exercise" OR "rehabilitation" OR "nutrition" OR "diet"
+OR
+    "psychosocial" OR "acupuncture" OR "mindfulness" OR "exercicio" OR "exercício" OR "ejercicio" OR
+    "atividade física" OR "actividad física" OR "reabilitação" OR "rehabilitación" OR "alimentação" OR
+"alimentación"
+    OR "nutrição" OR "nutrición" OR "psicossocial" OR "psicosocial" OR "acupuntura")) AND (mh:("Systematic Review")
+    OR mh:("Meta-Analysis") OR tw:("systematic review" OR "meta-analysis" OR "umbrella review" OR
+    "overview of reviews" OR "overview of systematic reviews" OR "meta-regression" OR "revisión sistemática" OR
+    "revisão sistemática" OR "metanálisis" OR "meta-análisis" OR "metaanálisis" OR "metanálise" OR "meta-análise"
+OR
+    "metaanálise" OR "revisão guarda-chuva" OR "revisión paraguas"))
+UMBRELLA DISCOVERY: (mh:("Breast Neoplasms") OR tw:("breast cancer" OR "breast neoplasms" OR "breast malignancy" OR
+    "ductal carcinoma in situ" OR "triple negative" OR "cáncer de mama" OR "cancer de mama" OR "neoplasias de la
+mama"
+    OR "câncer de mama" OR "neoplasias da mama")) AND tw:("umbrella review" OR "overview of reviews" OR
+    "overview of systematic reviews" OR "revisão guarda-chuva" OR "revisión paraguas")
+VALIDATION NOTES: DeCS mh: and broad tw: candidate syntax; check descriptors, publication-type availability, accent
+handling and exact phrase behavior against current BVS/GIM interface. The descriptor terms above are translation candidates,
+not verified identifiers. Use the LILACS facet ONLY for BVS; for GIM report regional constituents and any outdated regional
+mirrors. Portuguese and Spanish metanálise / metaanálise / metanálisis / metaanálisis variants deliberately aligned. Do not
+falsely report full multilingual recall from only these languages.
+
+
+
+
+                                                                               v0.1 • FROZEN CANDIDATE / NOT APPROVED • Page 15
+<PARSED TEXT FOR PAGE: 16 / 20>
+                                                           MOHIM–MIEHIP RDE | INTERNATIONAL BREAST CANCER UMBRELLA REVIEW
+
+
+
+10 WHO Global Index Medicus (regional components)
+P = (mh:("Breast Neoplasms") OR mh:("Neoplasias de la Mama") OR mh:("Neoplasias da Mama") OR tw:("breast cancer" OR
+    "breast neoplasms" OR "breast malignancy" OR "ductal carcinoma in situ" OR "triple negative" OR "cáncer de
+mama"
+    OR "cancer de mama" OR "neoplasias de la mama" OR "câncer de mama" OR "neoplasias da mama"))
+I = (tw:("exercise" OR "rehabilitation" OR "nutrition" OR "diet" OR "psychosocial" OR "acupuncture" OR
+"mindfulness"
+    OR "exercicio" OR "exercício" OR "ejercicio" OR "atividade física" OR "actividad física" OR "reabilitação" OR
+    "rehabilitación" OR "alimentação" OR "alimentación" OR "nutrição" OR "nutrición" OR "psicossocial" OR
+    "psicosocial" OR "acupuntura"))
+R = (mh:("Systematic Review") OR mh:("Meta-Analysis") OR tw:("systematic review" OR "meta-analysis" OR
+    "umbrella review" OR "overview of reviews" OR "overview of systematic reviews" OR "meta-regression" OR
+    "revisión sistemática" OR "revisão sistemática" OR "metanálisis" OR "meta-análisis" OR "metaanálisis" OR
+    "metanálise" OR "meta-análise" OR "metaanálise" OR "revisão guarda-chuva" OR "revisión paraguas"))
+PRIMARY: (mh:("Breast Neoplasms") OR tw:("breast cancer" OR "breast neoplasms" OR "breast malignancy" OR
+    "ductal carcinoma in situ" OR "triple negative" OR "cáncer de mama" OR "cancer de mama" OR "neoplasias de la
+mama"
+    OR "câncer de mama" OR "neoplasias da mama")) AND (tw:("exercise" OR "rehabilitation" OR "nutrition" OR "diet"
+OR
+    "psychosocial" OR "acupuncture" OR "mindfulness" OR "exercicio" OR "exercício" OR "ejercicio" OR
+    "atividade física" OR "actividad física" OR "reabilitação" OR "rehabilitación" OR "alimentação" OR
+"alimentación"
+    OR "nutrição" OR "nutrición" OR "psicossocial" OR "psicosocial" OR "acupuntura")) AND (mh:("Systematic Review")
+    OR mh:("Meta-Analysis") OR tw:("systematic review" OR "meta-analysis" OR "umbrella review" OR
+    "overview of reviews" OR "overview of systematic reviews" OR "meta-regression" OR "revisión sistemática" OR
+    "revisão sistemática" OR "metanálisis" OR "meta-análisis" OR "metaanálisis" OR "metanálise" OR "meta-análise"
+OR
+    "metaanálise" OR "revisão guarda-chuva" OR "revisión paraguas"))
+UMBRELLA DISCOVERY: (mh:("Breast Neoplasms") OR tw:("breast cancer" OR "breast neoplasms" OR "breast malignancy" OR
+    "ductal carcinoma in situ" OR "triple negative" OR "cáncer de mama" OR "cancer de mama" OR "neoplasias de la
+mama"
+    OR "câncer de mama" OR "neoplasias da mama")) AND tw:("umbrella review" OR "overview of reviews" OR
+    "overview of systematic reviews" OR "revisão guarda-chuva" OR "revisión paraguas")
+VALIDATION NOTES: DeCS mh: and broad tw: candidate syntax; check descriptors, publication-type availability, accent
+handling and exact phrase behavior against current BVS/GIM interface. The descriptor terms above are translation candidates,
+not verified identifiers. Use the LILACS facet ONLY for BVS; for GIM report regional constituents and any outdated regional
+mirrors. Portuguese and Spanish metanálise / metaanálise / metanálisis / metaanálisis variants deliberately aligned. Do not
+falsely report full multilingual recall from only these languages.
+
+11 CNKI and Wanfang (Chinese, specialist translation REQUIRED)
+POPULATION concept / 主题候选: 乳腺癌 OR 乳癌 OR 乳腺肿瘤 OR 乳腺导管原位癌 OR 三阴性乳腺癌
+INTERVENTION concept / 主题候选: 运动 OR 体育锻炼 OR 康复 OR 营养 OR 膳食 OR 饮食 OR 心理干预 OR 正念 OR 瑜伽 OR 针灸 OR 健康教育 OR
+非药物干预
+REVIEW concept / 主题候选: 系统评价 OR 系统综述 OR 荟萃分析 OR 元分析 OR Meta 分析 OR 综述 OR 伞状综述 OR 综述的综述
+CANDIDATE LOGIC: (POPULATION) AND (INTERVENTION) AND (REVIEW)
+UMBRELLA DISCOVERY: (POPULATION) AND (伞状综述 OR 综述的综述 OR umbrella review)
+VALIDATION NOTES: CONCEPT MAP ONLY; NOT AN EXECUTABLE CNKI/WANFANG QUERY. A fluent Chinese information
+specialist must translate into the exact advanced-search field tags for the specific institution/vendor version, validate indexing,
+and record export and license limitations. Broad 综述 will produce narrative reviews requiring screening. Both 元分析 and 综述
+explicitly included.
+
+Additional regional indexes, registers, guideline bodies and approval gate
+SUPPLEMENTARY SOURCE AND REGISTRY OPERATIONS (not claims of execution)
+
+- KoreaMed and KCI: localized title/abstract search of breast cancer + intervention + review/umbrella terms; log Korean
+headings, platform-specific syntax and export coverage.
+
+- J-STAGE and CiNii Research: localized Japanese retrieval of breast cancer, intervention, systematic review and umbrella
+review concepts; Japanese specialist verification.
+
+- IMEMR (direct): check timeliness independently of the GIM mirror; log separate retrieval count and native identifiers.
+
+- IndMED / IMSEAR: search directly where accessible and compare against GIM coverage.
+
+- eLIBRARY.ru: Russian-language concept translation and licensing check; include transliterated records and reliable
+translation.
+
+- Iranian indexes: identify current functioning databases (e.g., SID/Magiran where licensed); validate Persian queries and
+coverage before reporting searched status.
+
+
+
+
+                                                                                v0.1 • FROZEN CANDIDATE / NOT APPROVED • Page 16
+<PARSED TEXT FOR PAGE: 17 / 20>
+                                                              MOHIM–MIEHIP RDE | INTERNATIONAL BREAST CANCER UMBRELLA REVIEW
+
+
+
+- PROSPERO and OSF Registries: search review/overview/umbrella protocol records for duplication, ongoing work and
+completed unpublished reviews; registry-only protocols are not included effectiveness evidence.
+
+- WCRF/AICR reports: use as contextual guidance, evidence provenance and citation leads, not independent intervention-effect
+estimates; follow reference lists to eligible reviews.
+
+- Handsearch review references, citation chaining and included-study lists; deduplicate identifiers across platforms. Log non-
+access, absent exports and translation barriers explicitly.
+
+PRESPECIFIED VALIDATION AND PRESS GATE
+
+1. Before live searching, two investigators independent of final query drafting identify 20-30 known eligible reviews across
+intervention families, stages, receptor status, geography and languages; record DOI/PMID and discovery source. Confirm each is
+indexed in database(s) used for its recall test.
+
+2. Compute sentinel recall as (indexed known-eligible reviews retrieved by the complete strategy) / (indexed known-eligible
+reviews tested). Target >=95% overall; investigate every miss. For a 25-review sentinel set, >=24 retrieved meets the threshold.
+Report per-platform denominators and do not claim per-platform 95% when sample too small.
+
+3. Conduct PRESS 2015 independent peer review of MEDLINE search and translated syntax; document all comments, changes,
+reruns, approver and version. Prioritize concept translation, operators, headings, text words, limits and syntax.
+
+4. Run platform syntax acceptance checks: no parser errors; inspect search details, heading explosions, sample eligible records
+and unexpected truncation/phrase behavior. Preserve saved history, complete queries, platform, interface/version, executed
+timestamp, database segment, hit count, export file and SHA-256 hash.
+
+5. Test umbrella-discovery and sensitivity rescue arms separately. Report unique incremental eligible reviews recovered and
+false-positive volume; change intervention concepts only through logged amendment before formal screening.
+
+6. Budget screening after pilot: double-screening hours = (observed unique titles x 2 x observed median seconds per
+record)/3600, plus full-text retrieval/translation and adjudication. If broad sensitivity volume is large, preregister a defensible
+sampling/audit design; do not silently abandon it.
+
+7. Final prerequisite: named information specialist and PI approvals, final strategy version, documented limitations, registry
+status, and go/no-go decision BEFORE formal review screening or extraction.
+
+EXECUTION RECORD TEMPLATE
+source | database/collection | platform/version | source coverage | language(s) | exact strategy file SHA-256 |
+date/time/timezone | reviewer | PRESS disposition | sentinel indexed | sentinel retrieved | recall | raw hits |
+exported records | after deduplication | rescued unique reviews | native ID | export checksum | access constraints
+| deviations
+PubMed search help: https://pubmed.ncbi.nlm.nih.gov/help/
+
+Epistemonikos search builder: https://stage.epistemonikos.org/en/about_us/how_to_use
+
+APA methodology terms: https://www.apa.org/pubs/databases/training/method-values
+
+APA/Ovid methodological translation: https://pmc.ncbi.nlm.nih.gov/articles/PMC12527542/
+
+CINAHL EBSCO help: https://eis1.my.site.com/ebsco/s/article/CINAHL-Plus-with-Full-Text-Help-Sheet?language=en_US
+
+WHO Global Index Medicus field syntax: https://www.globalindexmedicus.net/wp-content/themes/globalindexmedicus/img/
+guiaen.pdf
+
+PRESS: https://doi.org/10.1016/j.jclinepi.2016.01.021
+
+
+Appendix B. Search records and translation audit template
+Log field                                                           Entry required at execution
+
+                                                                    Unique ID, review protocol version, operator ID, independent
+SEARCH_RUN_ID
+                                                                    validation ID
+
+                                                                    Provider, segment, indexing coverage and institutional access
+Database/interface
+                                                                    method
+
+                                                                    Executed syntax (not just concept blocks); search URL or saved
+Exact query
+                                                                    strategy reference
+
+
+
+
+                                                                                    v0.1 • FROZEN CANDIDATE / NOT APPROVED • Page 17
+<PARSED TEXT FOR PAGE: 18 / 20>
+                                                          MOHIM–MIEHIP RDE | INTERNATIONAL BREAST CANCER UMBRELLA REVIEW
+
+
+
+
+Log field                                                         Entry required at execution
+
+Date/time/timezone                                                Actual execution timestamp and last coverage date
+
+Limits                                                            Applied/rejected limits, language restrictions explicitly NONE
+
+Results                                                           Hit count, export count, file checksum and duplicates removed
+
+Quality check                                                     PRESS issue/result; known-item retrieval; syntax acceptance
+
+                                                                  Source language, translation tool, specialist/verifier, ambiguity
+Translation
+                                                                  status
+
+                                                                  Unreachable index, no license/full text, untranslatable record,
+Access problem
+                                                                  workaround/impact
+
+
+
+
+Appendix C. Outcome registry codebook / controlled values
+Variable                                                          Controlled value / interpretation
+
+                                                                  A_DISEASE; B_PATIENT; C_TREATMENT_SUPPORT;
+EVIDENCE_CATEGORY
+                                                                  D_SURROGATE; E_NULL_HARM_UNCERTAINTY
+
+                                                                  BENEFIT; HARM; NO_CLEAR_DIFFERENCE;
+EFFECT_STATUS                                                     EQUIVALENCE_TESTED; CONFLICTING; UNESTIMABLE;
+                                                                  NOT_REPORTED
+
+                                                                  REVIEW_REPORTED; RDE_INDEPENDENT_FROM_PRIMARY;
+GRADED_BY
+                                                                  NOT_REPORTED_NOT_REGRADED
+
+                                                                  REVIEW_AUTHOR; RDE_ROB2_TARGETED;
+ROB_SOURCE
+                                                                  OTHER_DESIGN_APPROPRIATE; NOT_REPORTED
+
+                                                                  VERIFIED_REGISTRY; VERIFIED_DOI_PMID;
+TRIAL_ID_STATUS
+                                                                  PROVISIONAL_BIBLIOGRAPHIC; UNRESOLVED
+
+                                                                  Exact analysis time plus months; never inferred from publication
+OUTCOME_TIME
+                                                                  date
+
+                                                                  SOURCE_REPORTED; VALIDLY_DERIVED; NOT_ESTIMABLE;
+ABSOLUTE_EFFECT
+                                                                  BASELINE_UNAVAILABLE
+
+REVIEW_OVERLAP                                                    CCA_PERCENT plus N, r, c; if not defined, NOT_APPLICABLE
+
+                                                                  REPORTED_LOW_RESOURCE; REPORTED_OTHER; UNCLASSIFIED;
+RESOURCE_CONTEXT
+                                                                  NOT_REPORTED
+
+
+
+
+Appendix D. Key methodological references (selected)
+Gates, M., et al. (2022). Reporting guideline for overviews of reviews of healthcare interventions: Development of the PRIOR
+statement. BMJ, 378, e070849. https://doi.org/10.1136/bmj-2022-070849
+
+Moher, D., et al. (2015). Preferred reporting items for systematic review and meta-analysis protocols (PRISMA-P) 2015 statement.
+Systematic Reviews, 4, 1. https://doi.org/10.1186/2046-4053-4-1
+
+Rethlefsen, M. L., et al. (2021). PRISMA-S: An extension to the PRISMA statement for reporting literature searches in systematic
+reviews. Systematic Reviews, 10, 39. https://doi.org/10.1186/s13643-020-01542-z
+
+Page, M. J., et al. (2021). The PRISMA 2020 statement: An updated guideline for reporting systematic reviews. BMJ, 372, n71.
+https://doi.org/10.1136/bmj.n71
+
+
+
+
+                                                                                v0.1 • FROZEN CANDIDATE / NOT APPROVED • Page 18
+<PARSED TEXT FOR PAGE: 19 / 20>
+                                                           MOHIM–MIEHIP RDE | INTERNATIONAL BREAST CANCER UMBRELLA REVIEW
+
+
+
+Shea, B. J., et al. (2017). AMSTAR 2: A critical appraisal tool for systematic reviews that include randomised or non-randomised
+studies of healthcare interventions, or both. BMJ, 358, j4008. https://doi.org/10.1136/bmj.j4008
+
+Pollock, M., Fernandes, R. M., Becker, L. A., Pieper, D., & Hartling, L. (2024). Chapter V: Overviews of reviews (last updated
+August 2023). In Cochrane Handbook for Systematic Reviews of Interventions (Version 6.5).
+https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-v
+
+Cochrane. (2024). Cochrane Handbook, Chapter 8: Assessing risk of bias in a randomized trial.
+https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-08
+
+Cochrane. (2024). Cochrane Handbook, Chapter 14: Completing Summary of findings tables and grading the certainty of the
+evidence. https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-14
+
+Pieper, D., et al. (2014). Systematic review finds overlapping reviews were not mentioned in every other overview. Journal of
+Clinical Epidemiology, 67(4), 368–375. https://doi.org/10.1016/j.jclinepi.2013.11.007
+
+McGowan, J., et al. (2016). PRESS peer review of electronic search strategies: 2015 guideline statement. Journal of Clinical
+Epidemiology, 75, 40–46. https://doi.org/10.1016/j.jclinepi.2016.01.021
+
+Tolaney, S. M., et al. (2021). Updated standardized definitions for efficacy end points (STEEP) in adjuvant breast cancer clinical
+trials: STEEP version 2.0. Journal of Clinical Oncology, 39(24), 2720–2731. https://doi.org/10.1200/JCO.20.03613
+
+
+
+
+                                                                                 v0.1 • FROZEN CANDIDATE / NOT APPROVED • Page 19
+<PARSED TEXT FOR PAGE: 20 / 20>
+                                                         MOHIM–MIEHIP RDE | INTERNATIONAL BREAST CANCER UMBRELLA REVIEW
+
+
+
+
+Appendix E. Independent sign-off and deviation ledger
+Use this page as the research-team approval and change-control sheet. Check each role’s authority and conflicts
+of interest against the current institutional roster before authorizing the live search, formal screening, or
+extraction.
+
+Approval requirement                                             Name / date / signature / status
+
+Principal investigator                                           ____________________________________________
+
+Independent methodological reviewer                              ____________________________________________
+
+Oncology clinical reviewer                                       ____________________________________________
+
+Information specialist / PRESS reviewer                          ____________________________________________
+
+Biostatistician                                                  ____________________________________________
+
+Registration service and accession                               ____________________________________________
+
+Authorization to commence screening/extraction                   ____________________________________________
+
+
+
+
+                                                                 Date | section | old→new | rationale | data seen? |
+Amendment ID
+                                                                 independent approval | registry update
+
+AM-000                                                           INITIAL FREEZE (candidate) | No substantive amendment yet
+
+AM-001                                                           _______________________________________________________
+
+AM-002                                                           _______________________________________________________
+
+AM-003                                                           _______________________________________________________
+
+AM-004                                                           _______________________________________________________
+
+
+
+
+FINAL DECISION: ☐ Approve candidate for registry submission ☐ Request amendments ☐ Reject / defer
+
+Approval date: _____________________ Registry accession: __________________________
+
+The approval and registration steps require external action by the responsible research team; an unsigned form
+does not satisfy either gate.
+Research-integrity warning: Approval lines intentionally blank; no signatures, registration IDs, live searches, completed
+reviews, trial reappraisals or patient outcomes are claimed.
+
+
+Appendix F. Source verification and search feasibility notes
+Bibliography checked against publisher/PubMed/Cochrane records on 2026-10-31: PRIOR (Gates et al., 2022);
+PRISMA-P (Moher et al., 2015); PRISMA-S (Rethlefsen et al., 2021); PRISMA 2020 (Page et al., 2021); AMSTAR 2
+(Shea et al., 2017); PRESS (McGowan et al., 2016); corrected covered area (Pieper et al., 2014); STEEP 2.0 (Tolaney
+et al., 2021). Cochrane Handbook chapter V, chapter 8, and chapter 14 URLs resolved to their respective current
+official pages. This is bibliographic/link verification, NOT peer review of clinical claims or live database query
+validation.
+
+Unresolved at freeze: vendor-specific syntax and thesaurus headings; current regional search interface;
+CNKI/Wanfang translated field tags; PubMed pilot search counts; sentinel recall; PRESS; staffing/translation
+contracts; institutional approvals and prospective registry accession. Status for each: PENDING. Do not re-label
+PENDING as COMPLETE solely because a draft string is supplied.
+
+
+
+
+                                                                               v0.1 • FROZEN CANDIDATE / NOT APPROVED • Page 20

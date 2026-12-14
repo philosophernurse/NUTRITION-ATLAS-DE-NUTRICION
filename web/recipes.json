@@ -1,0 +1,742 @@
+{
+  "schema_version": "0.1.0",
+  "collection": "Nourish Atlas · Traditional Beverages & Mexican Foods",
+  "languages": [
+    "en",
+    "es"
+  ],
+  "status": "draft_not_deployed",
+  "safety": "Educational recipes; not individually validated or medical advice",
+  "recipes": [
+    {
+      "id": "NA-RECIPE-001",
+      "number": 1,
+      "name": {
+        "es": "Maracuyá",
+        "en": "Passion Fruit Agua Fresca"
+      },
+      "category": "cold",
+      "ingredients": [
+        {
+          "name": "passion fruit",
+          "amount": null,
+          "status": "confirmed"
+        },
+        {
+          "name": "water",
+          "amount": null,
+          "status": "confirmed"
+        },
+        {
+          "name": "sugar",
+          "amount": null,
+          "status": "confirmed"
+        }
+      ],
+      "method_key": "fruit",
+      "preparation": {
+        "en": [
+          "Wash and prepare fruit or vegetables, removing inedible parts.",
+          "Blend with sugar to taste and enough water for blending.",
+          "Strain seeds and excess pulp as appropriate.",
+          "Transfer to pitcher; stir in cold water and ice to taste."
+        ],
+        "es": [
+          "Lavar y preparar la fruta o verduras, retirando partes no comestibles.",
+          "Licuar con azúcar al gusto y suficiente agua.",
+          "Colar semillas y exceso de pulpa, según corresponda.",
+          "Pasar a una jarra, añadir agua fría y hielo al gusto, y revolver."
+        ]
+      },
+      "notes": "",
+      "servings": null,
+      "nutrition": {
+        "status": "not_calculated",
+        "source": "USDA FoodData Central verification required; exact weights, yield, straining, and portion needed"
+      },
+      "review": "draft_pending_recipe_confirmation"
+    },
+    {
+      "id": "NA-RECIPE-002",
+      "number": 2,
+      "name": {
+        "es": "Tuna y piña",
+        "en": "Prickly Pear & Pineapple Agua Fresca"
+      },
+      "category": "cold",
+      "ingredients": [
+        {
+          "name": "prickly pear (Opuntia spp.)",
+          "amount": null,
+          "status": "confirmed"
+        },
+        {
+          "name": "pineapple",
+          "amount": null,
+          "status": "confirmed"
+        },
+        {
+          "name": "water",
+          "amount": null,
+          "status": "confirmed"
+        },
+        {
+          "name": "sugar",
+          "amount": null,
+          "status": "confirmed"
+        }
+      ],
+      "method_key": "fruit",
+      "preparation": {
+        "en": [
+          "Wash and prepare fruit or vegetables, removing inedible parts.",
+          "Blend with sugar to taste and enough water for blending.",
+          "Strain seeds and excess pulp as appropriate.",
+          "Transfer to pitcher; stir in cold water and ice to taste."
+        ],
+        "es": [
+          "Lavar y preparar la fruta o verduras, retirando partes no comestibles.",
+          "Licuar con azúcar al gusto y suficiente agua.",
+          "Colar semillas y exceso de pulpa, según corresponda.",
+          "Pasar a una jarra, añadir agua fría y hielo al gusto, y revolver."
+        ]
+      },
+      "notes": "Peel cactus fruit safely and remove inedible parts.",
+      "servings": null,
+      "nutrition": {
+        "status": "not_calculated",
+        "source": "USDA FoodData Central verification required; exact weights, yield, straining, and portion needed"
+      },
+      "review": "draft_pending_recipe_confirmation"
+    },
+    {
+      "id": "NA-RECIPE-003",
+      "number": 3,
+      "name": {
+        "es": "Cacao",
+        "en": "Cacao Beverage"
+      },
+      "category": "cold",
+      "ingredients": [
+        {
+          "name": "cacao",
+          "amount": null,
+          "status": "confirmed"
+        }
+      ],
+      "method_key": "exception",
+      "preparation": {
+        "en": [
+          "Special preparation method pending confirmation; standard fruit-and-water method does not apply."
+        ],
+        "es": [
+          "Preparación especial pendiente de confirmar; no se aplica el procedimiento estándar de fruta con agua."
+        ]
+      },
+      "notes": "Liquid base and preparation not confirmed.",
+      "servings": null,
+      "nutrition": {
+        "status": "not_calculated",
+        "source": "USDA FoodData Central verification required; exact weights, yield, straining, and portion needed"
+      },
+      "review": "draft_pending_recipe_confirmation"
+    },
+    {
+      "id": "NA-RECIPE-004",
+      "number": 4,
+      "name": {
+        "es": "Coco",
+        "en": "Coconut Beverage"
+      },
+      "category": "cold",
+      "ingredients": [
+        {
+          "name": "coconut",
+          "amount": null,
+          "status": "confirmed"
+        }
+      ],
+      "method_key": "exception",
+      "preparation": {
+        "en": [
+          "Special preparation method pending confirmation; standard fruit-and-water method does not apply."
+        ],
+        "es": [
+          "Preparación especial pendiente de confirmar; no se aplica el procedimiento estándar de fruta con agua."
+        ]
+      },
+      "notes": "Liquid base and preparation not confirmed.",
+      "servings": null,
+      "nutrition": {
+        "status": "not_calculated",
+        "source": "USDA FoodData Central verification required; exact weights, yield, straining, and portion needed"
+      },
+      "review": "draft_pending_recipe_confirmation"
+    },
+    {
+      "id": "NA-RECIPE-005",
+      "number": 5,
+      "name": {
+        "es": "Pitahaya",
+        "en": "Dragon Fruit Agua Fresca"
+      },
+      "category": "cold",
+      "ingredients": [
+        {
+          "name": "dragon fruit",
+          "amount": null,
+          "status": "confirmed"
+        },
+        {
+          "name": "water",
+          "amount": null,
+          "status": "confirmed"
+        },
+        {
+          "name": "sugar",
+          "amount": null,
+          "status": "confirmed"
+        }
+      ],
+      "method_key": "fruit",
+      "preparation": {
+        "en": [
+          "Wash and prepare fruit or vegetables, removing inedible parts.",
+          "Blend with sugar to taste and enough water for blending.",
+          "Strain seeds and excess pulp as appropriate.",
+          "Transfer to pitcher; stir in cold water and ice to taste."
+        ],
+        "es": [
+          "Lavar y preparar la fruta o verduras, retirando partes no comestibles.",
+          "Licuar con azúcar al gusto y suficiente agua.",
+          "Colar semillas y exceso de pulpa, según corresponda.",
+          "Pasar a una jarra, añadir agua fría y hielo al gusto, y revolver."
+        ]
+      },
+      "notes": "",
+      "servings": null,
+      "nutrition": {
+        "status": "not_calculated",
+        "source": "USDA FoodData Central verification required; exact weights, yield, straining, and portion needed"
+      },
+      "review": "draft_pending_recipe_confirmation"
+    },
+    {
+      "id": "NA-RECIPE-006",
+      "number": 6,
+      "name": {
+        "es": "Guanábana",
+        "en": "Soursop Agua Fresca"
+      },
+      "category": "cold",
+      "ingredients": [
+        {
+          "name": "soursop pulp",
+          "amount": null,
+          "status": "confirmed"
+        },
+        {
+          "name": "water",
+          "amount": null,
+          "status": "confirmed"
+        },
+        {
+          "name": "sugar",
+          "amount": null,
+          "status": "confirmed"
+        }
+      ],
+      "method_key": "fruit",
+      "preparation": {
+        "en": [
+          "Wash and prepare fruit or vegetables, removing inedible parts.",
+          "Blend with sugar to taste and enough water for blending.",
+          "Strain seeds and excess pulp as appropriate.",
+          "Transfer to pitcher; stir in cold water and ice to taste."
+        ],
+        "es": [
+          "Lavar y preparar la fruta o verduras, retirando partes no comestibles.",
+          "Licuar con azúcar al gusto y suficiente agua.",
+          "Colar semillas y exceso de pulpa, según corresponda.",
+          "Pasar a una jarra, añadir agua fría y hielo al gusto, y revolver."
+        ]
+      },
+      "notes": "Remove skin and all seeds before blending; do not crush seeds. No cancer-treatment claims.",
+      "servings": null,
+      "nutrition": {
+        "status": "not_calculated",
+        "source": "USDA FoodData Central verification required; exact weights, yield, straining, and portion needed"
+      },
+      "review": "draft_pending_recipe_confirmation"
+    },
+    {
+      "id": "NA-RECIPE-007",
+      "number": 7,
+      "name": {
+        "es": "Cúrcuma, limón y especias",
+        "en": "Turmeric, Lime & Spices Agua Fresca"
+      },
+      "category": "cold",
+      "ingredients": [
+        {
+          "name": "turmeric",
+          "amount": null,
+          "status": "confirmed"
+        },
+        {
+          "name": "lime juice",
+          "amount": null,
+          "status": "confirmed"
+        },
+        {
+          "name": "cayenne pepper",
+          "amount": null,
+          "status": "confirmed"
+        },
+        {
+          "name": "cinnamon",
+          "amount": null,
+          "status": "confirmed"
+        },
+        {
+          "name": "black pepper",
+          "amount": null,
+          "status": "confirmed"
+        },
+        {
+          "name": "honey",
+          "amount": null,
+          "status": "confirmed"
+        },
+        {
+          "name": "water",
+          "amount": null,
+          "status": "confirmed"
+        }
+      ],
+      "method_key": "spice",
+      "preparation": {
+        "en": [
+          "Combine turmeric, lime juice, cayenne, cinnamon, black pepper, honey and water.",
+          "Blend or stir well, adjust water and sweetness to taste, then serve with ice."
+        ],
+        "es": [
+          "Combinar cúrcuma, jugo de limón, chile de cayena, canela, pimienta negra, miel y agua.",
+          "Licuar o mezclar, ajustar agua y dulzor, y servir con hielo."
+        ]
+      },
+      "notes": "Honey is the specified sweetener; use quantities to taste. Honey is not suitable for infants under 12 months.",
+      "servings": null,
+      "nutrition": {
+        "status": "not_calculated",
+        "source": "USDA FoodData Central verification required; exact weights, yield, straining, and portion needed"
+      },
+      "review": "draft_pending_recipe_confirmation"
+    },
+    {
+      "id": "NA-RECIPE-008",
+      "number": 8,
+      "name": {
+        "es": "Membrillo",
+        "en": "Quince Agua Fresca"
+      },
+      "category": "cold",
+      "ingredients": [
+        {
+          "name": "quince (Cydonia oblonga)",
+          "amount": null,
+          "status": "confirmed"
+        },
+        {
+          "name": "water",
+          "amount": null,
+          "status": "confirmed"
+        },
+        {
+          "name": "sugar",
+          "amount": null,
+          "status": "confirmed"
+        }
+      ],
+      "method_key": "quince",
+      "preparation": {
+        "en": [
+          "Wash, core, and cut quince, removing seeds.",
+          "Gently simmer until softened, then cool.",
+          "Blend with water and sugar to taste; strain, dilute and serve with ice."
+        ],
+        "es": [
+          "Lavar, descorazonar y cortar el membrillo; retirar semillas.",
+          "Cocinar suavemente hasta ablandar y dejar enfriar.",
+          "Licuar con agua y azúcar al gusto; colar, diluir y servir con hielo."
+        ]
+      },
+      "notes": "Quince is commonly softened by cooking first; confirm family method.",
+      "servings": null,
+      "nutrition": {
+        "status": "not_calculated",
+        "source": "USDA FoodData Central verification required; exact weights, yield, straining, and portion needed"
+      },
+      "review": "draft_pending_recipe_confirmation"
+    },
+    {
+      "id": "NA-RECIPE-009",
+      "number": 9,
+      "name": {
+        "es": "Pepino, limón y jalapeño",
+        "en": "Cucumber, Lime & Jalapeño Agua Fresca"
+      },
+      "category": "cold",
+      "ingredients": [
+        {
+          "name": "cucumber",
+          "amount": null,
+          "status": "confirmed"
+        },
+        {
+          "name": "lime juice",
+          "amount": null,
+          "status": "confirmed"
+        },
+        {
+          "name": "jalapeño",
+          "amount": null,
+          "status": "confirmed"
+        },
+        {
+          "name": "water",
+          "amount": null,
+          "status": "confirmed"
+        },
+        {
+          "name": "sugar",
+          "amount": null,
+          "status": "confirmed"
+        }
+      ],
+      "method_key": "fruit",
+      "preparation": {
+        "en": [
+          "Wash and prepare fruit or vegetables, removing inedible parts.",
+          "Blend with sugar to taste and enough water for blending.",
+          "Strain seeds and excess pulp as appropriate.",
+          "Transfer to pitcher; stir in cold water and ice to taste."
+        ],
+        "es": [
+          "Lavar y preparar la fruta o verduras, retirando partes no comestibles.",
+          "Licuar con azúcar al gusto y suficiente agua.",
+          "Colar semillas y exceso de pulpa, según corresponda.",
+          "Pasar a una jarra, añadir agua fría y hielo al gusto, y revolver."
+        ]
+      },
+      "notes": "Adjust chile heat and optionally strain.",
+      "servings": null,
+      "nutrition": {
+        "status": "not_calculated",
+        "source": "USDA FoodData Central verification required; exact weights, yield, straining, and portion needed"
+      },
+      "review": "draft_pending_recipe_confirmation"
+    },
+    {
+      "id": "NA-RECIPE-010",
+      "number": 10,
+      "name": {
+        "es": "Horchata de arroz con canela",
+        "en": "Rice & Cinnamon Horchata"
+      },
+      "category": "cold",
+      "ingredients": [
+        {
+          "name": "rice",
+          "amount": null,
+          "status": "confirmed"
+        },
+        {
+          "name": "cinnamon",
+          "amount": null,
+          "status": "confirmed"
+        },
+        {
+          "name": "water",
+          "amount": null,
+          "status": "confirmed"
+        },
+        {
+          "name": "sweetened condensed milk",
+          "amount": null,
+          "status": "confirmed"
+        },
+        {
+          "name": "evaporated milk",
+          "amount": null,
+          "status": "confirmed"
+        },
+        {
+          "name": "whole milk",
+          "amount": null,
+          "status": "confirmed"
+        }
+      ],
+      "method_key": "horchata",
+      "preparation": {
+        "en": [
+          "Wash rice and soak with cinnamon in water until softened.",
+          "Blend thoroughly and strain the rice solids.",
+          "Stir in condensed milk, evaporated milk and whole milk.",
+          "Dilute with water to taste; chill promptly and serve with ice."
+        ],
+        "es": [
+          "Lavar y remojar el arroz con canela en agua hasta ablandar.",
+          "Licuar y colar los sólidos.",
+          "Incorporar leche condensada, evaporada y entera.",
+          "Diluir con agua al gusto, refrigerar de inmediato y servir con hielo."
+        ]
+      },
+      "notes": "Contains milk. Refrigerate promptly.",
+      "servings": null,
+      "nutrition": {
+        "status": "not_calculated",
+        "source": "USDA FoodData Central verification required; exact weights, yield, straining, and portion needed"
+      },
+      "review": "draft_pending_recipe_confirmation"
+    },
+    {
+      "id": "NA-RECIPE-011",
+      "number": 11,
+      "name": {
+        "es": "Agua de avena",
+        "en": "Oat Agua Fresca"
+      },
+      "category": "cold",
+      "ingredients": [
+        {
+          "name": "oats",
+          "amount": null,
+          "status": "confirmed"
+        },
+        {
+          "name": "water",
+          "amount": null,
+          "status": "confirmed"
+        }
+      ],
+      "method_key": "oat",
+      "preparation": {
+        "en": [
+          "Soak oats in water until softened, if desired.",
+          "Blend oats with water.",
+          "Strain optionally; dilute, mix and serve chilled with ice."
+        ],
+        "es": [
+          "Remojar avena en agua si se desea.",
+          "Licuar la avena con agua.",
+          "Colar opcionalmente; diluir, mezclar y servir fría con hielo."
+        ]
+      },
+      "notes": "Cinnamon and sugar were suggested but not confirmed; dairy optional/unconfirmed. Straining affects fiber retention.",
+      "servings": null,
+      "nutrition": {
+        "status": "not_calculated",
+        "source": "USDA FoodData Central verification required; exact weights, yield, straining, and portion needed"
+      },
+      "review": "draft_pending_recipe_confirmation"
+    },
+    {
+      "id": "NA-RECIPE-012",
+      "number": 12,
+      "name": {
+        "es": "Atole de guayaba",
+        "en": "Guava Atole"
+      },
+      "category": "hot",
+      "ingredients": [
+        {
+          "name": "guava",
+          "amount": null,
+          "status": "confirmed"
+        }
+      ],
+      "method_key": "atole",
+      "preparation": {
+        "en": [
+          "Prepare the named flavor ingredient.",
+          "Heat in a suitable liquid base and thicken according to the family recipe.",
+          "Stir continuously and serve hot; ingredients and quantities need confirmation."
+        ],
+        "es": [
+          "Preparar el ingrediente principal.",
+          "Calentar con la base líquida y espesar según la receta familiar.",
+          "Mover continuamente y servir caliente; faltan confirmar ingredientes y cantidades."
+        ]
+      },
+      "notes": "Thickener, sweetener, and liquid base not confirmed.",
+      "servings": null,
+      "nutrition": {
+        "status": "not_calculated",
+        "source": "USDA FoodData Central verification required; exact weights, yield, straining, and portion needed"
+      },
+      "review": "draft_pending_recipe_confirmation"
+    },
+    {
+      "id": "NA-RECIPE-013",
+      "number": 13,
+      "name": {
+        "es": "Atole de nuez",
+        "en": "Walnut Atole"
+      },
+      "category": "hot",
+      "ingredients": [
+        {
+          "name": "walnuts",
+          "amount": null,
+          "status": "confirmed"
+        }
+      ],
+      "method_key": "atole",
+      "preparation": {
+        "en": [
+          "Prepare the named flavor ingredient.",
+          "Heat in a suitable liquid base and thicken according to the family recipe.",
+          "Stir continuously and serve hot; ingredients and quantities need confirmation."
+        ],
+        "es": [
+          "Preparar el ingrediente principal.",
+          "Calentar con la base líquida y espesar según la receta familiar.",
+          "Mover continuamente y servir caliente; faltan confirmar ingredientes y cantidades."
+        ]
+      },
+      "notes": "Contains tree nuts; other ingredients not confirmed.",
+      "servings": null,
+      "nutrition": {
+        "status": "not_calculated",
+        "source": "USDA FoodData Central verification required; exact weights, yield, straining, and portion needed"
+      },
+      "review": "draft_pending_recipe_confirmation"
+    },
+    {
+      "id": "NA-RECIPE-014",
+      "number": 14,
+      "name": {
+        "es": "Atole de vainilla",
+        "en": "Vanilla Atole"
+      },
+      "category": "hot",
+      "ingredients": [
+        {
+          "name": "vanilla",
+          "amount": null,
+          "status": "confirmed"
+        }
+      ],
+      "method_key": "atole",
+      "preparation": {
+        "en": [
+          "Prepare the named flavor ingredient.",
+          "Heat in a suitable liquid base and thicken according to the family recipe.",
+          "Stir continuously and serve hot; ingredients and quantities need confirmation."
+        ],
+        "es": [
+          "Preparar el ingrediente principal.",
+          "Calentar con la base líquida y espesar según la receta familiar.",
+          "Mover continuamente y servir caliente; faltan confirmar ingredientes y cantidades."
+        ]
+      },
+      "notes": "Thickener, sweetener, and liquid base not confirmed.",
+      "servings": null,
+      "nutrition": {
+        "status": "not_calculated",
+        "source": "USDA FoodData Central verification required; exact weights, yield, straining, and portion needed"
+      },
+      "review": "draft_pending_recipe_confirmation"
+    },
+    {
+      "id": "NA-RECIPE-015",
+      "number": 15,
+      "name": {
+        "es": "Champurrado",
+        "en": "Champurrado"
+      },
+      "category": "hot",
+      "ingredients": [
+        {
+          "name": "water",
+          "amount": null,
+          "status": "confirmed"
+        },
+        {
+          "name": "cinnamon",
+          "amount": null,
+          "status": "confirmed"
+        },
+        {
+          "name": "piloncillo",
+          "amount": null,
+          "status": "confirmed"
+        }
+      ],
+      "method_key": "champurrado",
+      "preparation": {
+        "en": [
+          "Heat water with cinnamon and piloncillo until dissolved.",
+          "If used in your recipe, add prepared chocolate and corn masa, stirring until thickened.",
+          "Serve hot."
+        ],
+        "es": [
+          "Calentar agua con canela y piloncillo hasta disolver.",
+          "Si forman parte de la receta, incorporar chocolate y masa de maíz y mover hasta espesar.",
+          "Servir caliente."
+        ]
+      },
+      "notes": "Chocolate and corn masa are customary but not confirmed for this particular recipe; no milk assumed.",
+      "servings": null,
+      "nutrition": {
+        "status": "not_calculated",
+        "source": "USDA FoodData Central verification required; exact weights, yield, straining, and portion needed"
+      },
+      "review": "draft_pending_recipe_confirmation"
+    },
+    {
+      "id": "NA-RECIPE-016",
+      "number": 16,
+      "name": {
+        "es": "Verdolagas con carne de res",
+        "en": "Purslane & Beef Stew"
+      },
+      "category": "stew",
+      "ingredients": [
+        {
+          "name": "purslane (Portulaca oleracea L.)",
+          "amount": null,
+          "status": "confirmed"
+        },
+        {
+          "name": "beef",
+          "amount": null,
+          "status": "confirmed"
+        }
+      ],
+      "method_key": "stew",
+      "preparation": {
+        "en": [
+          "Wash purslane thoroughly and remove damaged parts.",
+          "Cook beef thoroughly using the intended stew method.",
+          "Add purslane and cook until tender.",
+          "Sauce and seasoning remain to be specified."
+        ],
+        "es": [
+          "Lavar bien las verdolagas y retirar partes dañadas.",
+          "Cocinar completamente la carne de res como guisado.",
+          "Agregar verdolagas y cocinar hasta suavizar.",
+          "La salsa y los condimentos están pendientes de especificar."
+        ]
+      },
+      "notes": "Sauce, broth, seasonings and quantities not confirmed; cook beef thoroughly. Purslane contains oxalates.",
+      "servings": null,
+      "nutrition": {
+        "status": "not_calculated",
+        "source": "USDA FoodData Central verification required; exact weights, yield, straining, and portion needed"
+      },
+      "review": "draft_pending_recipe_confirmation"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+AMENDMENT LEDGER | 2026-10-31 | RDE-BR-SEARCH-20261031-01 | pre-registration candidate v0.2
+Previous candidate: Breast_Cancer_International_Umbrella_Review_Protocol_v0.1_FROZEN_CANDIDATE.docx
+Supersedes sections: protocol §4 search design; Appendix A database-specific queries; §14 search-validation checklist.
+Original: population AND evidence-review terms; no explicit nonpharmacological intervention block.
+Revised: primary P AND I AND R; supplementary umbrella P AND U; selected review-only P AND R rescue searches.
+Additional changes: DCIS/subtype synonyms; controlled review terms in CINAHL/PsycINFO; meta-regression and umbrella words; Epistemonikos field syntax; aligned LILACS/GIM terms; Chinese 元分析/综述; supplementary regional sources; PROSPERO/OSF and WCRF/AICR lead searches.
+Reason: reduce ineligible pharmacologic/surgical review burden while retaining sentinel-tested recall and overview discovery.
+Risks: terminology sensitivity loss; mixed interventions missed; regional indexing gaps; proprietary interface syntax limitations. Mitigation: 20–30 sentinel reviews with >=95% indexed recall target, PRESS review, broad rescue and transparency logs.
+Impact: substantive amendment made prior to documented formal searching or extraction. No prospective registration claimed.
+Author/PI/methodologist/information specialist approval: PENDING. Registration-update status: NOT SUBMITTED.
+Original v0.1 candidate remains unchanged. v0.2 is a PRE-REGISTRATION CANDIDATE for internal scientific approval, not an approved protocol.
+
+ADDITIONAL PRE-REGISTRATION CORRECTIONS [2026-10-31] BEFORE EXTERNAL REVIEW:
+- Candidate wording now unambiguously pre-registration; G0 candidate hash gate COMPLETE after checksum verification; G1-G3 PENDING.
+- Single primary endpoint = overall survival (OS); other clinically meaningful outcomes retained and labelled.
+- Intervention taxonomy closed to NP01–NP12 plus NUTRA separate potentially pharmacologically active adjunct stratum.
+- Targeted RoB 2 uses contradiction or >=40% IV weight + risk-of-bias uncertainty; capped 3 trial-outcome-timepoint assessments per PICO, 40 total, with proxy and over-cap status rules.
+- Worked staffing illustration: 15,000 deduplicated records x 2 screeners x 45 sec / 3600 = 375 reviewer-hours; NOT observed.
+- PubMed pilot counts remain mandatory and PENDING; no hit count fabricated.
+- Typographic absolute-effect correction: 'events per 1,000 people'; no invented event rate.
+- Tolaney STEEP 2.0 full JCO citation verified: 39(24), 2720-2731, DOI 10.1200/JCO.20.03613.
+- PRISMA-P, PRIOR, PRISMA-S, AMSTAR 2, PRESS, Pieper and Cochrane chapter V/8/14 links independently checked.
+- Independent team sign-offs and prospective registration remain PENDING.

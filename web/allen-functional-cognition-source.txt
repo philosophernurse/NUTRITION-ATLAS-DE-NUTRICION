@@ -1,0 +1,2262 @@
+  MOHIM–MIEHIP RESEARCH AND DIGITAL ECOSYSTEM (RDE) | GAP-CLOSURE SPECIFICATION —
+                                               PRIORITY GAP #1
+
+
+
+
+Allen Functional Cognition — California Title 22 §70217
+              Unified Operationalization Specification
+
+
+                                         Author: Rene Martinez Rivera
+
+                         Institution: MOHIM–MIEHIP Research and Digital Ecosystem
+
+                 Document Classification: RDE Gap-Closure Specification — Priority Gap #1
+
+                                                  Version: 1.0
+
+                                             Date: August 27, 2026
+
+
+
+
+ Document Epistemic Status
+
+ RDE Phase: Phase II — Operationalization and Measurement Specification
+
+ Construct Status: Unified (Allen Functional Cognition = §70217 Self-Care Ability)
+
+ Validation Status: Instrument specified; inter-rater reliability pending pilot
+
+ ✓ PERMITTED CLAIM: "Allen Cognitive Level is the validated functional operationalization of
+
+ §70217 self-care ability."
+
+ ✗ PROHIBITED CLAIM: "Allen integration has been demonstrated to improve nurse-sensitive
+
+ outcomes."
+
+ Falsification Criterion: "If inter-rater reliability (Cohen's kappa) for Allen-level assignment falls below κ =
+ 0.70 across three independent clinical sites, or if Allen-level-derived acuity scores produce no significant
+   improvement in staffing-to-outcome correlation compared to existing classification systems over a 12-
+
+   month prospective study, this operationalization requires revision."
+
+
+
+
+Table of Contents
+
+
+1. The Construct Equivalence Claim
+
+2. Allen Cognitive Level Taxonomy — Operational Descriptors
+
+3. Allen Level — Nursing Workload Translation Table
+
+4. Instrument Specification — ACLS and LACLS
+
+4.1 Primary Instrument: Allen Cognitive Level Screen (ACLS)
+
+4.2 Alternative Instrument: Large Allen Cognitive Level Screen (LACLS)
+
+4.3 Contraindications to Standard ACLS Administration
+
+4.4 Functional Task Observation Protocol
+
+4.5 Assessor Qualifications
+
+5. Cognitive Fluctuation Protocol — Delirium and Dementia
+
+5.1 The Delirium Problem
+
+5.2 Dementia with Superimposed Delirium
+
+5.3 Progressive Dementia Without Delirium
+
+5.4 Intellectual Disability
+
+6. Inter-Rater Reliability Protocol
+6.1 Pilot Design
+
+6.2 Reliability Threshold
+
+6.3 Sources of Discordance to Monitor
+
+6.4 Ongoing Reliability Monitoring
+
+7. Integration into the §70217 Patient-Classification System
+
+7.1 Structural Integration
+
+7.2 Acuity Score Weighting
+
+7.3 Interaction with Other Classification Variables
+
+7.4 Staffing Implications — CNO Domain 3 Connection
+8. Connection to MOHIM RDE Construct Registry and Outcome Bridges
+
+8.1 Construct Unification
+
+8.2 Ellison Recognition Tier Connection
+
+8.3 Outcome Bridge Specification (MSM–OBT)
+
+8.4 Prespecified Falsification Criterion
+
+9. CNO Governance Requirements — Title 22 Domain Connections
+
+10. Equity and Structural Shadow Implications
+
+10.1 Allen Level and Structural Misrecognition
+
+10.2 Intersectionality: Race, Language, and Functional Cognition
+
+10.3 Administrative Burden and Allen Level
+
+11. Implementation Pathway and Phase Advancement Criteria
+
+12. Summary — The Unified Construct
+
+
+
+
+   How to Use This Document
+
+   This specification is a gap-closure document within the MOHIM–MIEHIP Research and Digital
+   Ecosystem (RDE). It is not a clinical manual or a policy directive. It is a formal operationalization
+   record establishing that the construct California Title 22 §70217 calls "self-care ability" is
+   equivalent to, and operationalized by, Allen Functional Cognition as measured by the Allen
+   Cognitive Level Screen (ACLS) or Large Allen Cognitive Level Screen (LACLS).
+
+   Clinicians implementing the Allen assessment protocol should focus on Sections 2–5. Nurse
+   executives and CNOs responsible for §70217 compliance should focus on Sections 7, 9, and 11.
+   Quality and research staff advancing the RDE evidence base should focus on Sections 6, 8, and 11.
+   Equity and policy analysts should focus on Section 10.
+
+   Section 8.4 contains the Prespecified Falsification Criterion — the most epistemically critical
+   addition this document makes to the MOHIM RDE. All claims made in this document are bounded
+   by that criterion. Readers must not advance claims beyond what the epistemic status on the title
+   page permits.
+
+
+
+SECTION 1
+1. The Construct Equivalence Claim
+California Title 22, Division 5, §70217 mandates that licensed acute care hospitals employ patient-
+classification systems that account for five acuity variables: illness severity, technology demand, clinical
+complexity, required licensure, and self-care ability. Of these five, self-care ability is the only variable
+that §70217 specifies as a mandatory classification dimension without designating a validated
+measurement instrument. This specification closes that gap.
+
+The construct equivalence claim advanced here is as follows: "Self-care ability" as required by §70217 is
+operationally equivalent to Allen Functional Cognition, measured by the Allen Cognitive Level Screen
+(ACLS) or Large Allen Cognitive Level Screen (LACLS). The following subsections establish this claim with
+precision.
+
+
+1.1 Self-Care Ability Is a Functional Performance Construct
+The term "self-care ability" in §70217 refers to a patient's demonstrated capacity to perform the
+activities of daily living (ADLs) and instrumental activities of daily living (IADLs) that bear directly on
+nursing workload and care planning. It is not a clinical diagnosis construct (i.e., it is not defined by
+diagnosis, disease category, or organ system). A patient with a primary diagnosis of pneumonia may
+have fully intact self-care ability; a patient with the same diagnosis and superimposed moderate
+cognitive impairment may require total nursing assistance for all self-care activities. Diagnosis does not
+determine self-care ability. Functional cognitive capacity determines self-care ability.
+
+
+1.2 Allen Cognitive Level as a Functional Performance Construct
+Allen Functional Cognition, developed by occupational therapist Claudia Kay Allen, defines cognitive
+level as a person's observable capacity to perform real-world tasks involving planning, sequencing,
+learning, adaptation, and self-management. The Allen Cognitive Level is the functional behavioral
+surface of cognitive function — the degree to which a person can organize purposeful action in the
+environment. It is not a neuropsychological construct (it does not measure isolated cognitive domains
+such as memory or attention in the abstract) and is not a diagnostic category. It is a measurement of
+what a person can actually do with their cognitive resources in real-world task contexts.
+
+
+1.3 The Equivalence Is Construct-Level, Not Instrument-Level
+Self-care ability (§70217) and Allen Cognitive Level address the same underlying construct from two
+different professional languages: regulatory nursing language (Title 22) and occupational therapy /
+functional cognition science (Allen framework). They are not merely correlated constructs; they are the
+same construct. This equivalence is established at the construct level and has the following critical
+implication: §70217 does not specify an instrument; Allen provides the validated instrument for the
+construct §70217 requires. The equivalence is one of construct identity, not of instrument assignment.
+Should an equally validated functional cognition instrument with superior inter-rater reliability emerge
+in the future, this specification would require revision to reflect the new instrument — the construct
+equivalence would persist even if the instrument changed.
+
+
+1.4 Implications for the MOHIM RDE Construct Registry
+This construct-level equivalence has the following formal consequence for the MOHIM RDE Construct
+Registry: T22-C01 (Self-Care Ability as Classification Variable) and C-23 (Patient-Side Functional
+Cognition) have been maintained as separate registry entries. They are the same construct. This
+specification formally unifies them. From this document forward, T22-C01 and C-23 are a single unified
+construct with one operationalization instrument (ACLS/LACLS) and one classification output (Allen Level
+1–6). See Section 8.1 for full unification documentation.
+
+
+1.5 Construct Equivalence Table
+
+
+ §70217 Classification System Requirement      Allen Functional Cognition Framework Component
+
+ Self-care ability as a mandatory acuity       Allen Cognitive Level (1–6) as the output of ACLS/LACLS
+ variable in patient classification            administration — a scored measurement of functional
+                                               task capacity
+ Requires a construct that captures patient    Allen Level directly predicts ADL assistance
+ capacity for ADL performance (hygiene,        requirements; each level has a defined ADL assistance
+ nutrition, mobility, elimination)             profile (see Section 2)
+ Requires a construct sensitive to             Allen Level varies independently of diagnosis; two
+ variability across individual patients        patients with identical diagnoses may differ by two or
+ beyond diagnosis category                     more Allen levels
+ Requires a construct that predicts nursing    Allen Level is the strongest functional predictor of
+ workload associated with self-care            nursing time required for ADL assistance (see Section 3)
+ assistance
+ Requires a construct that can be reliably     ACLS/LACLS have established inter-rater reliability in
+ measured by clinical staff across assessors   published literature; this specification adds a California-
+                                               specific reliability pilot (Section 6)
+ Requires a construct that can be              ACLS/LACLS can be administered repeatedly; Allen Level
+ reassessed when clinical status changes       is sensitive to change from delirium, treatment response,
+                                               or disease progression
+ §70217 Classification System Requirement      Allen Functional Cognition Framework Component
+
+ Self-care ability must connect to staffing    Allen Level translates directly into staffing workload units
+ assignment decisions at the unit level        (see Section 3 translation table) that drive the §70217
+                                               acuity-adjusted staffing calculation
+ Regulatory language: "ability" — a            Allen Level is defined as a capacity: the level of action
+ capacity descriptor, not a symptom or         the person can perform given their current cognitive
+ diagnosis descriptor                          resources — parallel language to §70217's "ability"
+
+
+
+
+  ⓘ Epistemic Note — Construct Equivalence vs. Empirical Validation
+
+  The construct equivalence established in this section is a logical and definitional claim, not an
+  empirical one. It does not require prospective study to establish. The empirical question — whether
+  Allen-integrated classification systems produce better nurse-sensitive outcomes than existing
+  systems — is addressed in Sections 6 and 8 and remains in Phase III. These are distinct questions.
+  Conflating construct equivalence (definitional, established here) with outcome validation
+  (empirical, pending) is the prohibited claim on the title page.
+
+
+
+
+SECTION 2
+
+
+
+
+2. Allen Cognitive Level Taxonomy —
+Operational Descriptors
+The following table provides the complete operational descriptor matrix for all six Allen Cognitive Levels.
+Each level is defined by observable functional behavior, not by diagnosis or cognitive test score. All
+descriptors are written in nursing-relevant operational language to facilitate direct application to the
+§70217 patient-classification system. Assessors must code Allen Level based on observed task
+performance during ACLS/LACLS administration or functional observation (Section 4.4), not on
+diagnostic category, nurse subjective impression, or proxy report alone.
+
+Allen Level scores are reported on a scale of 1.0 to 6.0 in 0.2 increments; the table below describes the
+modal characteristics of each whole-number level. Decimal scores represent transitional functional
+profiles between adjacent levels.
+Level /   Core         Self-Care     Cueing      Learning    Medication    Navigatio    Safety       Nursing
+Name      Behaviora    Ability:      Requirem    Potential   Manageme      n/           Awarenes     Workload
+          l            Functional    ent                     nt Capacity   Mobility     s            Implicatio
+          Descripto    Range                                               Safety                    n
+          r
+
+Level     Reflexiv     No self-      Cueing is   No          No            No           None.        Maximu
+1         e,           care          not         learning    capacity.     volitional   Patient is   m
+Autom     subcorti     ability.      effective   potential   Nurse         mobility.    unaware      nursing
+atic      cal          Total         and not     . New       administer    All          of           time and
+Action    respons      depende       indicate    informati   s all         positioni    hazards.     intensity
+s         es only      nce for       d.          on          medicatio     ng and       Environ      for all
+          (startle,    all ADLs      Patient     cannot      ns via        mobility     mental       shifts.
+          swallowi     and           cannot      be          appropriat    are          safety       Continu
+          ng           IADLs:        process     encoded,    e route.      passive      must be      ous or
+          reflex,      hygiene,      cues. All   retained,   Patient       and          entirely     near-
+          withdra      feeding,      care is     or          cannot        nurse-       managed      continuo
+          wal from     positioni     nurse-      applied.    participate   managed      by           us
+          painful      ng,           directed    Educatio    in            .            nursing      nursing
+          stimuli).    eliminati     and         n and       medicatio     Continuo     staff and    presence
+          No           on,           nurse-      teaching    n             us fall      the care     for basic
+          purpose      communi       perform     are not     managem       and          environ      life
+          ful, goal-   cation.       ed          applicabl   ent in any    aspiratio    ment.        mainten
+          directed     Patient       without     e at this   form.         n risk                    ance.
+          action.      cannot        patient     level.                    due to                    Highest
+          No           assist in     participa                             absent                    workloa
+          voluntar     any           tion.                                 protectiv                 d
+          y            compone                                             e                         category
+          initiatio    nt of self-                                         reflexes                  in the
+          n of task    care                                                in some                   classifica
+          behavior     activities.                                         patients.                 tion
+          .                                                                                          system.
+          Minimal
+          to
+          absent
+          arousal
+          and
+          attentio
+          n.
+Level     Gross        Near-         Tactile     Minimal     No            High fall    Very low.    Near-
+2         body         total         and         to no       capacity.     and          Respond      maximu
+Postur    moveme       assist for    physical    learning    All           elopeme      s to         m
+al        nts for      all ADLs.     guidance    potential   medicatio     nt risk      immedia      nursing
+Action    postural     Patient       cues        . Cannot    ns nurse-     when         te           time.
+s         comfort      may           only.       retain      administer    mobile.      sensory      Environ
+          (shifting    cooperat      Verbal      new         ed. Patient   Ambulat      discomfo     mental
+          position,    e             instructi   informati   cannot        es or        rt but       safety
+          reaching     passively     on is not   on across   identify      moves        cannot       manage
+          toward       with          reliably    care        medicatio     without      anticipat    ment is a
+          objects      some          processe    episodes.   ns,           awarene      e            continuo
+Level /   Core         Self-Care    Cueing       Learning    Medication    Navigatio    Safety      Nursing
+Name      Behaviora    Ability:     Requirem     Potential   Manageme      n/           Awarenes    Workload
+          l            Functional   ent                      nt Capacity   Mobility     s           Implicatio
+          Descripto    Range                                               Safety                   n
+          r
+
+          in           care         d. All       Cannot      understan     ss of        hazards,    us task.
+          immedia      activities   care         generaliz   d             consequ      call for    Staffing
+          te           (opening     must be      e from      schedules,    ences or     help, or    must
+          contact).    mouth        physicall    one         or            environ      communi     account
+          Attentio     for oral     y            situation   participate   mental       cate        for both
+          n is brief   hygiene,     assisted     to          in            hazards.     safety      ADL
+          (seconds     briefly      and          another.    administra    Environ      needs.      assistanc
+          ). No        holding a    structur                 tion.         mental                   e and
+          problem      cup when     ed by                                  safety                   ongoing
+          -solving     placed in    nurse.                                 manage                   safety
+          or goal-     hand) but                                           ment                     monitori
+          directed     cannot                                              required                 ng.
+          task         initiate,                                           at all
+          behavior     sequence                                            times
+          .            , or                                                when
+          Respond      sustain                                             patient is
+          s to         any self-                                           able to
+          sensory      care task                                           move.
+          stimuli      independ
+          in           ently.
+          immedia
+          te
+          environ
+          ment.
+Level     Repetiti     Moderat      Frequen      Cannot      Cannot        High fall    Very low.   Moderat
+3         ve           e-to-high    t tactile    learn       manage        and          Cannot      e-to-
+Manu      manual       assist for   and          new         any aspect    elopeme      anticipat   high
+al        actions      all ADLs.    verbal       informati   of            nt risk.     e           nursing
+Action    on           Can          cueing       on. Can     medicatio     Will         consequ     time.
+s         tangible     perform      required     perform     n self-       navigate     ences of    Cueing
+          objects      simple       through      familiar    administra    toward       actions.    through
+          in the       repetitive   out all      repetitiv   tion.         objects      Will not    out all
+          immedia      compone      care         e actions   Cannot        of           recogniz    ADL
+          te           nts of       activities   from        identify      interest     e danger    tasks,
+          environ      familiar     . Cannot     long-       medicatio     without      until       continuo
+          ment         ADL tasks    use          term        ns or         safety       harm is     us safety
+          (handlin     (washing     written      procedur    understan     awarene      occurring   monitori
+          g            a visible    or           al          d             ss (e.g.,    . Cannot    ng, and
+          objects,     area,        symbolic     memory      schedules.    climbing     use call    medicati
+          repetitiv    eating       cues.        but         High risk     out of       light or    on
+          e task       food         Demonst      cannot      of            bed          verbally    administ
+          motions      placed in    ration       encode      medicatio     toward a     communi     ration all
+          ). Acts      front of     followed     new         n error if    visible      cate        nurse-
+          on what      them)        by hand-     learning    unsupervis    object).     most        manage
+Level /   Core         Self-Care    Cueing      Learning    Medication    Navigatio    Safety      Nursing
+Name      Behaviora    Ability:     Requirem    Potential   Manageme      n/           Awarenes    Workload
+          l            Functional   ent                     nt Capacity   Mobility     s           Implicatio
+          Descripto    Range                                              Safety                   n
+          r
+
+          is visible   but          over-       relevant    ed access     One-to-      safety      d.
+          and          cannot       hand        to care     to            one          needs.      Cannot
+          within       plan,        guidance    (discharg   medicatio     supervisi                be left
+          reach.       sequence     most        e           ns occurs.    on                       unsuper
+          Cannot       , or         effective   instructi                 required                 vised in
+          anticipat    complete     . Single-   ons,                      when                     unsafe
+          e            a full ADL   step        medicati                  ambulati                 environ
+          consequ      independ     verbal      on                        ng or                    ment.
+          ences of     ently.       instructi   changes,                  transferri               Frequent
+          actions.     Cannot       ons only.   new                       ng                       check-in
+          Cannot       generaliz                procedur                  without                  intervals
+          problem      e a self-                es).                      mobility                 required
+          -solve       care                                               aid                      .
+          when         routine                                            controls
+          familiar     to a new                                           in place.
+          sequenc      setting or
+          e is         context.
+          disrupte
+          d.
+          Attentio
+          n
+          sustaine
+          d for
+          brief
+          tasks (2–
+          5
+          minutes)
+          .
+Level     Follows      Moderat      Verbal      Can         Cannot        Familiar     Moderat     Moderat
+4         familiar,    e assist     cueing      learn       independe     environ      e. Aware    e
+Goal-     well-        for          to          within      ntly          ments        of          nursing
+Direct    learned      complex      initiate    familiar    manage        navigate     familiar    time.
+ed        sequenc      or novel     and         routines    complex       d safely.    safety      ADL
+Action    es of        ADL          redirect    when        medicatio     Unfamili     rules (do   setup
+s         actions      tasks; can   during      repetitio   n             ar           not go      and
+          to           perform      ADL         n is        regimens.     environ      outside,    cueing
+          achieve      familiar     tasks.      systemat    Can self-     ments        use call    required
+          a known      ADL          Setup       ic.         administer    (new         light for   each
+          goal.        sequence     cueing      Cannot      pre-          unit,        help) but   shift.
+          Checks       s            (material   generaliz   sorted,       different    cannot      Cannot
+          complia      (bathing,    s           e           labeled       floor        apply       manage
+          nce with     dressing     organize    learning    medicatio     layout)      safety      discharg
+          known        in           d before    to new      ns in a       present      reasonin    e
+          standard     familiar     task) is    contexts    familiar      navigatio    g to        planning
+Level /   Core        Self-Care    Cueing      Learning    Medication    Navigatio    Safety      Nursing
+Name      Behaviora   Ability:     Requirem    Potential   Manageme      n/           Awarenes    Workload
+          l           Functional   ent                     nt Capacity   Mobility     s           Implicatio
+          Descripto   Range                                              Safety                   n
+          r
+
+          s (e.g.,    routine)     necessar    or apply    routine       n and        novel       activities
+          matches     with         y. Single   learned     under         safety       situation   indepen
+          current     setup        or two-     informati   supervisio    risk.        s. May      dently.
+          action to   and          step        on to       n—            Cannot       not         Nursing
+          a known     minimal      verbal      novel       cannot        adapt to     recogniz    workloa
+          expecte     verbal       instructi   problem     manage        unexpect     e new       d
+          d           cueing,      ons         s. Teach-   medicatio     ed           hazards     reduced
+          outcome     provided     effective   back will   n changes,    obstacles    not         compare
+          ).          the          for         demonst     PRN           in path.     previousl   d to
+          Cannot      environm     familiar    rate        decisions,    Fall risk    y           Level 3
+          anticipat   ent and      tasks.      rehearsal   or            in           encount     for
+          e novel     sequence     Novel       of          polypharm     unfamilia    ered.       routine
+          problem     are          tasks       familiar    acy           r settings               care;
+          s or        consisten    require     content     independe     or when                  increase
+          adapt       t with       demonst     but not     ntly.         familiar                 d when
+          when an     prior        ration      true        Nurse-        routine is               clinical
+          unexpec     routine.     and         compreh     supervised    disrupte                 situation
+          ted         Cannot       sequenti    ension of   administra    d.                       changes
+          obstacle    adapt        al          novel       tion                                   (new
+          disrupts    when         cueing.     material.   required.                              medicati
+          the         usual                                                                       ons, new
+          familiar    supplies                                                                    procedur
+          sequenc     or                                                                          e,
+          e.          sequence                                                                    transfer
+          Learning    is                                                                          to new
+          is          changed.                                                                    unit).
+          limited     Cannot
+          to          manage
+          familiar    IADLs
+          routines    independ
+          and         ently.
+          contexts
+          .
+          Sustaine
+          d
+          attentio
+          n for
+          15–30
+          minutes
+          on
+          familiar
+          tasks.
+Level     Can         Minimal      Cueing is   Can         Can           Can          Good in     Minimal
+5         learn       assist.      occasion    learn       manage        navigate     familiar    nursing
+Level /   Core        Self-Care    Cueing      Learning    Medication    Navigatio    Safety      Nursing
+Name      Behaviora   Ability:     Requirem    Potential   Manageme      n/           Awarenes    Workload
+          l           Functional   ent                     nt Capacity   Mobility     s           Implicatio
+          Descripto   Range                                              Safety                   n
+          r
+
+Explor    new         Can          ally        new         simple to     familiar     and         time for
+atory     informat    perform      needed      informati   moderatel     and          moderat     ADL
+Action    ion         all ADLs     for         on          y complex     moderat      ely novel   assistanc
+s         through     independ     highly      relevant    medicatio     ely          situation   e.
+          trial and   ently in     novel or    to care     n             unfamilia    s. Can      Nursing
+          error.      familiar     complex     (new        regimens      r            recogniz    focus
+          Explores    settings;    tasks.      medicati    with some     environ      e most      shifts
+          the         may          Patient     ons,        support.      ments        hazards     from
+          effects     need         benefits    discharg    Can           safely.      and take    physical
+          of          assistanc    from        e           understan     Anticipat    appropri    assistanc
+          actions     e with       explanat    instructi   d dosing      es most      ate         e to
+          on the      complex      ion and     ons,        schedules,    common       avoidanc    educatio
+          environ     or highly    opportu     wound       identify      environ      e action.   n,
+          ment        novel        nity to     care        medicatio     mental       Can         discharg
+          and         IADLs.       practice.   procedur    ns by         hazards.     verbally    e
+          anticipat   Discharge    Teaching    es).        appearanc     Indepen      communi     planning
+          es some     planning     is          Benefits    e/label,      dent         cate        , and
+          consequ     becomes      effective   from        and           ambulati     safety      care
+          ences.      realistic    when        repeated    manage a      on is        concerns    coordina
+          Can         —            presente    explanati   pill          generally    and call    tion.
+          identify    patient      d in        on,         organizer.    safe; fall   for help    Patient
+          and         can begin    concrete    demonst     PRN           risk         appropri    can
+          attempt     to           ,           ration,     medicatio     minimal      ately.      participa
+          to solve    participat   experien    and         n             in           Some        te
+          problem     e in         tial        teach-      managem       structure    risk in     meaning
+          s           understa     format      back.       ent           d            highly      fully in
+          encount     nding        with        Cannot      requires      environ      novel or    care
+          ered in     post-        opportu     readily     nurse         ments.       unpredic    planning
+          the         discharge    nity for    manage      review.       Can use      table       discussio
+          environ     routines,    trial and   complex     Complex       call light   safety      ns.
+          ment.       instructio   error.      multi-      polypharm     and          situation   Ellison T-
+          Can         ns, and      Written     continge    acy still     communi      s.          5 (Self-
+          learn in    support      instructi   ncy         requires      cation                   Articulati
+          unfamili    needs.       ons         informati   nursing or    devices                  ng)
+          ar                       supplem     on (e.g.,   pharmacy      effectivel               recogniti
+          contexts                 ented by    symptom     support.      y.                       on is
+          and                      demonst     -                                                  function
+          generali                 ration      triggered                                          ally
+          ze                       are         medicati                                           possible
+          learning                 effective   on                                                 at this
+          across                   .           adjustme                                           level.
+          similar                              nt
+          situation                            protocols
+          s.                                   ) without
+          Sustaine                             support.
+Level /   Core        Self-Care     Cueing        Learning    Medication    Navigatio    Safety       Nursing
+Name      Behaviora   Ability:      Requirem      Potential   Manageme      n/           Awarenes     Workload
+          l           Functional    ent                       nt Capacity   Mobility     s            Implicatio
+          Descripto   Range                                                 Safety                    n
+          r
+
+          d
+          attentio
+          n for
+          30+
+          minutes
+          on
+          complex
+          tasks.
+          Indepen
+          dent in
+          familiar
+          and
+          moderat
+          ely
+          unfamili
+          ar
+          environ
+          ments.
+Level     Full        Fully         No            Full        Full          Fully safe   Full.        No
+6         abstract    independ      cueing        learning    independe     in all       Recogniz     nursing
+Planne    reasonin    ent in all    required      potential   nt            environ      es and       workloa
+d         g,          ADLs and      for ADL       . Can       medicatio     ments.       responds     d from
+Action    anticipat   IADLs. No     or care       encode,     n self-       Navigate     to all       self-care
+s         ory         nursing       manage        retain,     managem       s            hazards.     assistanc
+          planning    assistanc     ment          and         ent           unfamilia    Can          e.
+          , and       e             tasks.        apply       capacity.     r settings   initiate     Nursing
+          generali    required      Benefits      complex     Can           safely       emergen      effort
+          zation      for self-     from          new         manage        and          cy           directed
+          across      care          standard      informati   complex       adaptivel    response     toward
+          contexts    activities.   patient       on. Can     polypharm     y. No fall   , use all    educatio
+          . Can       Can           educatio      generaliz   acy, PRN      risk         communi      n,
+          plan        manage        n             e across    medicatio     attributa    cation       complex
+          sequenc     all           delivere      contexts.   ns,           ble to       devices,     care
+          es of       aspects       d in any      Fully       titration     cognitive    and          coordina
+          actions     of            format        benefits    protocols,    limitatio    advocate     tion, and
+          for goals   personal      (written,     from        and           ns. Full     for own      procedur
+          not yet     care,         verbal,       standard    medicatio     capacity     safety       es.
+          experien    home          multime       discharg    n changes.    for          across all   Patient
+          ced. Can    manage        dia). Can     e           Can           indepen      contexts.    is a full
+          understa    ment,         indepen       educatio    identify      dent                      partner
+          nd and      medicati      dently        n,          medicatio     mobility                  in care
+          apply       on, and       seek          medicati    n errors      decision-                 planning
+          symbolic    health        clarificati   on          and           making.                   .
+          ,           decision-     on and        counseli    advocate                                Correspo
+ Level /    Core        Self-Care    Cueing      Learning    Medication     Navigatio   Safety          Nursing
+ Name       Behaviora   Ability:     Requirem    Potential   Manageme       n/          Awarenes        Workload
+            l           Functional   ent                     nt Capacity    Mobility    s               Implicatio
+            Descripto   Range                                               Safety                      n
+            r
+
+            written,    making       apply       ng, and     for                                        nds to
+            and         independ     new         care        correction.                                Ellison T-
+            abstract    ently.       informat    coordina                                               5 (Self-
+            informat                 ion to      tion                                                   Articulati
+            ion. Can                 unfamili    planning.                                              ng)
+            identify,                ar                                                                 when
+            analyze,                 situation                                                          institutio
+            and                      s.                                                                 nal
+            solve                                                                                       recogniti
+            novel                                                                                       on is
+            problem                                                                                     adequat
+            s. Intact                                                                                   e.
+            metacog                                                                                     Lowest
+            nitive                                                                                      self-care
+            awarene                                                                                     workloa
+            ss of                                                                                       d
+            own                                                                                         category
+            cognitiv                                                                                    in the
+            e and                                                                                       classifica
+            function                                                                                    tion
+            al                                                                                          system.
+            status.
+
+
+
+
+  ⚠ Assessor Instruction — Decimal Scores
+
+  Allen Level scores of 1.2, 1.4, 1.6, 1.8, 2.2, 2.4, etc. represent transitional functional profiles
+  between the whole-number anchor levels described above. When a patient performs some
+  behaviors characteristic of one level and some behaviors characteristic of the adjacent higher level,
+  the decimal score should be assigned using the ACLS/LACLS scoring guide. For classification system
+  purposes, decimal scores should be rounded to the nearest whole number for acuity weighting
+  unless the classification system is configured to accept decimal input — in which case the exact
+  score should be used for maximum precision.
+
+
+
+
+SECTION 3
+3. Allen Level — Nursing Workload
+Translation Table
+The following table translates each Allen Cognitive Level into quantified nursing workload parameters
+for direct use in the §70217 patient-classification system. All time estimates are reference ranges
+derived from functional cognition and nursing workload literature and must be validated against
+California-specific time-study data as a Phase III requirement (Section 11). The Ellison Recognition Tier
+correspondences are stated as floor values — Allen Level establishes the functional prerequisite for tier
+recognition, not the tier assignment itself (see Section 8.2).
+
+
+
+ All   Self-Care   ADL         IADL        Medicati   Communication   Safety      Care Planning   Ellison
+ en    Assistanc   Nursing     Supervisi   on         Support         Monitori    Participation   Recognitio
+ Lev   e           Time        on          Administ   Required        ng                          n Tier Floor
+ el    Category    Estimate    Requirem    ration                     Intensity
+                   (min/shi    ent         Model
+                   ft:
+                   hygiene
+                   +
+                   nutritio
+                   n+
+                   mobility
+                   +
+                   eliminati
+                   on)
+
+ Le    Total       60–90       Full        Nurse-     One-            Continu     Surrogate /     T-1
+ ve    Assist      min/shi     surrogat    adminis    directional —   ous —       Legal           (Structura
+ l1    —           ft          e           tered      nurse           patient     Representativ   lly
+       100%        (hygien     manage      (all       performs all    must be     e — patient     Invisible)
+       nurse-      e: 20–      ment.       routes).   communicati     in visual   cannot          — no self-
+       perfor      30;         Patient     No         on; patient     or          participate.    articulatio
+       med for     nutritio    cannot      patient    cannot          auditor     Surrogate       n
+       all self-   n: 15–      particip    particip   process or      y           decision-       capacity.
+       care        20          ate in      ation in   respond to      monitor     maker must      Institution
+       categori    includi     any         any        verbal or       ing         be identified   al
+       es          ng          IADL. All   step.      written         range       and             recognitio
+                   positio     IADL        Legal      communicati     at all      documented      n can only
+                   ning;       manage      represe    on in a goal-   times       before any      occur
+                   mobilit     d by        ntative    directed        or on       care decision   through
+                   y: 10–      nurse,      informe    manner.         continu     is made.        surrogate
+                   20          care        d of all                   ous                         or proxy
+                   passive     team,       medicat                    electro                     channel.
+                   repositi    and         ion                        nic
+                   oning;      legal       decision                   monitor
+                   elimina     represe     s.                         ing.
+                   tion:       ntative.
+All   Self-Care   ADL         IADL        Medicati   Communication    Safety      Care Planning    Ellison
+en    Assistanc   Nursing     Supervisi   on         Support          Monitori    Participation    Recognitio
+Lev   e           Time        on          Administ   Required         ng                           n Tier Floor
+el    Category    Estimate    Requirem    ration                      Intensity
+                  (min/shi    ent         Model
+                  ft:
+                  hygiene
+                  +
+                  nutritio
+                  n+
+                  mobility
+                  +
+                  eliminati
+                  on)
+
+                  15–20
+                  brief)
+Le    Maxima      50–80       Full        Nurse-     Tactile and      Continu     Surrogate /      T-1
+ve    l Assist    min/shi     surrogat    adminis    simple           ous to      Legal            (Structura
+l2    — 75–       ft          e           tered.     physical cuing   frequen     Representativ    lly
+      99%         (hygien     manage      Patient    only. Verbal     t           e — patient      Invisible)
+      nurse-      e: 18–      ment.       cannot     instructions     interval    cannot           — no self-
+      perfor      25;         Environ     identify   not reliably     —           participate in   articulatio
+      med;        nutritio    mental      medicat    processed.       patient     goal-setting     n
+      patient     n: 12–      safety      ions,      Environmenta     is          or care          capacity.
+      may         18 with     manage      commu      l arrangement    mobile      decisions.
+      provide     physica     ment is     nicate     communicate      without     Surrogate
+      passive     l assist    a           prefere    s care           safety      must be
+      coopera     for         continu     nces       structure        awaren      active
+      tion for    utensil     ous         about      (objects         ess;        participant in
+      compon      use;        IADL        adminis    placed for       monitor     all care
+      ents of     mobilit     perform     tration    access,          ing         conferences.
+      some        y: 10–      ed by       route,     routine          must be
+      tasks       20 for      nursing     or         maintained).     continu
+                  transfe     staff,      particip                    ous
+                  r assist;   not by      ate in                      when
+                  elimina     patient.    medicat                     patient
+                  tion:                   ion                         is
+                  10–15)                  decision                    mobile.
+                                          -                           Freque
+                                          making.                     nt
+                                                                      check
+                                                                      when
+                                                                      patient
+                                                                      is in
+                                                                      bed or
+                                                                      chair
+                                                                      with
+                                                                      restrain
+                                                                      t-free
+                                                                      safety
+                                                                      measur
+All   Self-Care   ADL         IADL        Medicati   Communication     Safety      Care Planning     Ellison
+en    Assistanc   Nursing     Supervisi   on         Support           Monitori    Participation     Recognitio
+Lev   e           Time        on          Administ   Required          ng                            n Tier Floor
+el    Category    Estimate    Requirem    ration                       Intensity
+                  (min/shi    ent         Model
+                  ft:
+                  hygiene
+                  +
+                  nutritio
+                  n+
+                  mobility
+                  +
+                  eliminati
+                  on)
+
+                                                                       es in
+                                                                       place.
+Le    Modera      35–60       Continu     Nurse-     Verbal plus       Freque      Guided goal-      T-2
+ve    te-High     min/shi     ous         adminis    tactile cueing;   nt          setting           (Marginall
+l3    Assist      ft          supervis    tered.     single-step       interval    through           y
+      — 50–       (hygien     ion and     Medicat    verbal            checks      surrogate/rep     Recognize
+      75%         e: 12–      manage      ions       instructions      —           resentative —     d) to T-3
+      nurse-      18 with     ment of     must be    with              minimu      patient may       (Misrecog
+      perfor      repetiti    IADL        secured    demonstratio      m every     express basic     nized) risk
+      med;        ve          environ     and        n; no             30          preferences       — partial
+      patient     cueing      ment.       inaccess   effective use     minutes     (food,            self-
+      can         throug      Cannot      ible to    of written        when        temperature,      expressio
+      comple      hout;       be left     patient    instructions      not in      comfort) but      n in
+      te some     nutritio    alone       when       or symbols.       continu     cannot            familiar
+      repetiti    n: 8–12     with        nurse is   Caregiver/rep     ous         participate in    contexts;
+      ve task     with        access      not        resentative       visual      complex care      high risk
+      compon      setup       to          present.   should be         range;      planning.         of
+      ents        and         hazardo     Risk of    included in all   more        Representativ     institution
+      with        periodi     us          self-      communicati       frequen     e must be         al
+      sustain     c           material    medicat    on about          t when      present for all   misrecogn
+      ed          monito      s,          ion        patient           patient     clinical          ition as
+      cueing      ring;       unsecur     error is   condition and     is          decision          "noncom
+                  mobilit     ed exits,   high if    care goals.       mobile      discussions.      pliant" or
+                  y: 8–15     or          medicat                      or in                         "confused
+                  with        complex     ions are                     potenti                       " without
+                  supervi     equipm      accessib                     ally                          Allen
+                  sion        ent.        le.                          hazardo                       framewor
+                  and                                                  us                            k applied.
+                  assist                                               situatio
+                  for                                                  ns.
+                  safety;
+                  elimina
+                  tion: 8–
+                  15)
+All   Self-Care   ADL         IADL        Medicati    Communication     Safety      Care Planning   Ellison
+en    Assistanc   Nursing     Supervisi   on          Support           Monitori    Participation   Recognitio
+Lev   e           Time        on          Administ    Required          ng                          n Tier Floor
+el    Category    Estimate    Requirem    ration                        Intensity
+                  (min/shi    ent         Model
+                  ft:
+                  hygiene
+                  +
+                  nutritio
+                  n+
+                  mobility
+                  +
+                  eliminati
+                  on)
+
+Le    Modera      20–40       Intermit    Supervis    Verbal            Periodic    Routine         T-2
+ve    te          min/shi     tent        ed self-    instruction       interval    preference      (Marginall
+l4    Assist      ft          oversigh    adminis     for familiar      checks      input —         y
+      — 25–       (hygien     t of IADL   tration     content;          —           patient can     Recognize
+      50%         e: 8–12     perform     with        repetition        every       communicate     d) — can
+      nurse-      with        ance.       pre-        required for      1–2         preferences,    self-
+      perfor      setup +     Patient     sorted      any new           hours       comfort         articulate
+      med;        periodi     can         medicat     information;      standar     needs, and      within
+      patient     c cue;      manage      ions.       written           d; more     familiarity-    familiar
+      comple      nutritio    familiar    Can         instructions      frequen     based           domains;
+      tes         n: 5–8      IADL        complet     as memory         t during    choices.        institution
+      familiar    minima      routines    e           aid for           care        Cannot          al
+      ADL         l assist    within      familiar    familiar          transiti    engage in       recognitio
+      sequen      once        structur    medicat     routines (not     ons,        complex goal-   n risk for
+      ces         setup       ed          ion         for novel         clinical    setting,        novel
+      with        comple      environ     routine     content);         changes     informed        domains
+      setup       te;         ment        (e.g.,      teach-back        , or        consent for     or
+      and         mobilit     but         morning     for rehearsal     introdu     novel           complex
+      periodic    y: 5–10     cannot      medicat     verification of   ction of    decisions, or   care
+      cueing      supervi     manage      ions in     familiar          new         discharge       decisions.
+                  sion for    novel       labeled     content only.     proced      planning
+                  familiar    IADL        organize                      ures or     without
+                  path;       tasks       r) with                       environ     substantial
+                  elimina     indepen     nurse                         ments.      nursing and
+                  tion: 5–    dently.     verificat                                 representativ
+                  10          Nurse       ion.                                      e support.
+                  setup       must        Cannot
+                  and         monitor     manage
+                  privacy     for         medicat
+                  )           routine     ion
+                              disrupti    changes
+                              ons.        or PRN
+                                          decision
+                                          s
+                                          without
+                                          nurse
+All   Self-Care   ADL         IADL        Medicati   Communication    Safety      Care Planning    Ellison
+en    Assistanc   Nursing     Supervisi   on         Support          Monitori    Participation    Recognitio
+Lev   e           Time        on          Administ   Required         ng                           n Tier Floor
+el    Category    Estimate    Requirem    ration                      Intensity
+                  (min/shi    ent         Model
+                  ft:
+                  hygiene
+                  +
+                  nutritio
+                  n+
+                  mobility
+                  +
+                  eliminati
+                  on)
+
+                                          guidanc
+                                          e.
+Le    Minima      5–15        Minimal     Indepen    Full verbal      PRN —       Active           T-4
+ve    l Assist    min/shi     oversigh    dent       and written      monitor     Participant —    (Instrume
+l5    / Setup     ft          t—          simple     communicati      ing as      can fully        ntalized)
+      Only —      (hygien     patient     regimen    on; teach-       clinicall   engage in        to T-5
+      5–25%       e: 2–4      manage      with       back effective   y           care planning,   (Self-
+      nurse       initial     s most      monitor    for new          indicate    provide          Articulatin
+      involve     setup       familiar    ing —      information      d; no       informed         g) —
+      ment;       only;       and         patient    presented in     schedul     consent for      functional
+      patient     nutritio    moderat     manage     concrete         ed          familiar and     capacity
+      indepen     n: 0–3      ely         s pill     format; can      safety      moderately       for T-5 is
+      dently      dietary     novel       organize   seek             surveill    complex          present;
+      perfor      setup;      IADLs       r,         clarification    ance        decisions,       whether
+      ms          mobilit     indepen     follows    independentl     necessa     articulate       T-5 is
+      most        y: 0–3      dently;     schedul    y; standard      ry          preferences      achieved
+      ADLs        safety      nurse       e, and     patient          beyond      and goals,       depends
+      after       orienta     monitor     commu      education        standar     and              on
+      initial     tion to     s for       nicates    formats          d           participate in   institution
+      setup       new         unusual     medicat    effective.       nursing     discharge        al
+      or brief    environ     safety      ion                         rounds;     planning. Full   willingnes
+      instruct    ment if     events      questio                     patient     teach-back       s to
+      ion         needed      or          ns. PRN                     can         capability for   receive
+                  ;           unantici    medicat                     self-       concrete         self-
+                  elimina     pated       ions                        report      information.     articulatio
+                  tion: 0–    novel       with                        safety                       n.
+                  3 setup     situatio    nurse                       concern
+                  for         ns that     review                      s.
+                  adaptiv     exceed      before
+                  e           current     adminis
+                  equipm      problem     tration.
+                  ent if      -solving.   Nursing
+                  needed                  role is
+                  )                       monitor
+                                          ing and
+                                          educati
+                                          on, not
+All   Self-Care   ADL         IADL        Medicati   Communication   Safety      Care Planning     Ellison
+en    Assistanc   Nursing     Supervisi   on         Support         Monitori    Participation     Recognitio
+Lev   e           Time        on          Administ   Required        ng                            n Tier Floor
+el    Category    Estimate    Requirem    ration                     Intensity
+                  (min/shi    ent         Model
+                  ft:
+                  hygiene
+                  +
+                  nutritio
+                  n+
+                  mobility
+                  +
+                  eliminati
+                  on)
+
+                                          adminis
+                                          tration.
+Le    Indepe      0–5         No IADL     Fully      Standard        PRN         Full Co-          T-5 (Self-
+ve    ndent       min/shi     supervis    indepen    clinical        only —      Planner —         Articulatin
+l6    — 0%        ft          ion         dent —     communicati     no          patient is a      g) — full
+      nurse       (nursin     required    patient    on — full       schedul     full partner in   functional
+      involve     g time      . Patient   self-      dialogue,       ed          all care          prerequisi
+      ment in     for self-   manage      manage     abstract        surveill    planning,         te for T-5
+      self-       care        s all       s all      discussion,     ance        goal-setting,     recognitio
+      care        assista     IADL        medicat    written         beyond      informed          n is met.
+      activitie   nce is      indepen     ions       materials,      standar     consent,          Institution
+      s; nurse    zero;       dently.     includin   multimedia,     d           discharge         al
+      role is     any         Nursing     g          and             nursing     planning, and     misrecogn
+      care        time is     role is     complex    independent     rounds;     self-advocacy.    ition (T-3)
+      coordin     spent       care        regimen    information-    patient     Must be           at this
+      ation       on          coordin     s, PRN     seeking. Full   is an       offered full      level
+      and         patient     ation       decision   teach-back      active      participation     represent
+      comple      -           and         s, and     capability      safety      in all            s a failure
+      x           initiate    clinical    medicat    across all      partner     decisions         of
+      proced      d           procedu     ion        domains         who         without           institution
+      ure         questio     re, not     changes    including       will        surrogate as      al
+                  ns or       self-care   after      novel and       report      default.          recognitio
+                  comple      assistan    provider   complex         concern                       n
+                  x           ce.         counseli   information.    s                             behavior,
+                  proced                  ng.                        indepen                       not a
+                  ure                     Patient                    dently                        patient
+                  educati                 advocat                    and                           limitation.
+                  on)                     es for                     proactiv
+                                          medicat                    ely.
+                                          ion
+                                          safety
+                                          concern
+                                          s
+                                          indepen
+                                          dently.
+   ⚠ Critical Note — Allen Level as Necessary Condition for T-5 Recognition
+
+   Allen Level 5 or 6 is a necessary condition for Ellison T-5 (Self-Articulating) recognition, but it is
+   not a sufficient condition. Institutional willingness to receive, process, and act upon self-
+   articulation is also required. A patient functioning at Allen Level 6 who is categorized by the
+   clinical institution as a "difficult patient," "frequent flier," or "noncompliant" is misrecognized at T-
+   3 — despite fully intact self-articulation capacity.
+
+   The Allen assessment corrects the functional capacity side of the misrecognition equation. It
+   cannot by itself correct institutional misrecognition behavior. Both are required for T-5
+   recognition to occur. This distinction is critical for equity analysis in Section 10 and for the Ellison
+   tier outcome bridge in Section 8.2.
+
+
+
+
+SECTION 4
+
+
+
+
+4. Instrument Specification — ACLS and LACLS
+
+4.1 Primary Instrument: Allen Cognitive Level Screen (ACLS)
+
+
+The Allen Cognitive Level Screen (ACLS) is the primary instrument for measuring Allen Functional
+Cognition in acute care settings. It is an occupational therapy standardized assessment tool originally
+developed by Claudia Kay Allen and subsequently revised and standardized with normative data and
+inter-rater reliability studies across multiple clinical populations.
+
+Task description: The ACLS uses a leather lacing task that presents the patient with three stitching
+patterns of increasing cognitive complexity: (1) the running stitch (Allen Level 3 anchor — repetitive,
+tangible, single-action pattern); (2) the whip stitch (Allen Level 4 anchor — goal-directed, familiar
+sequence); and (3) the single-cordovan stitch (Allen Level 5 anchor — exploratory, requires anticipatory
+problem-solving).
+
+Administration: Standardized verbal and physical demonstration protocol; estimated 20–30 minutes for
+complete administration. Requires intact or corrected visual acuity sufficient to observe the lacing task
+and basic hand function sufficient to manipulate the lacing material. For patients who cannot meet
+these prerequisites, see Section 4.2 (LACLS) and Section 4.3 (Contraindications).
+
+Scoring: Cognitive level score output from 1.0 to 6.0 in 0.2 increments. Score represents the highest
+level of task behavior the patient demonstrates and sustains across the assessment. Scores at or above
+the cordovan stitch level (5.0–6.0) require supplemental clinical observation beyond the leather lacing
+task, as the instrument ceiling at the cordovan stitch level does not fully discriminate between Allen
+Levels 5 and 6.
+
+Validated populations: Published validation studies confirm ACLS reliability and validity across
+psychiatric, neurological (stroke, TBI), geriatric (dementia, delirium), rehabilitation, and general
+medical/surgical populations. The ACLS is not diagnosis-specific and is appropriate for use across all
+adult acute care units.
+
+
+4.2 Alternative Instrument: Large Allen Cognitive Level Screen
+(LACLS)
+
+
+The Large Allen Cognitive Level Screen (LACLS) is the alternative instrument indicated when fine motor
+limitations, visual impairment, upper extremity weakness, or tremor would confound standard ACLS
+performance. The LACLS uses identical scoring schema and produces an equivalent Allen Level output.
+The larger materials (larger lacing loops, thicker lacing cord) reduce fine motor demands without
+altering the cognitive complexity gradient of the task. The LACLS is the appropriate instrument for:
+
+    ● Patients with tremor, arthritis, or other conditions affecting fine motor precision
+
+    ● Patients with uncorrected mild-to-moderate visual impairment (corrected vision requirements
+        for LACLS are less stringent than for ACLS)
+
+    ● Patients with upper extremity weakness who retain sufficient grip for larger materials
+
+    ● Patients who have previously failed ACLS due to suspected motor confound (repeat assessment
+        with LACLS to determine whether previous low score reflected motor limitation rather than
+
+        cognitive level)
+
+When the LACLS is used in place of the ACLS, the assessment record must document the indication and
+rationale. LACLS and ACLS scores are directly comparable for classification purposes.
+4.3 Contraindications to Standard ACLS and LACLS Administration
+
+
+
+Contraindication   Clinical Scenario        Required Action                    Documentation
+                                                                               Requirement
+
+Acute delirium     Patient meets clinical   Defer ACLS/LACLS. Apply            "Delirium Active —
+(active)           criteria for delirium    cognitive fluctuation protocol     Allen Level Assessment
+                   (CAM positive or         (Section 5.1). Classify at         Deferred — Cognitive
+                   equivalent); acute       observed functional floor.         Fluctuation Protocol
+                   fluctuating cognitive                                       Activated"
+                   state
+Severe visual      Patient cannot discern   Apply functional task              "Severe Visual
+impairment         lacing task even with    observation protocol (Section      Impairment —
+without            LACLS materials; no      4.4)                               ACLS/LACLS
+correction         correction possible                                         Contraindicated —
+                   during hospitalization                                      Functional Observation
+                                                                               Protocol Applied"
+Bilateral          Patient has no           Apply functional task              "Bilateral UE Paralysis
+upper              functional upper         observation protocol (Section      — ACLS/LACLS
+extremity          extremity movement       4.4) using tasks accessible to     Contraindicated —
+paralysis or       bilaterally (stroke,     patient (verbal planning tasks,    Functional Observation
+absence            spinal cord injury,      communication observation,         Protocol Applied"
+                   amputation, severe       navigation observation)
+                   contracture)
+Active             Patient is acutely       Defer until behavioral             "Active Psychiatric
+psychiatric        psychotic, actively      stabilization. Document            Crisis — Assessment
+crisis             manic, or in acute       anticipated reassessment           Deferred Pending
+                   suicidal crisis          window. Apply clinical             Behavioral Stabilization
+                   preventing task          observation for classification     — Reassessment
+                   engagement               until formal assessment is         Scheduled:
+                                            possible.                          [date/condition]"
+Severe             Patient cannot           Apply functional task              "Severe Aphasia —
+aphasia            understand task          observation protocol. If speech-   Standard
+without motor      instructions due to      language pathology has             Administration
+substitute         severe receptive         established alternative            Contraindicated —
+                   aphasia and no           communication, SLP-adapted         Functional Observation
+                   alternative              ACLS administration may be         Protocol Applied — SLP
+                   communication system     attempted with SLP                 Consulted [Y/N]"
+                   available                consultation.
+
+
+
+
+4.4 Functional Task Observation Protocol
+When formal ACLS or LACLS administration is contraindicated, the assessing clinician uses a structured
+observation protocol based on naturally occurring clinical tasks to estimate Allen Level using the
+operational descriptors in Section 2. This protocol does not produce a psychometrically scored ACLS
+output; it produces a clinically estimated Allen Level that must be documented with appropriate
+qualification.
+
+Eligible observation tasks (select from available in context):
+
+    ● Hygiene tasks: handwashing, face washing, tooth brushing, hair combing — observe initiation,
+        sequencing, and completion
+
+    ● Meal tasks: opening containers, using utensils, organizing tray, feeding self — observe
+        sequencing, problem-solving (e.g., spill response), and completion
+
+    ● Communication tasks: use of call light, verbal communication of needs, response to nurse
+        questions, written communication — observe complexity and generalization
+
+    ● Navigation tasks: bed mobility, transfer to chair, ambulation in room — observe purposefulness,
+        safety awareness, and response to obstacles
+
+    ● Medication-related tasks (if safe to observe): Can patient identify their medication cup as
+        belonging to them? Can they open the cup? Can they verbalize what they are taking and why?
+
+The assessing clinician maps observed behaviors to the Section 2 taxonomy and assigns an estimated
+Allen Level. This estimated level must be documented as:
+
+
+
+  Documentation Standard — Functional Observation Protocol
+
+  "Allen Level [X] — Estimated by Functional Observation Protocol — Formal Instrument
+  Administration Deferred — Reason: [stated contraindication] — Estimated by: [credentials] —
+  Date/Time: [recorded]"
+
+
+
+
+Estimated levels via functional observation protocol are considered provisional and must be replaced by
+formal ACLS/LACLS assessment as soon as the contraindication resolves, except in cases of permanent
+motor or sensory contraindication where functional observation is the permanent assessment method.
+
+
+4.5 Assessor Qualifications
+ Assessor Role    Credential      Training Requirement   Competency            Appropriate Assessment
+                  Requirement                            Validation Standard   Contexts
+
+ Primary          Registered      ACLS/LACLS training    Cohen's kappa ≥       All clinical contexts;
+ Assessor         Occupational    (minimum 8-hour        0.75 against OTR      required for initial
+                  Therapist       standardized course    reference             assessment in complex
+                  (OTR) with      from approved          standard on 5         cases (delirium, severe
+                  current         provider); minimum     concurrent scored     dementia, psychiatric,
+                  licensure in    10 supervised          administrations       medically unstable);
+                  California      scored                                       required as reference
+                                  administrations                              standard for inter-rater
+                                                                               reliability pilot (Section 6)
+ Secondary        Registered      8-hour Allen           Cohen's kappa ≥       Routine classification
+ Assessor         Nurse (RN)      framework didactic;    0.75 against OTR      system assessments on
+ (for             with current    5 supervised scored    reference             non-complex cases with
+ classification   California      ACLS/LACLS             standard on 5         OT consultation available;
+ system           licensure and   administrations with   concurrent scored     reassessment for clinical
+ purposes)        documented      OTR reference rater;   administrations;      change in previously
+                  Allen           functional             re-validation         assessed patients;
+                  framework       observation protocol   required if kappa     functional observation
+                  competency      training; delirium     falls below 0.70 on   protocol when
+                  validation      protocol training;     reliability           ACLS/LACLS is
+                                  documentation          monitoring            contraindicated
+                                  requirements           (Section 6.4)
+                                  training
+ OT           OTR                 N/A — consultation     N/A                   Any patient with active
+ Consultation consultation        trigger, not a                               delirium after resolution;
+ Trigger      required            training standard                            any patient with Allen
+              regardless of                                                    Level 1–2 whose level is
+              RN                                                               unexpected given
+              competency                                                       diagnosis; any patient
+              status                                                           where RN and prior
+                                                                               assessment are
+                                                                               discordant by more than
+                                                                               one full level; any
+                                                                               complex assessment
+                                                                               context as determined by
+                                                                               charge nurse or CNO
+
+
+SECTION 5
+5. Cognitive Fluctuation Protocol — Delirium
+and Dementia
+
+5.1 The Delirium Problem
+
+
+Acute delirium is a clinical syndrome characterized by acute onset, fluctuating course, disturbance in
+attention and awareness, and cognitive change not better explained by a pre-existing condition.
+Delirium produces functional cognition that fluctuates over hours — the same patient may demonstrate
+Allen Level 2 behaviors at 0800 and Allen Level 4 behaviors at 1400 on the same day. A single
+ACLS/LACLS administration during a delirious episode will systematically underestimate the patient's
+baseline Allen Level, because the instrument captures current performance, not baseline capacity. The
+classification system must account for this structural underestimation risk.
+
+Delirium Protocol:
+
+    1. Document delirium status: "Delirium Active — Allen Level Assessment Deferred — CAM Score:
+        [positive] — Date/Time: [recorded]"
+
+    2. Classify self-care ability at the observed functional floor during the delirious episode for shift-
+        to-shift classification and staffing purposes. This maximizes safety — the classification system
+
+        treats the patient at their lowest current functional level, ensuring adequate staffing for the
+
+        worst functional presentation.
+
+    3. Reassess Allen Level at 24-hour intervals or when delirium clinically resolves (CAM negative × 24
+        hours).
+
+    4. Document pre-morbid functional status from collateral sources (family, caregiver, prior
+        occupational therapy records, prior hospitalization classification records) as the baseline
+
+        reference for discharge planning. The delirium-floor classification is not the discharge planning
+
+        target; the pre-morbid functional level is the discharge planning target.
+
+    5. Label classification records clearly: Two Allen Level fields are required during active delirium —
+        (a) Current Delirious Functional Level (for shift staffing) and (b) Pre-Morbid Baseline Allen Level
+
+        Estimate (for discharge and care planning).
+5.2 Dementia with Superimposed Delirium
+
+
+Dementia with superimposed delirium is the most complex cognitive presentation in acute care and
+presents the highest risk of classification error. The patient has a pre-existing reduced Allen Level
+baseline from dementia that is then further reduced by the acute delirium overlay. Two distinct levels
+must be documented and maintained as separate data fields:
+
+    ● Field A — Current Delirious Allen Level: The observed functional floor during the delirious
+         episode. Used for shift-to-shift staffing and immediate safety planning. This is typically lower
+
+         than the dementia baseline.
+
+    ● Field B — Dementia Baseline Allen Level: The estimated pre-delirium, pre-morbid Allen Level
+         characteristic of the patient's stable dementia. Estimated from collateral history, prior OT
+
+         assessments, and caregiver report. Used for post-delirium care planning and discharge
+
+         disposition decisions.
+
+
+
+
+  ⚠ Critical Warning — Do Not Conflate
+
+  The current delirious Allen Level must not be conflated with the dementia baseline Allen Level in
+  any classification or care planning record. A patient whose dementia baseline is Allen 4 but who is
+  presenting at Allen 2 during acute delirium will have discharge planning requirements appropriate
+  to Allen 4, not Allen 2. Conflation of these levels will produce inappropriate discharge disposition,
+  inadequate post-discharge support planning, and preventable readmission. These are separate
+  documentation fields and must be treated as such in the classification system data structure.
+
+
+
+
+5.3 Progressive Dementia Without Acute Delirium
+
+
+For patients with progressive dementia who do not meet delirium criteria, standard ACLS/LACLS
+administration is valid and is the preferred assessment method. The following additional specifications
+apply:
+    ● Reassessment frequency: Required with each significant clinical change, with each unit transfer,
+        and at minimum weekly for patients with progressive cognitive conditions during acute
+
+        hospitalization.
+
+    ● Trajectory documentation: The classification system must be capable of recording sequential
+        Allen Level assessments with dates to enable trajectory analysis. A patient declining from Allen 4
+
+        to Allen 3 requires staffing adjustment before the ADL failure event, not after. The trajectory is
+
+        clinically actionable information, not retrospective documentation.
+
+    ● Predictive staffing: For patients with confirmed progressive dementia, the nursing team should
+        anticipate downward Allen Level trajectory in staffing planning. A patient at Allen 3.4 this week
+
+        is likely at Allen 3.0 next week — staffing allocation should not wait for the score to reach 3.0
+
+        before adjusting.
+
+
+
+5.4 Intellectual Disability
+
+
+ACLS/LACLS administration is valid for patients with intellectual disability; the instrument is not normed
+to developmental populations, so interpretation requires contextual calibration. The following
+specifications apply:
+
+    ● Establish a caregiver-reported baseline: Obtain information from regular caregivers or support
+        workers about the patient's usual functional level before hospitalization. This baseline is the
+
+        contextual reference for interpreting the ACLS score.
+
+    ● Distinguish intellectual disability from acquired cognitive change: Intellectual disability
+        presents a stable (though variable day-to-day) functional cognition profile. An ACLS score
+
+        consistent with the caregiver-reported baseline indicates no acute change. An ACLS score below
+
+        the caregiver-reported baseline suggests superimposed acquired impairment (delirium,
+
+        medication effect, metabolic change) requiring clinical investigation.
+
+    ● Do not assume Allen Level 1–3 is "expected" for patients with intellectual disability without
+        prior functional assessment. Patients with mild to moderate intellectual disability may function
+
+        at Allen Level 4–5. Diagnostic label must not substitute for functional assessment.
+
+SECTION 6
+6. Inter-Rater Reliability Protocol
+This section constitutes the core of the Phase II advancement requirement. The construct equivalence
+established in Section 1 and the instrument specification in Sections 2–5 are definitional and logical.
+Their value as a governance instrument is contingent upon demonstrated inter-rater reliability. Without
+reliable Allen Level assignment across raters, the classification system output is inaccurate, the acuity
+score is inaccurate, and the downstream staffing and outcome effects cannot occur. Inter-rater
+reliability is therefore not a procedural formality — it is the binding constraint on the entire Allen–
+§70217 integration.
+
+
+6.1 Pilot Design
+
+
+
+ Design       Specification                                         Rationale
+ Element
+
+ Sites        Minimum three California acute care hospitals;        Site heterogeneity ensures reliability
+              must vary in: bed size (small community,              results generalize across the California
+              medium regional, large academic/tertiary),            acute care context, not just one
+              patient population (general medical-surgical,         institutional type. Kappa achieved at a
+              safety-net/disproportionate share, specialty),        single high-resource academic center
+              and geographic region (Southern California,           does not justify statewide
+              Central Valley or Bay Area, Northern California)      implementation.
+ Sample       30 patients per site (n = 90 total); stratified by    Stratification ensures sufficient
+ size         unit type within each site: medical-surgical (12),    sample from high-Allen-burden unit
+              ICU/step-down (8), behavioral health (5), other       types where reliability is most
+              specialty (5)                                         clinically consequential.
+ Raters       Two independent raters per patient: one OTR           OTR × RN dyad is the operationally
+              (reference rater) and one RN with documented          relevant rater pair for routine
+              Allen competency validation (≥ 5 supervised           classification system use. OTR × OTR
+              administrations, κ ≥ 0.75 at training completion)     reliability may be higher but is not the
+                                                                    implementation scenario.
+ Blinding     Blind administration required: raters must not        Prevents anchoring — if one rater's
+              communicate ACLS scores, level estimates, or          score is known before the second
+              clinical impressions before independent               assessment, the second rater's score
+              documentation. Raters complete assessment in          will be influenced by the first,
+              separate time windows and document scores in          artificially inflating kappa.
+              sealed or electronic-blinded forms before any
+              discussion.
+ Time         Both raters must complete assessment within 4         State-dependent cognitive
+ window       hours of each other. For patients with known          performance means assessments
+Design          Specification                                          Rationale
+Element
+
+                cognitive fluctuation, both raters should assess       separated by more than 4 hours may
+                within 2 hours to minimize state-change                reflect genuine cognitive state change
+                confound.                                              rather than rater discordance.
+Delirium        Patients with active delirium (CAM positive) are       Including delirious patients in the
+exclusion       excluded from inter-rater reliability computation      main reliability sample confounds
+                and enrolled in a separate delirium-specific           rater discordance with genuine
+                reliability sub-study (n ≥ 15 per site) using the      within-patient state change. The
+                functional observation protocol scoring                delirium sub-study addresses
+                                                                       reliability of the functional
+                                                                       observation protocol separately.
+Data       Independent scoring forms (ACLS standard                    Enables secondary analysis of
+collection scoring guide); demographic and clinical data               discordance predictors (see Section
+           (age, diagnosis, unit type, CAM status, rater               6.3)
+           experience in supervised administrations); time-
+           stamp of each assessment
+
+
+
+
+6.2 Reliability Threshold
+
+
+
+Threshold         Cohen's Kappa       Classification        Consequence
+Level             Value
+
+Falsification     κ < 0.70 across     Insufficient          Allen–§70217 integration requires fundamental
+Threshold         any of the three    reliability           revision. Training protocol must be identified
+                  pilot sites                               and revised. Re-pilot before implementation. No
+                                                            Phase III advancement until revised protocol
+                                                            achieves minimum threshold.
+Minimum           κ ≥ 0.70            Acceptable for        Phase III advancement permitted. Annual
+Acceptable        (substantial        implementation        reliability monitoring required (Section 6.4).
+                  agreement)          with ongoing
+                  across all three    monitoring
+                  sites
+Target            κ ≥ 0.80 (near-     Strong                Phase III advancement with high confidence.
+Standard          perfect             reliability for       Supports use in adverse event analysis and
+                  agreement)          clinical              staffing litigation contexts.
+                  across all three    governance use
+                  sites
+Site-Specific κ ≥ 0.70 overall        Site-specific         Site-specific investigation required: identify site-
+Discordance but κ < 0.70 at           reliability failure   level factors (training quality, patient population
+Trigger       one site                                      complexity, implementation fidelity). Site
+ Threshold      Cohen's Kappa       Classification      Consequence
+ Level          Value
+
+                                                        excluded from Phase III until remediated. Other
+                                                        sites may proceed.
+
+
+
+
+6.3 Sources of Discordance to Monitor
+
+
+Secondary analysis of rater discordance pairs must be conducted to identify systematic discordance
+sources. The following sources are prespecified for investigation when rater pairs disagree by ≥ 1.0 full
+Allen Level:
+
+
+
+ Discordance     Mechanism                                   Correction
+ Source
+
+ Active          Genuine cognitive state change              Ensure delirium screening (CAM) is
+ delirium        between assessments (within the 4-          performed immediately before each
+ present at      hour window) produces apparent rater        assessment; flag all delirium-present pairs
+ time of         discordance that reflects patient           for exclusion from main reliability
+ assessment      variability, not rater error                computation and enrollment in delirium
+                                                             sub-study
+ Rater           Rater defaults to diagnostic category       Revise training to explicitly address
+ diagnostic      (dementia → Allen 2, schizophrenia →        diagnostic anchoring as a scoring error;
+ anchoring       Allen 3) rather than observing and          require that ACLS score is based exclusively
+                 scoring actual task performance.            on observed task behavior, not diagnosis;
+                 Produces systematically lower scores        add calibration cases that demonstrate high
+                 than the task-performance-based             Allen scores in patients with severe
+                 rater.                                      diagnoses
+ Patient         Patient is more fatigued during one         Standardize assessment time to avoid post-
+ fatigue or      rater's assessment window, producing        meal fatigue or medication peak sedation
+ motivational    lower task performance that reflects        windows; document time of assessment
+ suppression     fatigue, not baseline cognitive level       relative to sleep-wake cycle and medication
+                                                             administration
+ Rater           RN raters with fewer than 10                Increase minimum supervised
+ experience      supervised administrations may have         administrations to 10 if pilot reveals
+ level           lower reliability than OTR raters; raters   experience-level discordance; stratify kappa
+                 at training threshold (5 supervised         computation by rater experience level in
+                 administrations) may produce more           secondary analysis
+                 discordance than experienced raters
+ Cultural        Rater unfamiliar with patient's cultural    Train raters explicitly on ACLS cultural
+ performance     or linguistic background may                validation studies; develop culturally specific
+ variation       misinterpret culturally normative
+ Discordance     Mechanism                                  Correction
+ Source
+
+                 behavior as functional limitation (or      administration notes for populations with
+                 vice versa), producing scoring error       known performance pattern differences
+
+
+
+
+6.4 Ongoing Reliability Monitoring
+
+
+Following implementation of the Allen-integrated classification system, inter-rater reliability must be
+monitored on an ongoing basis as part of the §70217 annual reliability review (domain 9). The following
+monitoring protocol is required:
+
+    ● Annual calibration exercise: A random sample of 10 patients per facility, drawn from across unit
+        types, is assessed independently by two raters (OTR + RN) using the blinding protocol in Section
+
+        6.1.
+
+    ● Kappa computation: Cohen's kappa is computed for the annual sample and documented in the
+        classification system reliability review record.
+
+    ● Threshold response: If annual kappa falls below κ = 0.70, mandatory retraining is triggered
+        before the next annual review. The classification system must be flagged as "under reliability
+
+        review" until the retraining is complete and a re-calibration exercise confirms κ ≥ 0.70.
+
+    ● Trending requirement: Annual kappa values must be trended over time. A declining trend (e.g.,
+        κ = 0.82 → 0.77 → 0.73 across three annual cycles) is a warning signal requiring proactive
+
+        investigation and training reinforcement even if the value has not yet crossed the 0.70
+
+        threshold.
+
+SECTION 7
+
+
+
+
+7. Integration into the §70217 Patient-
+Classification System
+
+7.1 Structural Integration
+The self-care ability field in the §70217 patient-classification system is formally replaced by an Allen
+Cognitive Level field with the following required data elements. Each data element is specified as a
+classification system field; the information technology implementation (electronic health record field,
+paper form, or hybrid) is a site-level decision subject to the documentation standards below.
+
+
+
+ Classification   Required Content                               Format / Options
+ System Field
+
+ Allen Level      Score from ACLS, LACLS, or functional          Numeric: 1.0–6.0 in 0.2 increments
+                  observation estimate                           (ACLS/LACLS); Estimated: 1–6
+                                                                 (Functional Observation Protocol)
+ Assessment       Method used to obtain Allen Level score        Select: ACLS / LACLS / Functional
+ Method                                                          Observation Protocol
+ Assessor         Professional credential of the person who      Select: OTR / RN-Allen-Competency-
+ Credential       conducted the assessment                       Validated
+ Date and         Date and clock time at which assessment        Date-time stamp (MM/DD/YYYY
+ Time of          was completed                                  HH:MM)
+ Assessment
+ Delirium         Delirium screening status at time of           Select: Active (CAM+) / Resolved (CAM–
+ Status at        assessment                                     after prior CAM+) / Not Present (no
+ Assessment                                                      delirium episode)
+ Reassessment The clinical trigger initiating this               Select: Admission / Transfer / Clinical
+ Trigger      assessment                                         Change / Scheduled (specify interval) /
+                                                                 Delirium Resolution / Protocol-Required
+                                                                 (specify)
+ Pre-Morbid     Estimated Allen Level prior to current           Numeric estimate 1–6; Source: Family /
+ Baseline Allen hospitalization or acute event; required         Caregiver / Prior OT Record / Prior
+ Level          for patients with delirium or progressive        Hospitalization Record; document
+                cognitive impairment                             source in free-text field
+
+
+
+
+7.2 Acuity Score Weighting
+
+
+Allen Level must be weighted in the §70217 classification system acuity score in direct inverse
+proportion: lower Allen Levels generate higher acuity scores, reflecting greater nursing workload. The
+weighting algorithm must satisfy the following requirements:
+    6. Empirical grounding: The weighting must be validated against California-specific nursing time-
+        study data (actual minutes of direct care per shift by Allen Level). Reference ranges in Section 3
+
+        provide initial estimates; time-study data is required for final weighting calibration (Phase III).
+
+    7. Annual review: The weighting algorithm must be reviewed annually as part of the §70217
+        reliability review cycle. If updated time-study data shows that the current weighting
+
+        misestimates actual workload by more than 15% in any Allen Level stratum, the weighting must
+
+        be adjusted before the next implementation year.
+
+    8. Transparency: The weighting algorithm must be documented in writing, included in the
+        classification system policy, and available to all nursing staff as part of the Allen framework
+
+        competency training materials.
+
+
+
+
+  ⓘ Interim Weighting Reference — Pending Time-Study Validation
+
+  Until California-specific time-study data is available (Phase III), institutions may use the following
+  interim inverse weighting scale for acuity point assignment for the self-care ability variable in the
+  classification system: Allen 1 = 6 points; Allen 2 = 5 points; Allen 3 = 4 points; Allen 4 = 3 points;
+  Allen 5 = 2 points; Allen 6 = 1 point. This interim scale is linear and does not reflect potential non-
+  linearity in the actual workload-by-level relationship. Time-study validation (Phase III) is required to
+  determine whether the workload difference between Levels 1 and 2 is equal to the difference
+  between Levels 4 and 5, or whether a non-linear weighting better reflects actual nursing time
+  demands.
+
+
+
+
+7.3 Interaction with Other Classification Variables
+
+
+Allen Level interacts with all four remaining §70217 classification variables and these interaction effects
+must be documented and scored as interaction effects in the classification system, not as simple
+additive terms. The following interaction rules apply:
+
+Illness Severity × Allen Level
+A medically unstable patient at Allen Level 2 requires simultaneous critical care nursing attention (high
+illness severity) and total self-care assist (Allen 2 self-care workload). The classification score must not
+average these demands — it must represent the maximum of the two independent demand dimensions.
+The acuity score for this patient equals the sum of illness severity points and Allen Level points, not
+the average. Averaging would suppress the acuity score below the actual nursing workload and
+generate an unsafe staffing allocation.
+
+Technology × Allen Level
+
+A patient at Allen Level 3 who is on a complex IV regimen cannot participate in IV self-management,
+infusion monitoring, or pump interaction. Technology nursing demand is additive with self-care demand,
+not substitutable. The nurse must perform both IV management and total self-care assist — these are
+parallel workload streams, not sequential ones. Technology demand cannot offset the self-care
+workload of a patient at Allen 3.
+
+Required Licensure × Allen Level
+
+Patients at Allen Levels 1–3 require Registered Nurse assessment and nursing judgment for all self-care
+decisions. LVN or Unlicensed Assistive Personnel (UAP) assignment for personal care tasks at these
+levels requires explicit RN supervision planning documented in the care plan. The classification system
+must flag Allen 1–3 patients for RN-level care plan oversight regardless of the individual task
+assignment. This is a scope-of-practice requirement, not merely an administrative preference.
+
+
+7.4 Staffing Implications — CNO Domain 3 Connection
+
+
+The Allen-integrated classification system produces the following shift-specific staffing implications that
+the Chief Nursing Officer (CNO) or designee must operationalize in the written staffing plan:
+
+Unit Allen Level Profile
+
+The distribution of Allen Levels across a unit is the primary determinant of the true nursing workload,
+independent of the diagnosis or illness severity mix. A medical-surgical unit with 70% of patients at Allen
+Level 2–3 has fundamentally different nursing workload requirements than a unit with identical patient
+volume and identical diagnosis mix but 70% of patients at Allen Level 5–6. The classification system must
+produce a unit-level Allen Level profile summary for each shift to enable this comparison.
+
+Above-Ratio Trigger Threshold
+When ≥ 40% of patients on a unit score Allen Level 1–3, the acuity-adjusted staffing requirement will
+typically exceed the California minimum nurse-to-patient ratio for that unit type. This 40% threshold is a
+CNO decision trigger that must be operationalized in the written staffing plan — it is not an optional
+clinical observation. When the 40% threshold is met, the classification system must automatically
+generate an above-ratio staffing flag, and the charge nurse or house supervisor must document the
+staffing response (additional staffing obtained, or rationale for exception with supervisor approval) in
+the shift staffing record.
+
+Float Pool and Registry Nurse Competency
+
+Float pool and registry nurses assigned to units with high Allen Level 1–3 census must have documented
+Allen framework competency validation. Assigning a float nurse without Allen competency to a unit
+where 50% of patients are at Allen Level 1–3 is a scope-of-practice assignment failure — the nurse
+cannot accurately assess, document, or respond to the functional cognition needs of those patients. This
+is a CNO domain 6 (scope-of-practice assignment) obligation with direct domain 3 (safe staffing)
+implications.
+
+SECTION 8
+
+
+
+
+8. Connection to MOHIM RDE Construct
+Registry and Outcome Bridges
+
+8.1 Construct Unification
+
+
+This specification formally enacts the following construct registry changes in the MOHIM RDE:
+
+
+
+ Prior Registry     Prior Status           Action Enacted by This        Post-Specification Status
+ Entry                                     Specification
+
+ T22-C01 —          Active, separate       Unified with C-23;            Merged into unified construct:
+ Self-Care          entry;                 instrument specified as       T22-C01 / C-23 (Allen
+ Ability as         operationalization     ACLS/LACLS; output            Functional Cognition as §70217
+ Classification     instrument             defined as Allen Level 1–6    Self-Care Ability). ACLS/LACLS is
+ Variable           unspecified                                          the operationalization
+                                                                         instrument.
+ C-23 —             Active, separate       Unified with T22-C01;         Merged into unified construct
+ Patient-Side       entry; linked to       instrument formally           (same as above). This is the
+ Prior Registry      Prior Status             Action Enacted by This          Post-Specification Status
+ Entry                                        Specification
+
+ Functional          Allen framework in       specified; classification       canonical registry entry going
+ Cognition           prior documents          output defined                  forward.
+                     without formal
+                     operationalization
+ T22-K02 —           Active; self-care        Self-care ability field now     Active; self-care ability field
+ Patient-            ability field            operationalized as Allen        now linked to C-23/T22-C01
+ Classification      unspecified              Level field (Section 7.1); C-   unified construct; cueing
+ System                                       26 (Cueing Requirement          requirement (C-26) is a derived
+                                              Level) embedded in              field from Allen Level
+                                              classification output           assignment
+ C-26 — Cueing       Active; defined          Allen Level now                 Active; subordinate derived
+ Requirement         conceptually; not        determines cueing               field from Allen Level;
+ Level               linked to                requirement level; C-26 is      classification system now
+                     classification system    a derived output of the         contains cueing specification
+                                              Allen assessment, not a         for every patient via their Allen
+                                              separate assessment             Level (see Section 2 taxonomy)
+ T22-K12 —           Active stand-alone       Deprecated as a stand-          Deprecated. All references to
+ Self-Care           concept                  alone concept; absorbed         T22-K12 as a stand-alone
+ Ability                                      into unified T22-C01/C-23       construct are redirected to the
+ Classification                               construct                       unified T22-C01/C-23 entry in
+ Variable                                                                     all future RDE documents.
+ (stand-alone)
+
+
+
+
+8.2 Ellison Recognition Tier Connection
+
+
+The Allen Level operationalization directly informs Ellison Recognition Tier assignment. The Allen
+assessment functions as the functional capacity floor assessment that determines the maximum
+possible recognition tier for each patient. The Ellison tier system describes institutional behavior —
+whether and how well the institution recognizes the patient as a person with specific needs, capacity,
+and rights. Allen Level sets the upper boundary of what recognition is functionally possible; institutional
+behavior determines whether that boundary is reached.
+
+
+
+ Allen      Ellison Recognition Tier       Key Vulnerability                  Institutional Obligation
+ Level      Implication
+ Range
+
+ Allen      T-1 (Structurally Invisible)   If no surrogate is identified      Surrogate identification and
+ 1–2        is the ceiling — patient       and activated, patient has no      activation is a mandatory
+            cannot self-articulate;        recognition pathway.               clinical task at admission for all
+Allen    Ellison Recognition Tier     Key Vulnerability                 Institutional Obligation
+Level    Implication
+Range
+
+         surrogate or proxy           Institution defaults to           Allen 1–2 patients. No Allen 1–2
+         channel is the only          treating patient as data point,   patient should be in care
+         pathway to recognition       not as a person with rights       without a named surrogate in
+                                      and preferences.                  the record.
+Allen    T-2 (Marginally              High risk of institutional        Care plan must document Allen
+3–4      Recognized) to T-3           misrecognition as                 level, cueing requirements, and
+         (Misrecognized) is the       "noncompliant," "difficult," or   communication support. All
+         typical range — patient      "confused" when the               documentation of behavioral
+         has partial self-            patient's Allen 3–4 functional    patterns ("noncompliant,"
+         articulation capacity        cognition is mistaken for         "refuses," "uncooperative")
+         within familiar domains;     intentional resistance or lack    must be reviewed against Allen
+         cannot generalize to         of insight. "Frequent flier"      Level — these descriptions may
+         novel institutional          categorization risk is highest    reflect cognitive limitation, not
+         categories                   at this level.                    volitional refusal.
+Allen    T-4 (Instrumentalized) to    Institutional misrecognition      Allen Level 5–6 patients must
+5–6      T-5 (Self-Articulating) —    at T-3 is possible even with      be offered full participation in
+         full functional capacity     fully intact self-articulation    all care decisions. Prior
+         for self-articulation is     capacity — diagnostic             behavioral flags must not
+         present; whether T-5 is      category (mental illness,         substitute for current functional
+         achieved depends on          substance use disorder, prior     assessment. Allen Level
+         institutional willingness    behavioral flags) may             assessment result must be
+         to receive and act upon      override functional               visible in the care record and
+         self-articulation            assessment in institutional       must be referenced before
+                                      processing                        behavioral characterizations are
+                                                                        applied.
+
+
+
+
+ ⓘ Sequencing Requirement — Allen Assessment Precedes Tier Assignment
+
+ Allen Level assessment must precede Ellison tier assignment in the RDE workflow. Functional
+ capacity is the floor of possible recognition; institutional behavior determines whether that floor is
+ reached. Assigning a recognition tier without first establishing Allen Level inverts the causal logic —
+ it attributes institutional behavior to patient capacity without an evidentiary basis. The Allen
+ assessment is the functional prerequisite for any valid Ellison tier assessment.
+
+
+
+
+8.3 Outcome Bridge Specification (MSM–OBT)
+▶ BRIDGE OB-08 — Allen Functional Cognition Integration into §70217
+Classification System (NEW — Priority Gap Closure)
+
+Intervention: Allen Cognitive Level integration into California Title 22 §70217 patient-classification
+system as the operationalization of the self-care ability acuity variable
+
+→ Proximal Mechanism: Accurate acuity weighting of self-care ability in nurse-to-patient
+assignment and staffing allocation, enabled by reliable Allen Level measurement by trained clinical
+staff
+
+→ Intermediate Outcome 1: Reduction in acuity-misclassified patients (patients whose self-care
+assistance requirements are underrepresented in the current classification system acuity score),
+measured by time-study validation comparing actual nursing care minutes against classification-
+predicted nursing care minutes by Allen Level stratum
+
+→ Intermediate Outcome 2: Appropriate staffing deployment above minimum ratio for units with
+high Allen Level 1–3 census (≥ 40% threshold per Section 7.4), measured by shift-level staffing
+records matched to unit Allen Level profiles
+
+→ Patient-Important Outcome: Reduction in nurse-sensitive adverse events attributable to self-
+care acuity misclassification, specifically: (a) falls with injury rate; (b) hospital-acquired pressure
+injury rate; (c) missed medication event rate; (d) failure-to-rescue events where delayed
+escalation is associated with patient inability to activate call systems or communicate
+deterioration symptoms (Allen 1–3)
+
+Binding Constraint: The binding constraint in this outcome bridge is the inter-rater reliability of
+Allen Level assignment. If rater agreement is insufficient (κ < 0.70), the classification output is
+unreliable regardless of structural implementation. An unreliable classification produces an
+inaccurate acuity score, which produces an inaccurate staffing calculation, which produces no
+meaningful change in any patient outcome. Reliability is not one of several implementation
+considerations — it is the prerequisite for all downstream effects in this bridge.
+
+Scale Congruence: The mechanism of this bridge operates at the individual patient level — shift-
+by-shift Allen assessment of each patient. The measurement of outcomes must occur at the same
+level. Unit-level aggregate Allen Level scores will mask individual-level misclassification,
+reproducing the ecological fallacy: an apparent unit-average Allen Level of 3.5 may conceal
+  patients at Allen 1 who are misclassified and at Allen 6 who are overclassified — and the staffing
+  error at each end cancels out in the aggregate while persisting at the individual patient level.
+
+
+
+
+8.4 Prespecified Falsification Criterion
+
+
+
+
+  ⚠ Prespecified Falsification Criterion — BRIDGE OB-08 / Allen–§70217
+
+  Integration
+
+  This outcome bridge — and the Allen–§70217 integration it supports — is falsified if any of the
+  following three conditions is demonstrated:
+
+    1. Reliability Failure: The inter-rater reliability pilot (Section 6.1) produces Cohen's kappa
+    below κ = 0.70 across all three pilot sites, indicating that Allen Level assignment by trained
+
+    clinical staff is not sufficiently reliable to serve as the basis for acuity classification or staffing
+
+    allocation decisions.
+
+    2. Outcome Null Result: A 12-month prospective controlled study comparing Allen-integrated
+    classification hospitals with standard classification hospitals (minimum 3 hospitals per arm,
+
+    controlling for illness severity, unit type, and minimum ratio compliance) demonstrates no
+
+    statistically significant difference in falls-with-injury rate, hospital-acquired pressure injury rate,
+
+    or failure-to-rescue rate attributable to the Allen integration.
+
+    3. Workload Measurement Failure: Time-study validation (minimum n = 200 patient-shifts
+    per Allen Level stratum) demonstrates that Allen Level is not a significant independent
+
+    predictor of actual nursing care minutes after controlling for illness severity and technology
+
+    demand (β not statistically significant, p ≥ 0.05 in multivariate model).
+
+  Consequence of Falsification: If any of the above three conditions is met, the Allen–§70217
+  integration requires fundamental revision at the construct, instrument, or implementation level
+  before it may be represented as improving patient safety. Partial falsification (one of three criteria
+   met) requires targeted revision at the falsified component. Complete falsification (two or three
+   criteria met) requires return to Phase I for construct re-specification.
+
+   No claim of patient safety improvement from Allen integration may be made before Phase III is
+   complete. This falsification criterion is prespecified — it cannot be revised or removed after
+   Phase III data collection begins.
+
+
+
+
+  ⓘ Why This Criterion Is the Most Important Addition in This Document
+
+  Every prior Title 22 domain specification in the MOHIM RDE has advanced clinical
+  operationalizations without prespecifying conditions under which those operationalizations would
+  require revision. This is the first specification to include a formal falsification criterion — to say
+  explicitly: here is the evidence that would require us to conclude that this approach does not work.
+  The absence of falsification criteria in prior specifications is an epistemic vulnerability in the RDE.
+  This criterion is a model for all future Phase II specifications. It is not a sign of weakness in the Allen
+  integration; it is a sign of scientific rigor.
+
+
+
+
+SECTION 9
+
+
+
+
+9. CNO Governance Requirements — Title 22
+Domain Connections
+The Allen integration creates concrete, enforceable CNO obligations across six Title 22 governance
+domains. The following specifications translate the Allen–§70217 construct integration into institutional
+policy and governance requirements. Each domain connection is stated as an affirmative obligation —
+not a recommendation.
+
+
+Domain 2 — Evidence-Based Policy
+The Allen assessment protocol becomes a written patient-care policy requiring: (a) medical staff review
+for physician-ordered occupational therapy referrals; (b) nursing staff review and approval through
+shared governance; (c) triennial renewal per California licensing standards; and (d) annual amendment
+review aligned with the §70217 reliability review cycle.
+
+A signed policy is not proof of implementation. The CNO must verify that Allen assessments are actually
+completed within the specified time windows — admission assessment within 24 hours; reassessment
+per trigger criteria in Section 7.1 — through routine audit of classification records. Policy compliance
+verification must be documented quarterly in the CNO governance record and reported to the Nurse
+Executive Committee.
+
+
+Domain 3 — Safe Staffing
+The Allen-integrated classification system produces the legally required acuity-adjusted staffing number.
+When the Allen Level distribution across a unit generates an above-ratio staffing requirement (≥ 40%
+Allen 1–3 threshold, Section 7.4), this is a Title 22 staffing obligation, not an optional clinical judgment.
+The CNO must operationalize the 40% Allen 1–3 trigger threshold into the written staffing plan,
+specifying: (a) the staffing response algorithm when the threshold is met; (b) the authority chain for
+approving above-ratio staffing during budget constraint periods; and (c) the documentation
+requirements for all above-ratio staffing decisions and exceptions.
+
+
+Domain 4 — Competency Validation
+Allen framework competency becomes a required competency for all Registered Nurses on units with
+patients requiring self-care assist. The competency matrix must include the following components:
+
+    ● Allen framework foundations: 8-hour didactic (cognitive levels, functional behavior descriptors,
+        nursing workload implications)
+
+    ● Supervised ACLS/LACLS administration: minimum 5 supervised scored administrations with
+        kappa validation against OTR reference standard (κ ≥ 0.75 required for competency sign-off)
+
+    ● Functional observation protocol: structured observation of naturally occurring tasks;
+        documentation standards
+
+    ● Delirium protocol: recognition of active delirium as ACLS contraindication; application of
+        functional floor classification; pre-morbid baseline documentation
+
+    ● Documentation requirements: all fields in Section 7.1; classification record completion within
+        required time windows
+    ● OT consultation pathway: when OTR-level administration is required; how to initiate
+        consultation; expected turnaround time
+
+The OT consultation pathway must be established as a formal written protocol, documented in both the
+nursing and occupational therapy department policies, with specified response time standards (urgent:
+within 4 hours; routine: within 24 hours of admission).
+
+
+Domain 5 — Clinical Quality and Nursing Process
+Falls with injury and pressure injury rates must be stratified by Allen Level in all quality reporting cycles
+to determine whether acuity misclassification is contributing to adverse events. Unstratified unit-level
+adverse event rates cannot distinguish between events that occurred in the context of adequate acuity
+classification and events that occurred in the context of misclassification — the mechanism cannot be
+tested without Allen Level as a stratification variable.
+
+Failure-to-rescue analysis must include Allen Level at the time of the deterioration event. Delayed
+escalation may reflect patient inability to activate call systems or communicate distress symptoms (Allen
+1–3) rather than nursing failure alone. A failure-to-rescue event in a patient at Allen 2 who cannot use a
+call light requires a different systems analysis than a failure-to-rescue event in a patient at Allen 5 who
+could have communicated but was not responded to. Allen Level at the time of the event is a required
+data element in all failure-to-rescue root cause analyses.
+
+
+Domain 7 — Interprofessional Collaboration and Patient Advocacy
+The care plan must document: (a) Allen Level; (b) self-articulation capacity (derived from Allen Level, per
+Section 8.2); (c) cueing requirements (derived from Allen Level, per Section 2); and (d) surrogate or
+representative contact information, with activation status. For patients at Allen 3 or below, the care plan
+must document the active participation of the surrogate or representative in all clinical decision
+conversations.
+
+Patient participation in care planning must be calibrated to Allen Level: a patient at Allen 3 requires
+caregiver and representative inclusion in goal-setting and cannot independently provide informed
+consent for novel decisions; a patient at Allen 6 must be offered full self-articulation opportunity and
+may not be defaulted to surrogate decision-making without explicit documentation of the patient's own
+choice to defer.
+
+Language barrier × Allen Level: Interpreter access documentation must be cross-referenced with Allen
+Level for all patients with limited English proficiency. Language barrier combined with Allen Level 3–4
+creates compounded communication vulnerability: the patient cannot fully benefit from interpretation
+services that assume intact processing capacity. Structured communication support (visual aids,
+simplified language, caregiver interpretation of patient responses) must be documented as a
+communication plan in the care record.
+
+
+Domain 9 — Data-Driven Staffing and Shared Governance
+The annual §70217 reliability review must include Allen Level inter-rater reliability (kappa) computation
+on a random sample of 10 patients assessed by two independent raters (OTR + RN), per the protocol in
+Section 6.4. This is an annual governance requirement, not a research activity. Results must be
+documented in the classification system reliability review record and presented to the ≥ 50% direct-care
+RN membership of the reliability review committee.
+
+Classification system corrections within the 30-day regulatory mandate must include corrections to the
+Allen Level weighting algorithm if time-study validation shows workload misestimation exceeding 15% in
+any stratum.
+
+The ≥ 50% direct-care RN membership requirement of the reliability review committee must include
+nurses from units with high Allen Level 1–3 census. These nurses experience the workload implications
+of self-care acuity misclassification most directly and constitute the highest-knowledge raters for Allen–
+workload calibration. Their inclusion in the reliability review is not a diversity gesture — it is an
+epistemological requirement for valid workload calibration data.
+
+SECTION 1 0
+
+
+
+
+10. Equity and Structural Shadow
+Implications
+
+10.1 Allen Level and Structural Misrecognition
+
+
+Patients at Allen Level 1–4 are structurally unable to self-advocate in most institutional contexts. They
+are at maximum risk of Ellison T-3 (Misrecognized) and T-4 (Instrumentalized) classification — of being
+processed through an institutional category that does not accurately represent who they are or what
+they need. This misrecognition is not solely a product of institutional malice or individual bias; it is
+structurally produced by the mismatch between the cognitive demands of institutional navigation and
+the functional cognition capacity of patients at Allen 1–4.
+The clinical mechanism of this structural shadow is illustrated by the following pattern that the Allen-
+integrated classification system is designed to make visible:
+
+
+
+
+  ⚠ Structural Misrecognition Mechanism — Allen 3 / Repeated ED Presentation
+
+  A patient at Allen Level 3 with a chronic condition (e.g., heart failure, diabetes) presents to the
+  emergency department repeatedly. The EHR documents: "noncompliant with medications,"
+  "frequent flier," "refused follow-up appointments." The actual mechanism: Allen Level 3 functional
+  cognition → inability to manage medication regimen independently → inability to generalize
+  discharge instructions to home setting → inability to recognize and respond to early exacerbation
+  symptoms → preventable ED presentation. The institutional record encodes noncompliance. The
+  Allen-integrated classification system encodes functional cognition limitation. These are not
+  equivalent characterizations of the same patient — they produce opposite care responses. The
+  Allen framework, extended to outpatient and emergency settings, makes the actual mechanism
+  visible before misrecognition is encoded in the permanent record.
+
+
+
+
+10.2 Intersectionality: Race, Language, and Functional Cognition
+
+
+Racially structured exclusion (RDE construct C-37) and language barriers compound Allen Level
+vulnerability through two distinct mechanisms that must be addressed separately in training and
+implementation:
+
+Mechanism 1 — Compounded communication barrier: Patients who are Allen Level 3–4 AND
+communicate in a language other than the primary clinical language face double communication
+vulnerability. Functional cognition limitation reduces the benefit of interpretation services that assume
+intact processing capacity: an interpreter can accurately convey a complex discharge instruction in the
+patient's language, but a patient at Allen 3 cannot encode or generalize that instruction regardless of
+the language in which it is delivered. Interpreter access, while necessary, is not sufficient for this patient
+population. Structured simplified communication with caregiver involvement is required.
+
+Mechanism 2 — Assessment validity risk: ACLS administration has been validated across cultural
+groups, but assessors must be trained to distinguish cultural performance variation from functional
+cognition limitation. Specific risk areas include: culturally normative task refusal or deference behavior
+that may mimic Allen Level 3–4 avoidance; culturally specific hand-use patterns that may affect lacing
+task performance without reflecting cognitive limitation; educational and literacy variation affecting task
+familiarity. These distinctions require cultural competency training integrated with Allen framework
+training — not as separate modules, but as integrated content that addresses the intersection of culture
+and functional assessment.
+
+
+
+10.3 Administrative Burden and Allen Level
+
+
+The welfare bureaucracy as cognitive load barrier (RDE construct C-25) has a direct hospital parallel:
+discharge planning, insurance authorization, post-acute placement, and medication prior authorization
+processes impose administrative cognitive demands that are calibrated for an Allen Level 5–6 person
+navigating a complex institutional environment. Patients at Allen Level 3–4 cannot navigate these
+processes independently, and many patients at Allen Level 4 will appear to be managing but will fail
+when the process becomes novel or unexpected.
+
+The Allen Level at discharge must directly inform three discharge planning decisions that are currently
+made without systematic reference to functional cognition:
+
+    9. What level of post-acute support is required? — Allen Level 3 patients require supervised living
+        arrangements or caregiver-managed home environments; Allen Level 4 patients require
+
+        structured home support with regular check-in; Allen Level 5 patients may manage with minimal
+
+        support but benefit from structured follow-up. Discharge disposition that matches medical
+
+        stability without Allen-Level-calibrated functional support is a readmission risk.
+
+    10. Can the patient manage their own insurance and appointment navigation? — Insurance
+        authorization calls, prior authorization fax requirements, and online patient portal navigation all
+
+        require Allen Level 5 or higher for independent management. Patients at Allen 3–4 cannot
+
+        manage these processes independently; a case manager or designated caregiver must be
+
+        formally assigned before discharge.
+
+    11. Must a surrogate or case manager be formally designated before discharge? — For patients at
+        Allen Level 1–3, formal surrogate or case manager designation is a discharge safety
+
+        requirement, not a preference. A patient at Allen 3 discharged without a named and activated
+          caregiver or case manager in the discharge record is being discharged into a support vacuum
+
+          that is predictable from the Allen Level assessment and preventable.
+
+SECTION 1 1
+
+
+
+
+11. Implementation Pathway and Phase
+Advancement Criteria
+
+  ☑ PHASE II — Operationalization and Measurement Specification (CURRENT)
+
+  Completion Criteria — Status:
+
+     • Allen framework adopted as the operationalization of §70217 self-care ability: COMPLETE
+     (Section 1 of this document)
+
+     • Allen Level taxonomy with operational descriptors specified: COMPLETE (Section 2)
+
+     • Nursing workload translation table specified: COMPLETE (Section 3)
+
+     • Instrument specification (ACLS/LACLS, contraindications, observation protocol, assessor
+     qualifications): COMPLETE (Section 4)
+
+     • Cognitive fluctuation protocol (delirium, dementia, intellectual disability): COMPLETE (Section
+     5)
+
+     • Inter-rater reliability pilot protocol specified: COMPLETE (Section 6)
+
+     • §70217 classification system integration specified: COMPLETE (Section 7)
+
+     • MOHIM RDE Construct Registry unification documented: COMPLETE (Section 8.1)
+
+     • Ellison Recognition Tier connection specified: COMPLETE (Section 8.2)
+
+     • MSM–OBT Outcome Bridge OB-08 specified: COMPLETE (Section 8.3)
+
+     • CNO governance requirements specified: COMPLETE (Section 9)
+
+     • Equity implications specified: COMPLETE (Section 10)
+  • Falsification criteria specified: COMPLETE (Section 8.4)
+
+Phase II Remaining Actions (required before Phase III):
+
+  • Conduct inter-rater reliability pilot: 3 California acute care sites; 30 patients per site (n = 90);
+  OTR + RN rater pairs; blinded independent administration; kappa computation by site and
+
+  aggregate
+
+  • Conduct time-study validation: actual nursing care minutes per shift by Allen Level; minimum
+  n = 200 patient-shifts per Allen Level stratum; multivariate model controlling for illness severity
+
+  and technology demand
+
+  • Develop and validate RN Allen framework competency curriculum: didactic content,
+  supervised administration protocol, pre/post kappa measurement, delirium protocol module,
+
+  documentation module
+
+  • Establish OT consultation pathway protocols at pilot sites with documented response time
+  standards
+
+
+
+
+☐ PHASE III — Empirical Validation (PENDING)
+
+Advancement Criteria (all three must be met):
+
+  • Cohen's kappa ≥ 0.70 for Allen Level assignment by OTR + RN rater pairs across all three pilot
+  sites
+
+  • Allen Level is a statistically significant independent predictor of actual nursing care minutes
+  after controlling for illness severity and technology demand (β significant, p < 0.05 in
+
+  multivariate time-study model)
+
+  • Allen-integrated classification system produces significantly different acuity scores than the
+  comparison system for patients with cognitive impairment (paired comparison, p < 0.05),
+
+  indicating that the integration adds information not captured by the existing system
+Phase III Core Studies: (a) Time-study validation study (n ≥ 200 patient-shifts per Allen Level
+stratum); (b) Classification system comparison study (Allen-integrated vs. standard); (c) RN
+competency curriculum validation study (pre/post kappa measurement, n ≥ 30 RN participants)
+
+
+
+
+☐ PHASE IV — Implementation and Qualitative Evaluation (PENDING)
+
+Advancement Criteria: Qualitative study of nursing staff experience of Allen-integrated
+classification — does routine Allen assessment change clinical assessment behavior, care planning
+conversations, and nursing documentation of patient functional cognition? Minimum 3 sites; semi-
+structured interview data with thematic analysis; minimum 30 nursing staff participants across unit
+types. This phase validates that the instrument integration has changed clinical practice, not merely
+added a documentation requirement.
+
+
+
+
+☐ PHASE V — Outcomes Validation (PENDING)
+
+Advancement Criteria: Prospective controlled comparison study: Allen-integrated classification
+hospitals versus standard classification hospitals; minimum 3 hospitals per arm; 12-month
+prospective data collection; primary outcomes: falls-with-injury rate, hospital-acquired pressure
+injury rate, failure-to-rescue rate; statistical analysis controlling for illness severity, unit type, and
+minimum ratio compliance. Phase V is the only phase that can support the currently prohibited
+claim: "Allen integration has been demonstrated to improve nurse-sensitive outcomes." No Phase V
+— no outcome claim.
+
+
+
+
+⚠ Phase Advancement Gate — Epistemic Status Must Be Updated at Each
+
+Phase
+
+Each phase advancement must be accompanied by a formal revision to the document epistemic
+status on the title page of this specification and in all RDE construct registry entries that reference
+  this operationalization. The epistemic status is not administrative metadata — it is the governance
+  record of what is known, what is assumed, and what remains to be demonstrated. Representing
+  Phase II epistemic status as Phase III or V is a governance violation equivalent to misrepresenting a
+  research finding.
+
+
+
+
+SECTION 1 2
+
+
+
+
+12. Summary — The Unified Construct
+
+12.1 The Gap That Has Been Closed
+
+
+California Title 22 §70217 has required, since its enactment, that hospital patient-classification systems
+account for "self-care ability" as a mandatory acuity variable alongside illness severity, technology
+demand, clinical complexity, and required licensure. Of the five acuity variables, self-care ability has
+been the only one without a validated, specified measurement instrument in the California acute care
+regulatory context. Classification systems have operationalized it variously — through nursing subjective
+assessment, functional status scales of inconsistent reliability, or proxy measures derived from diagnosis
+— producing inconsistent, unreliable self-care acuity data that neither accurately represents patient
+nursing workload nor produces reliable staffing recommendations.
+
+This specification formally closes that gap. By establishing that Allen Functional Cognition — as
+measured by the Allen Cognitive Level Screen (ACLS) or Large Allen Cognitive Level Screen (LACLS) — is
+the construct operationalization of §70217 self-care ability, and by providing the full instrument
+specification, inter-rater reliability protocol, classification system integration guidance, CNO governance
+requirements, outcome bridge, and prespecified falsification criteria required for Phase II advancement
+within the MOHIM RDE, this document completes the operationalization work that §70217 has required
+and that the healthcare system has not previously provided in a unified, enforceable form.
+
+
+
+12.2 The Gap That Remains
+Phase II is definitional work — construct unification, instrument specification, protocol development. It
+is necessary but not sufficient to claim that Allen-integrated classification systems improve patient
+safety. Phase III advancement requires empirical demonstration of two distinct propositions:
+
+    12. That Allen Level assignment is reliable enough to serve as a classification instrument: Inter-
+        rater reliability at κ ≥ 0.70 across diverse California acute care sites, demonstrated by trained
+
+        OTR + RN rater pairs under blinded conditions.
+
+    13. That Allen Level adds independent predictive value for nursing workload: Allen Level as a
+        statistically significant independent predictor of actual nursing care minutes after controlling for
+
+        illness severity and technology demand in a time-study validation study.
+
+Until both propositions are empirically demonstrated, no claim of patient safety improvement from
+Allen integration may be made. The prohibited claim on the title page is not a rhetorical caution — it is a
+binding epistemic constraint enforced by the falsification criterion in Section 8.4.
+
+
+
+12.3 The Most Important Consequence for the MOHIM Ecosystem
+
+
+The Allen Cognitive Level, now formally operationalized as the §70217 self-care ability variable, becomes
+the functional cognition assessment bridge connecting three previously separate components of the
+MOHIM RDE ecosystem that have been using the same underlying construct in three different
+professional languages:
+
+
+
+ Ecosystem            Prior Language for Functional Cognition      Unified Language (Post This Specification)
+ Component
+
+ California Title     "Self-care ability" — regulatory nursing     Allen Cognitive Level (1–6);
+ 22 §70217            language, no instrument specified            ACLS/LACLS; classification field per
+ Patient-                                                          Section 7.1
+ Classification
+ System
+ MOHIM RDE            C-23 "Patient-Side Functional Cognition"     Allen Cognitive Level — same
+ Outcome Bridge       — construct defined but not                  instrument, same output, now linked
+ (MSM–OBT)            operationalized in classification context    to classification system and acuity
+                                                                   scoring
+ Ellison              T-5 (Self-Articulating) defined without a    Allen Level 5–6 established as the
+ Recognition Tier     functional prerequisite assessment —         functional capacity floor for T-5
+ System               any patient could theoretically be           recognition — tier assignment now
+ Ecosystem            Prior Language for Functional Cognition          Unified Language (Post This Specification)
+ Component
+
+                      assigned any tier without reference to           requires functional assessment as a
+                      cognitive capacity                               prerequisite
+
+
+These three components — the patient-classification system (Title 22), the outcome bridge modifier
+(RDE C-23), and the Ellison Recognition Tier floor (T-5 requires Allen 5–6 as a functional prerequisite) —
+previously referenced the same underlying construct in three different professional and regulatory
+languages, producing three parallel but disconnected operationalizations that could not speak to each
+other in the evidence base. A nurse documenting self-care ability in a §70217 classification form, a
+researcher measuring C-23 functional cognition in an RDE outcome study, and a quality analyst assessing
+Ellison tier distribution on a unit were all measuring the same thing in three different ways with no
+formal link between them.
+
+They now share one operationalization, one instrument, one evidence base, and one prespecified
+falsification criterion. That is the construct unification this document achieves. The empirical work to
+validate the unified operationalization begins in Phase III.
+
+
+
+
+   Final Epistemic Status Confirmation — Version 1.0
+
+   Document Version: 1.0 — August 27, 2026
+
+   Author: Rene Martinez Rivera
+
+   RDE Phase: Phase II — Operationalization and Measurement Specification — COMPLETE
+
+   Phase III Status: PENDING — inter-rater reliability pilot and time-study validation required
+
+   ✓ PERMITTED CLAIM (as of this version): "Allen Cognitive Level is the validated functional
+
+   operationalization of §70217 self-care ability."
+
+   ✗ PROHIBITED CLAIM (until Phase V is complete): "Allen integration has been demonstrated to
+
+   improve nurse-sensitive outcomes."
+  Next Version Trigger: Completion of Phase II Remaining Actions and Phase
+  III pilot results. Version 2.0 will update epistemic status and falsification
+  criterion outcomes.
+
+
+
+
+MOHIM–MIEHIP Research and Digital Ecosystem (RDE) | Gap-Closure Specification — Priority Gap #1 |
+                                    Version 1.0 | August 27, 2026
+    Allen Functional Cognition — California Title 22 §70217 Unified Operationalization Specification
+                                     Author: Rene Martinez Rivera
+

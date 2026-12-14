@@ -1,0 +1,4576 @@
+{
+  "version": "0.3.3",
+  "source_sha256": "2aeec7e4bb9024a3dfdd0fade5493f2fdfee8a74faad592f66e9e867c7dcb558",
+  "source_library_id": "libfile_cca662711bb081918ae38778b076d8a1",
+  "status": "PROVISIONAL",
+  "enums": {
+    "tri_status": [
+      "yes",
+      "no",
+      "unknown",
+      "not_applicable",
+      "declined"
+    ],
+    "basis_source": [
+      "self_report",
+      "clinician",
+      "record"
+    ],
+    "life_stage": [
+      "infant",
+      "child",
+      "adolescent",
+      "adult",
+      "older_adult",
+      "pregnancy",
+      "lactation"
+    ],
+    "reference_sex_category": [
+      "female",
+      "male",
+      "not_required",
+      "declined"
+    ],
+    "applicability": [
+      "required",
+      "excluded",
+      "any"
+    ],
+    "data_type": [
+      "foundation",
+      "sr_legacy",
+      "survey_fndds",
+      "branded",
+      "experimental",
+      "manual",
+      "other"
+    ],
+    "product_category": [
+      "food",
+      "beverage",
+      "supplement",
+      "mushroom_extract",
+      "herb",
+      "other"
+    ],
+    "preparation_state": [
+      "raw",
+      "cooked",
+      "dried",
+      "processed",
+      "unknown"
+    ],
+    "estimation_method": [
+      "weighed",
+      "household_measure",
+      "photo_estimate",
+      "recall",
+      "label_serving",
+      "other"
+    ],
+    "time_resolution_status": [
+      "resolved",
+      "ambiguous_unresolved",
+      "nonexistent_rejected",
+      "corrected"
+    ],
+    "completeness": [
+      "complete",
+      "partial",
+      "unknown"
+    ],
+    "contribution_status": [
+      "known",
+      "missing",
+      "incompatible",
+      "unavailable"
+    ],
+    "missing_reason": [
+      "nutrient_absent_in_source",
+      "source_version_missing",
+      "binding_missing",
+      "unit_incompatible",
+      "form_incompatible",
+      "gram_basis_missing",
+      "recipe_unresolved",
+      "retention_missing",
+      "date_ineligible",
+      "synthetic_in_production"
+    ],
+    "coverage_status": [
+      "complete",
+      "partial",
+      "unavailable"
+    ],
+    "aggregation_basis": [
+      "window_total",
+      "daily_mean"
+    ],
+    "window_kind": [
+      "local_calendar_day",
+      "rolling_24h",
+      "multi_day_calendar",
+      "custom"
+    ],
+    "window_inclusion_policy": [
+      "denominator_dates_only",
+      "all_observed_dates"
+    ],
+    "day_status": [
+      "complete",
+      "partial",
+      "unobserved",
+      "confirmed_zero_intake"
+    ],
+    "day_basis": [
+      "logger_declaration",
+      "clinician_observation",
+      "device_record"
+    ],
+    "incomplete_day_policy": [
+      "exclude",
+      "include_flagged"
+    ],
+    "retention_decision_kind": [
+      "factor",
+      "no_adjustment"
+    ],
+    "binding_reason": [
+      "initial",
+      "source_refresh",
+      "recipe_edit",
+      "rematch"
+    ],
+    "snapshot_reason": [
+      "initial",
+      "intake_correction",
+      "binding_change",
+      "timeline_change",
+      "day_assessment_change",
+      "rule_change",
+      "reference_change",
+      "approval_change"
+    ],
+    "reference_type": [
+      "RDA",
+      "AI",
+      "EAR",
+      "UL",
+      "DV",
+      "clinical_target"
+    ],
+    "selection_block_reason": [
+      "unresolved_status",
+      "basis_insufficient",
+      "concurrent_status_unspecified",
+      "no_applicable_reference",
+      "timeline_conflict",
+      "multi_stratum",
+      "basis_incompatible"
+    ],
+    "review_outcome": [
+      "reviewed",
+      "rejected"
+    ],
+    "translation_status": [
+      "draft",
+      "reviewed",
+      "rejected",
+      "stale"
+    ],
+    "translator_type": [
+      "person",
+      "automated"
+    ],
+    "ingredient_kind": [
+      "food_source",
+      "nested_recipe"
+    ],
+    "rule_family": [
+      "unit_conversion",
+      "retention",
+      "aggregation",
+      "day_assignment",
+      "reference_selection",
+      "timeline_selection",
+      "age_resolution"
+    ],
+    "run_mode": [
+      "production",
+      "validation"
+    ],
+    "evidence_family": [
+      "composition",
+      "dietary_observation",
+      "human_intervention",
+      "lab_animal_mechanism",
+      "traditional_practice",
+      "implementation_function"
+    ],
+    "disposition": [
+      "supported",
+      "unsupported",
+      "indeterminate"
+    ],
+    "validation_outcome": [
+      "pass",
+      "fail",
+      "error",
+      "not_run"
+    ]
+  },
+  "entities": [
+    {
+      "id": "E01",
+      "name": "Profile",
+      "fields": [
+        {
+          "name": "profile_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "Stable pseudonymous identity / Identidad seudónima"
+        },
+        {
+          "name": "pseudonymous_id",
+          "type": "text",
+          "nullable": false,
+          "key": "U",
+          "storage": "S*",
+          "definition": "Governance-issued pseudonym; no PHI / Seudónimo sin datos identificables"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        }
+      ],
+      "table": "profile",
+      "pk": "profile_id"
+    },
+    {
+      "id": "E02",
+      "name": "ProfileTimelineVersion",
+      "fields": [
+        {
+          "name": "timeline_version_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "Immutable complete set of segments asserted at one instant / Conjunto completo e inmutable"
+        },
+        {
+          "name": "profile_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→Profile",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "supersedes_nullable",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→ProfileTimelineVersion",
+          "storage": "S*",
+          "definition": "Same profile; one root; one successor / Misma cadena"
+        },
+        {
+          "name": "asserted_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "asserted_by",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "correction_reason",
+          "type": "text",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Required when supersedes set / Obligatorio si corrección"
+        },
+        {
+          "name": "is_superseded",
+          "type": "bool",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "Successor exists / Existe sucesora"
+        },
+        {
+          "name": "record_sha256",
+          "type": "sha256",
+          "nullable": false,
+          "key": "U(profile_id,record_sha256)",
+          "storage": "D",
+          "definition": "Over this row and its ordered segments / Sobre fila y segmentos"
+        }
+      ],
+      "table": "profile_timeline_version",
+      "pk": "timeline_version_id"
+    },
+    {
+      "id": "E03",
+      "name": "ProfileSegment",
+      "fields": [
+        {
+          "name": "segment_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "timeline_version_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E02; U(timeline_version_id,effective_from)",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "effective_from",
+          "type": "date",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Inclusive / Incluido"
+        },
+        {
+          "name": "effective_to",
+          "type": "date",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Exclusive; null = open; ≤ 1 open per version / Excluido; un abierto por versión"
+        },
+        {
+          "name": "age_reference",
+          "type": "decimal(5,2)",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Age in years at age_as_of / Edad en age_as_of"
+        },
+        {
+          "name": "age_as_of",
+          "type": "date",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Anchor date for age resolution (§5.2) / Fecha ancla"
+        },
+        {
+          "name": "reference_sex_category",
+          "type": "enum:reference_sex_category",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "life_stage",
+          "type": "enum:life_stage",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Must agree with statuses (R13) / Debe concordar"
+        },
+        {
+          "name": "pregnancy_status",
+          "type": "enum:tri_status",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Never inferred / Nunca inferido"
+        },
+        {
+          "name": "lactation_status",
+          "type": "enum:tri_status",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Never inferred / Nunca inferido"
+        },
+        {
+          "name": "gestational_week",
+          "type": "int",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Only when pregnancy = yes"
+        },
+        {
+          "name": "postpartum_month",
+          "type": "int",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Only when lactation = yes"
+        },
+        {
+          "name": "status_basis",
+          "type": "text",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Required when either status = not_applicable / Obligatorio si not_applicable"
+        },
+        {
+          "name": "basis_source",
+          "type": "enum:basis_source",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Required with status_basis; governs §5.1 / Rige la tabla de aplicabilidad"
+        },
+        {
+          "name": "reference_set_version_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E26",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "patient_goals",
+          "type": "json",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "language",
+          "type": "text (BCP 47)",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "status_unresolved",
+          "type": "bool",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "Either status ∈ {unknown, declined}"
+        }
+      ],
+      "table": "profile_segment",
+      "pk": "segment_id"
+    },
+    {
+      "id": "E04",
+      "name": "Hypothesis",
+      "fields": [
+        {
+          "name": "hypothesis_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "One MOHIM directional hypothesis / Hipótesis direccional"
+        },
+        {
+          "name": "statement",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "pathway_type",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "structural, relational, functional, agentic"
+        },
+        {
+          "name": "alternatives",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "boundaries",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "registered_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "supersedes_nullable",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→Hypothesis",
+          "storage": "S*",
+          "definition": "—"
+        }
+      ],
+      "table": "hypothesis",
+      "pk": "hypothesis_id"
+    },
+    {
+      "id": "E05",
+      "name": "Nutrient",
+      "fields": [
+        {
+          "name": "nutrient_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "Immutable semantic identity; any change is a new row / Identidad inmutable"
+        },
+        {
+          "name": "supersedes_nullable",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→Nutrient",
+          "storage": "S*",
+          "definition": "Prior semantics / Semántica anterior"
+        },
+        {
+          "name": "usda_nutrient_number",
+          "type": "text",
+          "nullable": true,
+          "key": "U",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "name_en",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "canonical_unit",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Unit of all comparisons / Unidad canónica"
+        },
+        {
+          "name": "nutrient_form",
+          "type": "text",
+          "nullable": false,
+          "key": "U(name_en,nutrient_form,supersedes_nullable)",
+          "storage": "S*",
+          "definition": "Mass or activity form / Forma"
+        },
+        {
+          "name": "equivalence_system",
+          "type": "text",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Named system for activity forms / Sistema de equivalencia"
+        },
+        {
+          "name": "record_sha256",
+          "type": "sha256",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        }
+      ],
+      "table": "nutrient",
+      "pk": "nutrient_id"
+    },
+    {
+      "id": "E06",
+      "name": "ConversionMapping",
+      "fields": [
+        {
+          "name": "mapping_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "supersedes_nullable",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→ConversionMapping",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "from_nutrient_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→Nutrient; U(from_nutrient_id,to_nutrient_id,supersedes_nullable)",
+          "storage": "S*",
+          "definition": "Source form / Forma origen"
+        },
+        {
+          "name": "to_nutrient_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→Nutrient",
+          "storage": "S*",
+          "definition": "Target form / Forma destino"
+        },
+        {
+          "name": "factor",
+          "type": "decimal(14,8)",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Multiply from-amount (in from canonical_unit) to get to-amount / Factor"
+        },
+        {
+          "name": "applicability_conditions",
+          "type": "json",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Machine-checkable preconditions (e.g. source form, population); empty = unconditional / Precondiciones"
+        },
+        {
+          "name": "is_bioactivity",
+          "type": "bool",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "True when the mapping is an equivalence, not a mass conversion; must be true to cross equivalence systems / Equivalencia, no masa"
+        },
+        {
+          "name": "source",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "license",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "reviewed_by",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "reviewed_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "record_sha256",
+          "type": "sha256",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        }
+      ],
+      "table": "conversion_mapping",
+      "pk": "mapping_id"
+    },
+    {
+      "id": "E07",
+      "name": "FoodSource",
+      "fields": [
+        {
+          "name": "food_source_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "product_category",
+          "type": "enum:product_category",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Never mixed / Nunca mezclada"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        }
+      ],
+      "table": "food_source",
+      "pk": "food_source_id"
+    },
+    {
+      "id": "E08",
+      "name": "FoodSourceVersion",
+      "fields": [
+        {
+          "name": "food_source_version_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "food_source_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E07",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "supersedes_nullable",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E08",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "payload_sha256",
+          "type": "sha256",
+          "nullable": false,
+          "key": "FK→E09; U(food_source_id,payload_sha256)",
+          "storage": "S*",
+          "definition": "Raw payload hash (domain: payload) / Hash de bytes crudos"
+        },
+        {
+          "name": "fdc_id",
+          "type": "int",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "name_original",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Verbatim / Textual"
+        },
+        {
+          "name": "data_type",
+          "type": "enum:data_type",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "preparation_state",
+          "type": "enum:preparation_state",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "preparation_detail",
+          "type": "text",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "brand",
+          "type": "text",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "species",
+          "type": "text",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "concentration",
+          "type": "text",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "basis_quantity",
+          "type": "decimal(10,3)",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "basis_unit",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "g required for gram-dependent conversion / g obligatorio"
+        },
+        {
+          "name": "retrieved_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "record_sha256",
+          "type": "sha256",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "Canonical record (domain: record) / Registro canónico"
+        }
+      ],
+      "table": "food_source_version",
+      "pk": "food_source_version_id"
+    },
+    {
+      "id": "E09",
+      "name": "SourcePayload",
+      "fields": [
+        {
+          "name": "payload_sha256",
+          "type": "sha256",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "Content address of raw bytes / Dirección por contenido"
+        },
+        {
+          "name": "media_type",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "byte_length",
+          "type": "int",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "storage_uri",
+          "type": "url",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Authoritative copy inside the governed boundary; retrievable / Copia autoritativa"
+        },
+        {
+          "name": "provenance_url",
+          "type": "url",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "External origin; never used for retrieval / Solo procedencia"
+        },
+        {
+          "name": "retrieved_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        }
+      ],
+      "table": "source_payload",
+      "pk": "payload_sha256"
+    },
+    {
+      "id": "E10",
+      "name": "NutrientSource",
+      "fields": [
+        {
+          "name": "nutrient_source_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "food_source_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E07; U(food_source_id,nutrient_id)",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "nutrient_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E05",
+          "storage": "S*",
+          "definition": "—"
+        }
+      ],
+      "table": "nutrient_source",
+      "pk": "nutrient_source_id"
+    },
+    {
+      "id": "E11",
+      "name": "NutrientSourceVersion",
+      "fields": [
+        {
+          "name": "nutrient_source_version_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "nutrient_source_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E10",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "food_source_version_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E08; U(nutrient_source_id,food_source_version_id)",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "supersedes_nullable",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E11",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "amount",
+          "type": "decimal(14,6)",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Null = not reported / Nulo = no informado"
+        },
+        {
+          "name": "unit",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "As reported / Informada"
+        },
+        {
+          "name": "nutrient_form",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "As reported; mapped via E06 or incompatible / Informada"
+        },
+        {
+          "name": "derivation",
+          "type": "text",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "uncertainty",
+          "type": "json",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "is_verified_zero",
+          "type": "bool",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "True only when source explicitly reports 0 / Solo si la fuente informa 0"
+        },
+        {
+          "name": "record_sha256",
+          "type": "sha256",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        }
+      ],
+      "table": "nutrient_source_version",
+      "pk": "nutrient_source_version_id"
+    },
+    {
+      "id": "E12",
+      "name": "Recipe",
+      "fields": [
+        {
+          "name": "recipe_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "profile_id",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E01",
+          "storage": "S*",
+          "definition": "Null = shared / Nulo = compartida"
+        }
+      ],
+      "table": "recipe",
+      "pk": "recipe_id"
+    },
+    {
+      "id": "E13",
+      "name": "RecipeVersion",
+      "fields": [
+        {
+          "name": "recipe_version_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "recipe_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E12",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "supersedes_nullable",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E13",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "name_original",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "finished_edible_yield_g",
+          "type": "decimal(10,2)",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Per batch; > 0 / Por lote"
+        },
+        {
+          "name": "yield_method",
+          "type": "enum:estimation_method",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "nesting_depth",
+          "type": "int",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "≤ 8"
+        },
+        {
+          "name": "sealed",
+          "type": "bool",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "Referenced by any binding, directly or transitively / Citada"
+        },
+        {
+          "name": "record_sha256",
+          "type": "sha256",
+          "nullable": false,
+          "key": "U(recipe_id,record_sha256)",
+          "storage": "D",
+          "definition": "Over row, ingredients, decisions / Fila e hijos"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        }
+      ],
+      "table": "recipe_version",
+      "pk": "recipe_version_id"
+    },
+    {
+      "id": "E14",
+      "name": "RecipeIngredient",
+      "fields": [
+        {
+          "name": "recipe_ingredient_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "recipe_version_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E13; U(recipe_version_id,ordinal)",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "ordinal",
+          "type": "int",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "ingredient_kind",
+          "type": "enum:ingredient_kind",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "XOR selector"
+        },
+        {
+          "name": "food_source_version_id",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E08",
+          "storage": "S*",
+          "definition": "Iff food_source"
+        },
+        {
+          "name": "nested_recipe_version_id",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E13",
+          "storage": "S*",
+          "definition": "Iff nested_recipe; acyclic"
+        },
+        {
+          "name": "input_grams",
+          "type": "decimal(10,2)",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Per batch, edible / Por lote"
+        },
+        {
+          "name": "input_state",
+          "type": "enum:preparation_state",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        }
+      ],
+      "table": "recipe_ingredient",
+      "pk": "recipe_ingredient_id"
+    },
+    {
+      "id": "E15",
+      "name": "RetentionDecision",
+      "fields": [
+        {
+          "name": "retention_decision_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "recipe_ingredient_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E14; U(recipe_ingredient_id,nutrient_id)",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "nutrient_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E05",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "decision_kind",
+          "type": "enum:retention_decision_kind",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "factor: sourced measured/estimated retention, 0–1 inclusive (1.0000 = measured full retention); no_adjustment: documented decision to apply none / Factor (incluye 1.0000 medido) o sin ajuste"
+        },
+        {
+          "name": "factor",
+          "type": "decimal(6,4)",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Required iff factor; 0 ≤ f ≤ 1"
+        },
+        {
+          "name": "reason",
+          "type": "text",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Required iff no_adjustment"
+        },
+        {
+          "name": "source",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "license",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "reuse_rights_verified_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Null ⇒ unusable in production (R41)"
+        },
+        {
+          "name": "synthetic",
+          "type": "bool",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "True ⇒ never usable in production (R42) / Nunca en producción"
+        },
+        {
+          "name": "assumption_note",
+          "type": "text",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        }
+      ],
+      "table": "retention_decision",
+      "pk": "retention_decision_id"
+    },
+    {
+      "id": "E16",
+      "name": "Intake",
+      "fields": [
+        {
+          "name": "intake_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "profile_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E01",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        }
+      ],
+      "table": "intake",
+      "pk": "intake_id"
+    },
+    {
+      "id": "E17",
+      "name": "IntakeVersion",
+      "fields": [
+        {
+          "name": "intake_version_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "intake_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E16",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "supersedes_nullable",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E17",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "observed_at_utc",
+          "type": "timestamptz",
+          "nullable": true,
+          "key": "—",
+          "storage": "D",
+          "definition": "Null until resolved/corrected"
+        },
+        {
+          "name": "original_local_datetime",
+          "type": "timestamp_local",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "original_utc_offset",
+          "type": "interval",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Required on an ambiguous hour / Obligatorio en hora ambigua"
+        },
+        {
+          "name": "original_timezone",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "IANA"
+        },
+        {
+          "name": "time_resolution_status",
+          "type": "enum:time_resolution_status",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        },
+        {
+          "name": "entered_food_source_version_id",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E08",
+          "storage": "S*",
+          "definition": "As matched at entry; calculation uses E18 / Al ingresar"
+        },
+        {
+          "name": "entered_recipe_version_id",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E13",
+          "storage": "S*",
+          "definition": "XOR with food"
+        },
+        {
+          "name": "grams_consumed",
+          "type": "decimal(10,2)",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Edible grams / Gramos comestibles"
+        },
+        {
+          "name": "batch_multiplier",
+          "type": "decimal(6,3)",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Batches prepared; default 1; stock-fraction check only (R39) / Solo existencias"
+        },
+        {
+          "name": "estimation_method",
+          "type": "enum:estimation_method",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "product_category",
+          "type": "enum:product_category",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        },
+        {
+          "name": "completeness",
+          "type": "enum:completeness",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "correction_reason",
+          "type": "text",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Required when supersedes set"
+        },
+        {
+          "name": "record_sha256",
+          "type": "sha256",
+          "nullable": false,
+          "key": "U(intake_id,record_sha256)",
+          "storage": "D",
+          "definition": "—"
+        }
+      ],
+      "table": "intake_version",
+      "pk": "intake_version_id"
+    },
+    {
+      "id": "E18",
+      "name": "IntakeBinding",
+      "fields": [
+        {
+          "name": "binding_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "intake_version_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E17",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "supersedes_nullable",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E18",
+          "storage": "S*",
+          "definition": "Same intake_version_id"
+        },
+        {
+          "name": "food_source_version_id",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E08",
+          "storage": "S*",
+          "definition": "XOR"
+        },
+        {
+          "name": "recipe_version_id",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E13",
+          "storage": "S*",
+          "definition": "XOR"
+        },
+        {
+          "name": "binding_reason",
+          "type": "enum:binding_reason",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "bound_by",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "bound_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "record_sha256",
+          "type": "sha256",
+          "nullable": false,
+          "key": "U(intake_version_id,record_sha256)",
+          "storage": "D",
+          "definition": "—"
+        }
+      ],
+      "table": "intake_binding",
+      "pk": "binding_id"
+    },
+    {
+      "id": "E19",
+      "name": "CalculationRuleVersion",
+      "fields": [
+        {
+          "name": "rule_version_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "rule_family",
+          "type": "enum:rule_family",
+          "nullable": false,
+          "key": "U(rule_family,version_label)",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "version_label",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Semantic version"
+        },
+        {
+          "name": "supersedes_nullable",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E19",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "specification",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Human-readable rule / Texto de la regla"
+        },
+        {
+          "name": "implementation_uri",
+          "type": "url",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Executable retained inside the governed boundary / Ejecutable retenido"
+        },
+        {
+          "name": "executable_sha256",
+          "type": "sha256",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Hash of the executable bytes (domain: executable) / Hash del ejecutable"
+        },
+        {
+          "name": "reviewed_by",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "reviewed_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "record_sha256",
+          "type": "sha256",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        }
+      ],
+      "table": "calculation_rule_version",
+      "pk": "rule_version_id"
+    },
+    {
+      "id": "E20",
+      "name": "DayAssessment",
+      "fields": [
+        {
+          "name": "day_assessment_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "profile_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E01",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "local_date",
+          "type": "date",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "logging_timezone",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "IANA; defines the assessed interval; part of chain identity / Define el intervalo"
+        },
+        {
+          "name": "status",
+          "type": "enum:day_status",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "confirmed_zero_intake = declarant confirms nothing consumed on that interval (§5.3) / Cero confirmado"
+        },
+        {
+          "name": "declarant",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "declarant_role",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "logger, clinician, device"
+        },
+        {
+          "name": "assessed_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "basis",
+          "type": "enum:day_basis",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "note",
+          "type": "text",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "supersedes_nullable",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E20",
+          "storage": "S*",
+          "definition": "Same (profile_id, local_date, logging_timezone)"
+        }
+      ],
+      "table": "day_assessment",
+      "pk": "day_assessment_id"
+    },
+    {
+      "id": "E21",
+      "name": "ObservationWindow",
+      "fields": [
+        {
+          "name": "window_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "profile_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E01",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "window_kind",
+          "type": "enum:window_kind",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "analysis_timezone",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "IANA; never changed by travel / Nunca cambia por viaje"
+        },
+        {
+          "name": "start_local",
+          "type": "timestamp_local",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Inclusive"
+        },
+        {
+          "name": "end_local",
+          "type": "timestamp_local",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Exclusive"
+        },
+        {
+          "name": "start_utc",
+          "type": "timestamptz",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "Under manifest tzdata_version"
+        },
+        {
+          "name": "end_utc",
+          "type": "timestamptz",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        },
+        {
+          "name": "duration_hours",
+          "type": "decimal(8,4)",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "23/24/25 for one local day"
+        },
+        {
+          "name": "expected_dates",
+          "type": "array<date>",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        },
+        {
+          "name": "incomplete_day_policy",
+          "type": "enum:incomplete_day_policy",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "window_inclusion_policy",
+          "type": "enum:window_inclusion_policy",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Governs in_window_total (R42) / Rige el total de ventana"
+        },
+        {
+          "name": "day_assignment_rule_version_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E19",
+          "storage": "S*",
+          "definition": "—"
+        }
+      ],
+      "table": "observation_window",
+      "pk": "window_id"
+    },
+    {
+      "id": "E22",
+      "name": "WindowSnapshot",
+      "fields": [
+        {
+          "name": "snapshot_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "window_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E21",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "supersedes_nullable",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E22",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "manifest_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E25",
+          "storage": "S*",
+          "definition": "Shared; not unique / Compartible"
+        },
+        {
+          "name": "frozen_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "snapshot_reason",
+          "type": "enum:snapshot_reason",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "member_count",
+          "type": "int",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        },
+        {
+          "name": "observed_date_count",
+          "type": "int",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "Distinct assigned dates with ≥ 1 member"
+        },
+        {
+          "name": "complete_date_count",
+          "type": "int",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        },
+        {
+          "name": "partial_date_count",
+          "type": "int",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        },
+        {
+          "name": "confirmed_zero_date_count",
+          "type": "int",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        },
+        {
+          "name": "unobserved_date_count",
+          "type": "int",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        },
+        {
+          "name": "denominator_dates",
+          "type": "array<date>",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "complete ∪ confirmed_zero ∪ (partial iff include_flagged); never unobserved"
+        },
+        {
+          "name": "stratum_count",
+          "type": "int",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "Distinct (segment, age stratum) across eligible members (§5.4) / Estratos"
+        },
+        {
+          "name": "record_sha256",
+          "type": "sha256",
+          "nullable": false,
+          "key": "U(window_id,record_sha256)",
+          "storage": "D",
+          "definition": "Over members, days, manifest_id"
+        }
+      ],
+      "table": "window_snapshot",
+      "pk": "snapshot_id"
+    },
+    {
+      "id": "E23",
+      "name": "WindowSnapshotMember",
+      "fields": [
+        {
+          "name": "member_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "Addressable key / Clave direccionable"
+        },
+        {
+          "name": "snapshot_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E22; U(snapshot_id,intake_version_id)",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "intake_version_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E17",
+          "storage": "S*",
+          "definition": "One version per intake_id per snapshot"
+        },
+        {
+          "name": "binding_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E18",
+          "storage": "S*",
+          "definition": "Current at frozen_at"
+        },
+        {
+          "name": "profile_segment_id",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E03",
+          "storage": "D",
+          "definition": "Pinned timeline’s segment containing assigned_local_date; null ⇒ timeline_conflict"
+        },
+        {
+          "name": "resolved_age",
+          "type": "decimal(6,3)",
+          "nullable": true,
+          "key": "—",
+          "storage": "D",
+          "definition": "Age on assigned_local_date per §5.2"
+        },
+        {
+          "name": "assigned_local_date",
+          "type": "date",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        },
+        {
+          "name": "in_daily_mean",
+          "type": "bool",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "assigned_local_date ∈ denominator_dates"
+        },
+        {
+          "name": "in_window_total",
+          "type": "bool",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "Per window_inclusion_policy"
+        }
+      ],
+      "table": "window_snapshot_member",
+      "pk": "member_id"
+    },
+    {
+      "id": "E24",
+      "name": "WindowSnapshotDay",
+      "fields": [
+        {
+          "name": "snapshot_day_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "snapshot_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E22; U(snapshot_id,local_date)",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "local_date",
+          "type": "date",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "In analysis_timezone"
+        },
+        {
+          "name": "day_start_utc",
+          "type": "timestamptz",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        },
+        {
+          "name": "day_end_utc",
+          "type": "timestamptz",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "Exclusive"
+        },
+        {
+          "name": "day_assessment_id",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E20",
+          "storage": "S*",
+          "definition": "Pinned only when interval_match"
+        },
+        {
+          "name": "interval_match",
+          "type": "bool",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "Assessment interval under logging_timezone equals [day_start_utc, day_end_utc)"
+        },
+        {
+          "name": "status",
+          "type": "enum:day_status",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "Assessment status when matched, else unobserved"
+        },
+        {
+          "name": "in_denominator",
+          "type": "bool",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        }
+      ],
+      "table": "window_snapshot_day",
+      "pk": "snapshot_day_id"
+    },
+    {
+      "id": "E25",
+      "name": "VersionManifest",
+      "fields": [
+        {
+          "name": "manifest_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "timeline_as_of",
+          "type": "timestamptz",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "tzdata_version",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "IANA release"
+        },
+        {
+          "name": "run_mode",
+          "type": "enum:run_mode",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "production or validation (R41, R42)"
+        },
+        {
+          "name": "profile_timeline_version_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E02",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "binding_ids",
+          "type": "array<uuid>",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Ordered by member"
+        },
+        {
+          "name": "food_source_version_ids",
+          "type": "array<uuid>",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "Transitive closure"
+        },
+        {
+          "name": "nutrient_source_version_ids",
+          "type": "array<uuid>",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        },
+        {
+          "name": "recipe_version_ids",
+          "type": "array<uuid>",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        },
+        {
+          "name": "retention_decision_ids",
+          "type": "array<uuid>",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        },
+        {
+          "name": "conversion_mapping_ids",
+          "type": "array<uuid>",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "Mappings reachable for nutrients in scope"
+        },
+        {
+          "name": "day_assessments",
+          "type": "json",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Ordered [{date, day_assessment_id or null}]"
+        },
+        {
+          "name": "reference_set_version_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E26",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "rule_version_ids",
+          "type": "array<uuid>",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Exactly one per rule_family (seven)"
+        },
+        {
+          "name": "assessment_method_approval_id",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E30",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "stratified_rule_version_id",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E19",
+          "storage": "S*",
+          "definition": "Declared stratified calculation for multi-stratum windows (§5.4); null ⇒ blocked"
+        },
+        {
+          "name": "record_sha256",
+          "type": "sha256",
+          "nullable": false,
+          "key": "U",
+          "storage": "D",
+          "definition": "Canonical record; equal hash ⇒ same row reused"
+        }
+      ],
+      "table": "version_manifest",
+      "pk": "manifest_id"
+    },
+    {
+      "id": "E26",
+      "name": "ReferenceSetVersion",
+      "fields": [
+        {
+          "name": "reference_set_version_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "reference_set_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Series identity"
+        },
+        {
+          "name": "supersedes_nullable",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E26",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "key": "U(reference_set_id,publication_version)",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "publisher",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "publication_version",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "source_url",
+          "type": "url",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "is_clinical_set",
+          "type": "bool",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Only clinical_target rows, and vice versa"
+        },
+        {
+          "name": "reviewer",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "reviewed_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "record_sha256",
+          "type": "sha256",
+          "nullable": false,
+          "key": "U",
+          "storage": "D",
+          "definition": "Over all child Reference rows"
+        }
+      ],
+      "table": "reference_set_version",
+      "pk": "reference_set_version_id"
+    },
+    {
+      "id": "E27",
+      "name": "Reference",
+      "fields": [
+        {
+          "name": "reference_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "reference_set_version_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E26",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "nutrient_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E05",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "reference_type",
+          "type": "enum:reference_type",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "value",
+          "type": "decimal(14,6)",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "unit",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Convertible to canonical_unit"
+        },
+        {
+          "name": "life_stage",
+          "type": "enum:life_stage",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "reference_sex_category",
+          "type": "enum:reference_sex_category",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "age_min",
+          "type": "decimal(5,2)",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Inclusive, years"
+        },
+        {
+          "name": "age_max",
+          "type": "decimal(5,2)",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Exclusive, years"
+        },
+        {
+          "name": "pregnancy_applicability",
+          "type": "enum:applicability",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "§5.1"
+        },
+        {
+          "name": "lactation_applicability",
+          "type": "enum:applicability",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "§5.1"
+        },
+        {
+          "name": "applicable_sources",
+          "type": "text",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "UL scope"
+        },
+        {
+          "name": "applicable_forms",
+          "type": "text",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "clinical_indication",
+          "type": "text",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Iff clinical_target"
+        },
+        {
+          "name": "clinical_reviewer",
+          "type": "text",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Iff clinical_target"
+        },
+        {
+          "name": "clinical_profile_id",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E01",
+          "storage": "S*",
+          "definition": "Iff clinical_target"
+        },
+        {
+          "name": "effective_from",
+          "type": "date",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "effective_to",
+          "type": "date",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "record_sha256",
+          "type": "sha256",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        }
+      ],
+      "table": "reference",
+      "pk": "reference_id"
+    },
+    {
+      "id": "E28",
+      "name": "AssessmentMethod",
+      "fields": [
+        {
+          "name": "assessment_method_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "Stable identity / Identidad"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "key": "U",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "current_approval_outcome",
+          "type": "enum:review_outcome",
+          "nullable": true,
+          "key": "—",
+          "storage": "D",
+          "definition": "From latest E30 on the latest E29"
+        }
+      ],
+      "table": "assessment_method",
+      "pk": "assessment_method_id"
+    },
+    {
+      "id": "E29",
+      "name": "AssessmentMethodVersion",
+      "fields": [
+        {
+          "name": "method_version_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "assessment_method_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E28",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "supersedes_nullable",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E29",
+          "storage": "S*",
+          "definition": "A change is a new version / Cambio = versión nueva"
+        },
+        {
+          "name": "version_label",
+          "type": "text",
+          "nullable": false,
+          "key": "U(assessment_method_id,version_label)",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "population_scope",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "individual or group"
+        },
+        {
+          "name": "nutrient_scope",
+          "type": "array<uuid>",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "source",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "usual_intake_method",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "min_observed_days",
+          "type": "int",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "within_person_variability_method",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "requirement_uncertainty_method",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "assumptions",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "applicability_checks",
+          "type": "json",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "uncertainty_output",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "record_sha256",
+          "type": "sha256",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "Specification fields only; no review state / Solo especificación"
+        }
+      ],
+      "table": "assessment_method_version",
+      "pk": "method_version_id"
+    },
+    {
+      "id": "E30",
+      "name": "AssessmentMethodApproval",
+      "fields": [
+        {
+          "name": "approval_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "method_version_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E29",
+          "storage": "S*",
+          "definition": "Approves one immutable version"
+        },
+        {
+          "name": "outcome",
+          "type": "enum:review_outcome",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "reviewer",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "reviewed_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "supersedes_nullable",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E30",
+          "storage": "S*",
+          "definition": "Same method_version_id"
+        }
+      ],
+      "table": "assessment_method_approval",
+      "pk": "approval_id"
+    },
+    {
+      "id": "E31",
+      "name": "Comparison",
+      "fields": [
+        {
+          "name": "comparison_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "snapshot_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E22; U(snapshot_id,nutrient_id,aggregation_basis,reference_id)",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "nutrient_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E05",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "aggregation_basis",
+          "type": "enum:aggregation_basis",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "eligible_member_ids",
+          "type": "array<uuid>",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "E23.member_id with in_daily_mean (daily_mean) or in_window_total (window_total); each must belong to snapshot_id"
+        },
+        {
+          "name": "selected_profile_segment_id",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E03",
+          "storage": "D",
+          "definition": "Null when multi_stratum or timeline_conflict"
+        },
+        {
+          "name": "selected_age_stratum",
+          "type": "json",
+          "nullable": true,
+          "key": "—",
+          "storage": "D",
+          "definition": "{age_min, age_max} of the matched reference; null when blocked"
+        },
+        {
+          "name": "expected_contribution_count",
+          "type": "int",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "Leaves across eligible members"
+        },
+        {
+          "name": "known_contribution_count",
+          "type": "int",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        },
+        {
+          "name": "known_total",
+          "type": "decimal(14,6)",
+          "nullable": true,
+          "key": "—",
+          "storage": "D",
+          "definition": "Σ known amounts; 0 when all eligible dates are confirmed_zero and no contributions exist (§5.3); null when no known value and no confirmed-zero basis"
+        },
+        {
+          "name": "denominator_date_count",
+          "type": "int",
+          "nullable": true,
+          "key": "—",
+          "storage": "D",
+          "definition": "daily_mean only"
+        },
+        {
+          "name": "daily_mean",
+          "type": "decimal(14,6)",
+          "nullable": true,
+          "key": "—",
+          "storage": "D",
+          "definition": "known_total ÷ denominator_date_count; null on 0"
+        },
+        {
+          "name": "coverage_status",
+          "type": "enum:coverage_status",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "§5.3 definition"
+        },
+        {
+          "name": "missing_item_count",
+          "type": "int",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        },
+        {
+          "name": "missing_contribution_ids",
+          "type": "array<uuid>",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        },
+        {
+          "name": "reference_id",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E27",
+          "storage": "D",
+          "definition": "Null when blocked"
+        },
+        {
+          "name": "selection_block_reason",
+          "type": "enum:selection_block_reason",
+          "nullable": true,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        },
+        {
+          "name": "reference_percent",
+          "type": "decimal(8,3)",
+          "nullable": true,
+          "key": "—",
+          "storage": "D",
+          "definition": "Only when coverage complete, reference set, basis compatible"
+        },
+        {
+          "name": "partial_subtotal_ratio",
+          "type": "decimal(8,3)",
+          "nullable": true,
+          "key": "—",
+          "storage": "D",
+          "definition": "Never implies adequacy or absence of excess"
+        },
+        {
+          "name": "adequacy_inference",
+          "type": "json",
+          "nullable": true,
+          "key": "—",
+          "storage": "D",
+          "definition": "Null unless manifest approval outcome = reviewed and method applicable"
+        },
+        {
+          "name": "calculation_artifact_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E34",
+          "storage": "D",
+          "definition": "—"
+        },
+        {
+          "name": "interpretation",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "Canonical token"
+        }
+      ],
+      "table": "comparison",
+      "pk": "comparison_id"
+    },
+    {
+      "id": "E32",
+      "name": "ComparisonContribution",
+      "fields": [
+        {
+          "name": "contribution_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "comparison_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E31",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "member_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E23",
+          "storage": "D",
+          "definition": "Must be in eligible_member_ids"
+        },
+        {
+          "name": "binding_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E18",
+          "storage": "D",
+          "definition": "= member’s binding"
+        },
+        {
+          "name": "ingredient_path",
+          "type": "array<uuid>",
+          "nullable": false,
+          "key": "U(comparison_id,member_id,ingredient_path)",
+          "storage": "D",
+          "definition": "E14 ids from binding root; empty for simple food"
+        },
+        {
+          "name": "food_source_version_id",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E08",
+          "storage": "D",
+          "definition": "Leaf"
+        },
+        {
+          "name": "nutrient_source_version_id",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E11",
+          "storage": "D",
+          "definition": "—"
+        },
+        {
+          "name": "conversion_mapping_id",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E06",
+          "storage": "D",
+          "definition": "When a form mapping was applied"
+        },
+        {
+          "name": "leaf_grams",
+          "type": "decimal(10,3)",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "After per-batch share scaling (R39)"
+        },
+        {
+          "name": "retention_steps_applied",
+          "type": "int",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        },
+        {
+          "name": "cumulative_retention",
+          "type": "decimal(8,6)",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "Π factor_applied"
+        },
+        {
+          "name": "amount",
+          "type": "decimal(14,6)",
+          "nullable": true,
+          "key": "—",
+          "storage": "D",
+          "definition": "Canonical unit"
+        },
+        {
+          "name": "status",
+          "type": "enum:contribution_status",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        },
+        {
+          "name": "missing_reason",
+          "type": "enum:missing_reason",
+          "nullable": true,
+          "key": "—",
+          "storage": "D",
+          "definition": "Iff status ≠ known"
+        },
+        {
+          "name": "conversion_rule_version_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E19",
+          "storage": "D",
+          "definition": "—"
+        },
+        {
+          "name": "retention_rule_version_id",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E19",
+          "storage": "D",
+          "definition": "—"
+        }
+      ],
+      "table": "comparison_contribution",
+      "pk": "contribution_id"
+    },
+    {
+      "id": "E33",
+      "name": "ContributionRetentionStep",
+      "fields": [
+        {
+          "name": "step_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "contribution_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E32; U(contribution_id,step_ordinal)",
+          "storage": "D",
+          "definition": "—"
+        },
+        {
+          "name": "step_ordinal",
+          "type": "int",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "1 = outermost"
+        },
+        {
+          "name": "recipe_version_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E13",
+          "storage": "D",
+          "definition": "—"
+        },
+        {
+          "name": "recipe_ingredient_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E14",
+          "storage": "D",
+          "definition": "—"
+        },
+        {
+          "name": "retention_decision_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E15",
+          "storage": "D",
+          "definition": "Never null"
+        },
+        {
+          "name": "concentration_share",
+          "type": "decimal(10,6)",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "w_k ÷ Y_k per batch"
+        },
+        {
+          "name": "leaf_grams_through",
+          "type": "decimal(10,3)",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        },
+        {
+          "name": "amount_before",
+          "type": "decimal(14,6)",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "Canonical unit"
+        },
+        {
+          "name": "factor_applied",
+          "type": "decimal(6,4)",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "Decision factor, or 1 for no_adjustment"
+        },
+        {
+          "name": "amount_after",
+          "type": "decimal(14,6)",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        }
+      ],
+      "table": "contribution_retention_step",
+      "pk": "step_id"
+    },
+    {
+      "id": "E34",
+      "name": "CalculationArtifact",
+      "fields": [
+        {
+          "name": "calculation_artifact_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "comparison_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E31; U",
+          "storage": "D",
+          "definition": "—"
+        },
+        {
+          "name": "manifest_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E25",
+          "storage": "D",
+          "definition": "—"
+        },
+        {
+          "name": "serialized_tree",
+          "type": "json",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        },
+        {
+          "name": "artifact_sha256",
+          "type": "sha256",
+          "nullable": false,
+          "key": "U",
+          "storage": "D",
+          "definition": "Domain: artifact"
+        },
+        {
+          "name": "executable_sha256",
+          "type": "sha256",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "Engine that produced it"
+        },
+        {
+          "name": "produced_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        }
+      ],
+      "table": "calculation_artifact",
+      "pk": "calculation_artifact_id"
+    },
+    {
+      "id": "E35",
+      "name": "Translation",
+      "fields": [
+        {
+          "name": "translation_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "entity_name",
+          "type": "text",
+          "nullable": false,
+          "key": "U(entity_name,entity_id,field_key,target_language,source_string_sha256,translated_at)",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "entity_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "field_key",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Text columns only"
+        },
+        {
+          "name": "source_language",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "target_language",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "source_string",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "source_string_sha256",
+          "type": "sha256",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "Domain: string"
+        },
+        {
+          "name": "translated_string",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "translator_type",
+          "type": "enum:translator_type",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "translator_id",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "tool_model_version",
+          "type": "text",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Iff automated"
+        },
+        {
+          "name": "translated_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "status",
+          "type": "enum:translation_status",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "stale when live source hash differs"
+        },
+        {
+          "name": "reviewer_id",
+          "type": "text",
+          "nullable": true,
+          "key": "—",
+          "storage": "S",
+          "definition": "—"
+        },
+        {
+          "name": "reviewed_at",
+          "type": "timestamptz",
+          "nullable": true,
+          "key": "—",
+          "storage": "S",
+          "definition": "—"
+        },
+        {
+          "name": "supersedes_nullable",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E35",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "safety_relevant",
+          "type": "bool",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "record_sha256",
+          "type": "sha256",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        }
+      ],
+      "table": "translation",
+      "pk": "translation_id"
+    },
+    {
+      "id": "E36",
+      "name": "Intervention",
+      "fields": [
+        {
+          "name": "intervention_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "hypothesis_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E04",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "supersedes_nullable",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E36",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "components",
+          "type": "json",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "[{binding_id or recipe_version_id or food_source_version_id, grams, frequency}]"
+        },
+        {
+          "name": "dose",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "duration_days",
+          "type": "int",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "adherence_definition",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "co_interventions",
+          "type": "json",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "authorization_ref",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "record_sha256",
+          "type": "sha256",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        }
+      ],
+      "table": "intervention",
+      "pk": "intervention_id"
+    },
+    {
+      "id": "E37",
+      "name": "Outcome",
+      "fields": [
+        {
+          "name": "endpoint_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "hypothesis_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E04",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "definition",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "unit",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "denominator",
+          "type": "int",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "timepoint",
+          "type": "date",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "procedure",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "assessor",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "missingness",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "baseline_link",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E37",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "value",
+          "type": "decimal(14,6)",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Null = unmeasured"
+        }
+      ],
+      "table": "outcome",
+      "pk": "endpoint_id"
+    },
+    {
+      "id": "E38",
+      "name": "Evidence",
+      "fields": [
+        {
+          "name": "record_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "hypothesis_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E04",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "supersedes_nullable",
+          "type": "uuid",
+          "nullable": true,
+          "key": "FK→E38",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "date_logged",
+          "type": "date",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "evidence_family",
+          "type": "enum:evidence_family",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "claim",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "source",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "population",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "design",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "counterevidence",
+          "type": "text",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "limitations",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "competing_explanations",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "falsification_threshold",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "disposition",
+          "type": "enum:disposition",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "next_test",
+          "type": "text",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "record_sha256",
+          "type": "sha256",
+          "nullable": false,
+          "key": "—",
+          "storage": "D",
+          "definition": "—"
+        }
+      ],
+      "table": "evidence",
+      "pk": "record_id"
+    },
+    {
+      "id": "E39",
+      "name": "Amendment",
+      "fields": [
+        {
+          "name": "event_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "actor",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "timestamp",
+          "type": "timestamptz",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "reason",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "entity_name",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "previous_record_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "replacement_record_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "U",
+          "storage": "S*",
+          "definition": "—"
+        }
+      ],
+      "table": "amendment",
+      "pk": "event_id"
+    },
+    {
+      "id": "E40",
+      "name": "ValidationRun",
+      "fields": [
+        {
+          "name": "run_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "spec_version",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "e.g. 0.3.3"
+        },
+        {
+          "name": "schema_sha256",
+          "type": "sha256",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Domain: executable (schema DDL bytes)"
+        },
+        {
+          "name": "executable_sha256",
+          "type": "sha256",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "Engine"
+        },
+        {
+          "name": "tzdata_version",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "run_at",
+          "type": "timestamptz",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "runner",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        }
+      ],
+      "table": "validation_run",
+      "pk": "run_id"
+    },
+    {
+      "id": "E41",
+      "name": "ValidationResult",
+      "fields": [
+        {
+          "name": "result_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "PK",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "run_id",
+          "type": "uuid",
+          "nullable": false,
+          "key": "FK→E40; U(run_id,fixture_id)",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "fixture_id",
+          "type": "text",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "rule_ids",
+          "type": "array<text>",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "outcome",
+          "type": "enum:validation_outcome",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "expected",
+          "type": "json",
+          "nullable": false,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "observed",
+          "type": "json",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        },
+        {
+          "name": "detail",
+          "type": "text",
+          "nullable": true,
+          "key": "—",
+          "storage": "S*",
+          "definition": "—"
+        }
+      ],
+      "table": "validation_result",
+      "pk": "result_id"
+    }
+  ],
+  "rules": [
+    {
+      "id": "R01",
+      "check": "Calculations (E23, E25, E31–E34) reference version rows or write-once children only; an FK to an identity row is refused",
+      "when": "insert",
+      "fixtures": "V01"
+    },
+    {
+      "id": "R02",
+      "check": "A version whose record_sha256 equals its predecessor’s is refused",
+      "when": "insert",
+      "fixtures": "V02"
+    },
+    {
+      "id": "R03",
+      "check": "A superseding insert without an E39 Amendment in the same transaction is refused",
+      "when": "insert",
+      "fixtures": "V03"
+    },
+    {
+      "id": "R04",
+      "check": "Version-chain integrity: same entity, one root, one successor, no cycles; superseded state derived from successor",
+      "when": "insert",
+      "fixtures": "V04, P07"
+    },
+    {
+      "id": "R05",
+      "check": "Transitive sealing (§2.4.4): child insert/update/delete under a sealed parent refused",
+      "when": "insert",
+      "fixtures": "V05, V06"
+    },
+    {
+      "id": "R06",
+      "check": "E14 has exactly one of food_source_version_id / nested_recipe_version_id; acyclic; depth ≤ 8",
+      "when": "insert",
+      "fixtures": "R01"
+    },
+    {
+      "id": "R07",
+      "check": "finished_edible_yield_g > 0; stock fraction grams_consumed ÷ (Y₁ × m₁) ≤ 1 else yield_exceeded",
+      "when": "insert",
+      "fixtures": "R02"
+    },
+    {
+      "id": "R08",
+      "check": "Nutrient scaling at every level uses w_k ÷ Y_k per batch; batch_multiplier never enters scaling",
+      "when": "snapshot",
+      "fixtures": "R04, R02"
+    },
+    {
+      "id": "R09",
+      "check": "Every relevant (ingredient, nutrient) stage on a path has exactly one E15; absent ⇒ contribution missing retention_missing; one step per declaring level",
+      "when": "snapshot",
+      "fixtures": "R05, R03"
+    },
+    {
+      "id": "R10",
+      "check": "factor_applied = E15.factor when decision_kind = factor (1.0000 allowed when sourced); = 1 when no_adjustment",
+      "when": "snapshot",
+      "fixtures": "R06"
+    },
+    {
+      "id": "R11",
+      "check": "basis_unit ≠ g blocks gram-dependent conversion: gram_basis_missing",
+      "when": "snapshot",
+      "fixtures": "C01"
+    },
+    {
+      "id": "R12",
+      "check": "Form or unit not mapped by E06 to canonical_unit ⇒ incompatible; crossing equivalence systems requires is_bioactivity = true",
+      "when": "snapshot",
+      "fixtures": "C02, L02"
+    },
+    {
+      "id": "R13",
+      "check": "life_stage ∈ {pregnancy, lactation} requires matching status = yes; conflict refused",
+      "when": "insert",
+      "fixtures": "P01"
+    },
+    {
+      "id": "R14",
+      "check": "Snapshots may span segments and age strata; personalized comparison requires one stratum or stratified_rule_version_id else multi_stratum (§5.4)",
+      "when": "snapshot",
+      "fixtures": "P08, A01"
+    },
+    {
+      "id": "R15",
+      "check": "adequacy_inference non-null only when manifest E30.outcome = reviewed for the pinned E29, population_scope matches, nutrient in scope, complete_date_count ≥ min_observed_days",
+      "when": "snapshot",
+      "fixtures": "E01, X02"
+    },
+    {
+      "id": "R16",
+      "check": "Ambiguous local hour with null offset ⇒ ambiguous_unresolved, excluded from snapshots; nonexistent local time ⇒ insert refused",
+      "when": "insert",
+      "fixtures": "T02"
+    },
+    {
+      "id": "R17",
+      "check": "Membership: start_utc ≤ observed_at_utc < end_utc; assigned_local_date by pinned day-assignment rule",
+      "when": "snapshot",
+      "fixtures": "T01, T02"
+    },
+    {
+      "id": "R18",
+      "check": "observed_date_count counts distinct assigned dates, not rows",
+      "when": "snapshot",
+      "fixtures": "T01"
+    },
+    {
+      "id": "R19",
+      "check": "denominator_dates per E22 definition; unobserved never included",
+      "when": "snapshot",
+      "fixtures": "T03, D01"
+    },
+    {
+      "id": "R20",
+      "check": "A snapshot’s members, days, totals, and record_sha256 are identical on re-read after any later change elsewhere",
+      "when": "re-read",
+      "fixtures": "T04a–f"
+    },
+    {
+      "id": "R21",
+      "check": "Translation status = stale when live string hash ≠ source_string_sha256; release blocked while any safety_relevant translation is not reviewed",
+      "when": "read, release",
+      "fixtures": "L01"
+    },
+    {
+      "id": "R22",
+      "check": "EN/ES views render identical canonical tokens, numbers, units, statuses from one E31 row",
+      "when": "render",
+      "fixtures": "L02"
+    },
+    {
+      "id": "R23",
+      "check": "Segments of one E02 do not overlap; ≤ 1 open; a correction is a whole new E02; predecessor never written",
+      "when": "insert",
+      "fixtures": "P03, P04"
+    },
+    {
+      "id": "R24",
+      "check": "E32.binding_id = member’s binding; ingredient_path resolves through that binding’s tree; else binding_mismatch",
+      "when": "snapshot",
+      "fixtures": "B01"
+    },
+    {
+      "id": "R25",
+      "check": "A new E08/E13 never alters an E17; it may create an E18 with reason source_refresh/recipe_edit",
+      "when": "insert",
+      "fixtures": "B02, T04d, T04e"
+    },
+    {
+      "id": "R26",
+      "check": "Exactly one E24 per expected date; status from pinned assessment or unobserved",
+      "when": "snapshot",
+      "fixtures": "D01"
+    },
+    {
+      "id": "R27",
+      "check": "A member assigned to a confirmed_zero_intake date ⇒ zero_day_conflict",
+      "when": "snapshot",
+      "fixtures": "D02"
+    },
+    {
+      "id": "R28",
+      "check": "known_total = Σ known amounts; = 0 when eligible dates are all confirmed-zero and no contributions; null when nothing known and no confirmed-zero basis (§5.3)",
+      "when": "snapshot",
+      "fixtures": "M01, M02, W01"
+    },
+    {
+      "id": "R29",
+      "check": "coverage_status per §5.3 over eligible dates and contributions together",
+      "when": "snapshot",
+      "fixtures": "M01, M02, W01, W02"
+    },
+    {
+      "id": "R30",
+      "check": "reference_percent null unless coverage complete, reference_id set, basis compatible",
+      "when": "snapshot",
+      "fixtures": "M01, T03"
+    },
+    {
+      "id": "R31",
+      "check": "Applicability per §5.1 truth table; block reasons unresolved_status, basis_insufficient, concurrent_status_unspecified",
+      "when": "snapshot",
+      "fixtures": "P01, P02, P05, P09"
+    },
+    {
+      "id": "R32",
+      "check": "not_applicable requires status_basis and basis_source; basis never derived from sex",
+      "when": "insert",
+      "fixtures": "P02"
+    },
+    {
+      "id": "R33",
+      "check": "Clinical target uniqueness; is_clinical_set sets hold only clinical rows",
+      "when": "insert",
+      "fixtures": "P06"
+    },
+    {
+      "id": "R34",
+      "check": "manifest record_sha256 over canonical content (§2.3); equal hash ⇒ same E25 row reused by many snapshots",
+      "when": "insert",
+      "fixtures": "S01"
+    },
+    {
+      "id": "R35",
+      "check": "Hash domains: payload/executable/string/record/artifact computed only from their declared inputs; a domain mix is a defect",
+      "when": "insert, read",
+      "fixtures": "H02"
+    },
+    {
+      "id": "R36",
+      "check": "Empty eligible set ⇒ unavailable; denominator_date_count = 0 ⇒ daily_mean null; no division",
+      "when": "snapshot",
+      "fixtures": "W01"
+    },
+    {
+      "id": "R37",
+      "check": "tzdata_version required; E09 exists for every E08 in closure; E34 exists before an E31 is readable",
+      "when": "snapshot, read",
+      "fixtures": "X01"
+    },
+    {
+      "id": "R38",
+      "check": "E36, E37, E38.hypothesis_id → E04",
+      "when": "insert",
+      "fixtures": "H01"
+    },
+    {
+      "id": "R39",
+      "check": "Stock fraction computed with m₁ only at the top level; shares below use per-batch concentration",
+      "when": "snapshot",
+      "fixtures": "R04"
+    },
+    {
+      "id": "R40",
+      "check": "AssessmentMethod change = new E29; E30 approves one E29; record_sha256 of E29 excludes review state",
+      "when": "insert",
+      "fixtures": "X02"
+    },
+    {
+      "id": "R41",
+      "check": "run_mode = production refuses any reachable E15 with reuse_rights_verified_at null",
+      "when": "snapshot",
+      "fixtures": "R07"
+    },
+    {
+      "id": "R42",
+      "check": "run_mode = production refuses any reachable E15 with synthetic = true, regardless of licensing; validation runs accept them",
+      "when": "snapshot",
+      "fixtures": "R07"
+    },
+    {
+      "id": "R43",
+      "check": "E24 pins an E20 only when its interval under logging_timezone equals [day_start_utc, day_end_utc) under manifest tzdata_version",
+      "when": "snapshot",
+      "fixtures": "D04"
+    },
+    {
+      "id": "R44",
+      "check": "daily_mean contributions only from in_daily_mean members; window_total only from in_window_total; else date_ineligible",
+      "when": "snapshot",
+      "fixtures": "D03"
+    },
+    {
+      "id": "R45",
+      "check": "E35 uniqueness includes translated_at; correction chains via supersedes",
+      "when": "insert",
+      "fixtures": "L03"
+    },
+    {
+      "id": "R46",
+      "check": "E19.implementation_uri and E09.storage_uri resolve inside the governed boundary; provenance_url never used for retrieval",
+      "when": "insert",
+      "fixtures": "X01"
+    },
+    {
+      "id": "R47",
+      "check": "E06 mapping applied only when applicability_conditions pass; result recorded in E32.conversion_mapping_id",
+      "when": "snapshot",
+      "fixtures": "C03"
+    },
+    {
+      "id": "R48",
+      "check": "Every id in E31.eligible_member_ids is an E23.member_id with the same snapshot_id; every E32.member_id ∈ eligible_member_ids",
+      "when": "insert",
+      "fixtures": "B03"
+    },
+    {
+      "id": "R49",
+      "check": "resolved_age per §5.2; reference stratum age_min ≤ resolved_age < age_max; threshold crossing inside a window ⇒ multi-stratum",
+      "when": "snapshot",
+      "fixtures": "A01"
+    },
+    {
+      "id": "R50",
+      "check": "Every required field declared in §3–§4 exists in the schema; a rule or fixture referencing an undeclared field fails schema generation",
+      "when": "generate",
+      "fixtures": "—"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "M01",
+      "definition": "Item A: X = 30 mg, Y = null; B: X = null, Y = 5 mg → X known_total 30, Y 5; both partial; missing_contribution_ids name B/X and A/Y; reference_percent null",
+      "rule_ids": "R28–R30"
+    },
+    {
+      "id": "M02",
+      "definition": "All X null → known_total null, unavailable. One item with is_verified_zero as the only X → 0, complete. Recipe leaf lacking an E15 → missing, retention_missing, path retained",
+      "rule_ids": "R09, R28, R29"
+    },
+    {
+      "id": "C01",
+      "definition": "basis_unit = serving → gram_basis_missing",
+      "rule_ids": "R11"
+    },
+    {
+      "id": "C02",
+      "definition": "Nutrient form with no E06 mapping to canonical form → incompatible; mapping across equivalence systems with is_bioactivity = false → refused",
+      "rule_ids": "R12"
+    },
+    {
+      "id": "C03",
+      "definition": "Mapping with applicability_conditions failing for the source → not applied, contribution incompatible; passing → applied, conversion_mapping_id set",
+      "rule_ids": "R47"
+    },
+    {
+      "id": "E01",
+      "definition": "One day, no reviewed approval → adequacy_inference null; group analysis without usual-intake method → null; reviewed approval of pinned E29 with complete_date_count ≥ min_observed_days → uncertainty-qualified result only",
+      "rule_ids": "R15"
+    },
+    {
+      "id": "P01",
+      "definition": "pregnancy unknown; candidates differ (required vs excluded) → reference_id null, unresolved_status; intake insert succeeds. All candidates any → selection proceeds. life_stage = pregnancy with status no → refused",
+      "rule_ids": "R13, R31"
+    },
+    {
+      "id": "P02",
+      "definition": "not_applicable with null basis → refused. not_applicable + basis + basis_source = clinician → satisfies excluded. not_applicable + self_report with differing candidates → basis_insufficient; with all-any candidates → proceeds",
+      "rule_ids": "R31, R32"
+    },
+    {
+      "id": "P03",
+      "definition": "TV1 = S1 [2026-09-01, open). Snapshot X1 pins TV1. Insert TV2 ⊃ {S2 [2026-09-01, 2026-10-20), S3 [2026-10-20, open)} superseding TV1; TV1.is_superseded derives true, no write to TV1/S1. X1 re-read resolves S1. New snapshot pins TV2; member dated 2026-10-25 → S3",
+      "rule_ids": "R23, R04"
+    },
+    {
+      "id": "P04",
+      "definition": "TV3 with overlapping segments → refused segment_overlap; two open segments → refused",
+      "rule_ids": "R23"
+    },
+    {
+      "id": "P05",
+      "definition": "pregnancy yes, lactation yes: a (required, any) row applies; only (required, excluded) and (excluded, required) → concurrent_status_unspecified",
+      "rule_ids": "R31"
+    },
+    {
+      "id": "P06",
+      "definition": "Duplicate clinical target (profile, nutrient, type, effective_from) → refused; clinical row in a general set → refused",
+      "rule_ids": "R33"
+    },
+    {
+      "id": "P07",
+      "definition": "Two successors of TV2 → second refused; supersedes to another profile’s version → refused",
+      "rule_ids": "R04"
+    },
+    {
+      "id": "P08",
+      "definition": "Window spans S2/S3 with different reference strata; no stratified rule → totals and daily_mean available; reference_id null, multi_stratum. With stratified_rule_version_id declared → per-date references combined by that rule; reference_id reported as the rule’s output stratum",
+      "rule_ids": "R14"
+    },
+    {
+      "id": "P09",
+      "definition": "declined behaves exactly as unknown under §5.1",
+      "rule_ids": "R31"
+    },
+    {
+      "id": "A01",
+      "definition": "Segment age_reference 50.9 at age_as_of 2026-10-01; strata [31,51) and [51,71). Window 2026-10-20 → 2026-12-10. Members on 2026-10-25 → resolved_age 50.966, stratum [31,51); on 2026-12-05 → 51.078, stratum [51,71) → multi_stratum unless stratified rule; each member’s resolved_age stored",
+      "rule_ids": "R49, R14"
+    },
+    {
+      "id": "T01",
+      "definition": "Event at start_utc included; at end_utc excluded; two meals one date → observed_date_count 1",
+      "rule_ids": "R17, R18"
+    },
+    {
+      "id": "T02",
+      "definition": "America/Los_Angeles 2026-11-01 → 25 h, one date; 2026-03-08 → 23 h. 01:30 on 2026-11-01 null offset → ambiguous_unresolved; 02:30 on 2026-03-08 → refused",
+      "rule_ids": "R16, R17"
+    },
+    {
+      "id": "T03",
+      "definition": "Two complete days 30 and 50 mg → window_total 80; daily_mean 40, denominator 2; vs daily 60 mg → 66.7 % on daily_mean; window_total row has reference_percent null",
+      "rule_ids": "R30, R19"
+    },
+    {
+      "id": "T04a",
+      "definition": "Later intake entered in another timezone → frozen snapshot unchanged",
+      "rule_ids": "R20"
+    },
+    {
+      "id": "T04b",
+      "definition": "Display language change → snapshot and E31 unchanged",
+      "rule_ids": "R20, R22"
+    },
+    {
+      "id": "T04c",
+      "definition": "Member intake corrected 150 → 120 g → original snapshot byte-identical; new snapshot supersedes, reason intake_correction, new intake_version_id, E39 written",
+      "rule_ids": "R03, R20"
+    },
+    {
+      "id": "T04d",
+      "definition": "E08 F1 refreshed to F2 (new payload_sha256) → E17 unchanged; new E18 (source_refresh) supersedes; new snapshot (binding_change) lists F2; old manifest unchanged",
+      "rule_ids": "R25, R20"
+    },
+    {
+      "id": "T04e",
+      "definition": "E13 R1 edited to R2 (R1 sealed, untouched) → new E18 (recipe_edit); new snapshot; paths re-resolve through R2",
+      "rule_ids": "R25, R05"
+    },
+    {
+      "id": "T04f",
+      "definition": "New E02 timeline version inserted → original snapshot unchanged; new snapshot pins the new version (timeline_change); members resolve new segments; no split",
+      "rule_ids": "R20, R14"
+    },
+    {
+      "id": "L01",
+      "definition": "Source string edited → translation stale; missing translator_id or translated_at → refused; predecessor readable",
+      "rule_ids": "R21"
+    },
+    {
+      "id": "L02",
+      "definition": "EN/ES for one E31 show identical known_total, coverage_status, reference_type, disposition; AI and EAR tokens never swap",
+      "rule_ids": "R22, R12"
+    },
+    {
+      "id": "L03",
+      "definition": "Unchanged source; corrected translation with later translated_at and supersedes → accepted; identical translated_at → refused",
+      "rule_ids": "R45"
+    },
+    {
+      "id": "V01",
+      "definition": "E32 citing food_source_id instead of food_source_version_id → refused",
+      "rule_ids": "R01"
+    },
+    {
+      "id": "V02",
+      "definition": "Second E08 with identical record_sha256 → refused",
+      "rule_ids": "R02"
+    },
+    {
+      "id": "V03",
+      "definition": "Superseding E17 without E39 → refused; with E39 → accepted, correction_reason required",
+      "rule_ids": "R03"
+    },
+    {
+      "id": "V04",
+      "definition": "Cross-entity supersedes, second root, two successors, cycle → each refused",
+      "rule_ids": "R04"
+    },
+    {
+      "id": "V05",
+      "definition": "E15 inserted under sealed E13 → refused; before sealing → accepted",
+      "rule_ids": "R05"
+    },
+    {
+      "id": "V06",
+      "definition": "Outer recipe bound, inner not directly bound: E15 under inner → refused (transitive). Update E05.canonical_unit on a referenced nutrient → refused; new nutrient_id with supersedes → accepted",
+      "rule_ids": "R05"
+    },
+    {
+      "id": "B01",
+      "definition": "E32 citing a binding other than the member’s → binding_mismatch; path outside the binding’s tree → refused",
+      "rule_ids": "R24"
+    },
+    {
+      "id": "B02",
+      "definition": "As T04d: I1 record_sha256 identical before and after; b2 (I1 → F2) supersedes b1; old snapshot cites b1",
+      "rule_ids": "R25"
+    },
+    {
+      "id": "B03",
+      "definition": "eligible_member_ids containing a member_id from another snapshot → refused; E32 with member_id not in eligible_member_ids → refused",
+      "rule_ids": "R48"
+    },
+    {
+      "id": "D01",
+      "definition": "3 expected dates: d1 complete, d2 confirmed_zero_intake, d3 none → statuses complete/confirmed_zero/unobserved; denominator_date_count 2",
+      "rule_ids": "R19, R26"
+    },
+    {
+      "id": "D02",
+      "definition": "Member assigned to d2 → zero_day_conflict. Two meals on d1 with no E20 → d1 unobserved, excluded from denominator",
+      "rule_ids": "R26, R27"
+    },
+    {
+      "id": "D03",
+      "definition": "d1 complete (30 mg), d3 unobserved (50 mg member). daily_mean: eligible = d1; known_total 30, denominator 1, mean 30. window_total: denominator_dates_only → 30; all_observed_dates → 80, labeled. d3 contribution in the daily_mean E31 → date_ineligible",
+      "rule_ids": "R44"
+    },
+    {
+      "id": "D04",
+      "definition": "E20 for 2026-11-01 in Asia/Tokyo vs window day in America/Los_Angeles (25 h) → interval_match false, unobserved despite equal date string; reassessment in America/Los_Angeles → pinned",
+      "rule_ids": "R43"
+    },
+    {
+      "id": "R01",
+      "definition": "A nests B nests A → cycle refused; depth 9 → refused; both references set → refused",
+      "rule_ids": "R06"
+    },
+    {
+      "id": "R02",
+      "definition": "Y 400 g, m 1, consumed 100 g → stock fraction 0.25, accepted. 500 g, m 1 → yield_exceeded. 500 g, m 2 → stock fraction 0.625, accepted; scaling uses 500 × (w ÷ 400). Yield null → refused",
+      "rule_ids": "R07, R08"
+    },
+    {
+      "id": "R03",
+      "definition": "Outer O: Y 800 g, 1 batch, ingredient 400 g of inner N, E15 factor 0.90 for X. Inner N: Y 500 g, ingredient 200 g of F (X = 10 mg/100 g), E15 factor 0.80. Intake 200 g of O. Steps: O share 400/800 = 0.5 → N grams 100; N share 200/500 = 0.4 → F grams 40; amount_before 4.00 mg → ×0.90 = 3.60 → ×0.80 = 2.88 mg. Applying 0.80 again at O → refused",
+      "rule_ids": "R08, R09"
+    },
+    {
+      "id": "R04",
+      "definition": "Y 400 g, ingredient 100 g of F (10 mg/100 g), no_adjustment. Consumed 100 g, m 1 → leaf 25 g → 2.5 mg. Same 100 g, m 2 → 25 g → 2.5 mg, identical. 500 g, m 2 → leaf 125 g → 12.5 mg",
+      "rule_ids": "R08, R39"
+    },
+    {
+      "id": "R05",
+      "definition": "R03 with N’s (F, X) E15 absent → missing, retention_missing, no step. With no_adjustment at N (reason, source) → steps 0.90, 1.00; 3.60 mg",
+      "rule_ids": "R09, R10"
+    },
+    {
+      "id": "R06",
+      "definition": "E15 decision_kind factor, factor 1.0000, source “measured full retention” → step factor_applied 1.0000, recorded as factor (distinct from no_adjustment)",
+      "rule_ids": "R10"
+    },
+    {
+      "id": "R07",
+      "definition": "Manifest run_mode production: reachable E15 with synthetic = true and reuse_rights_verified_at set → refused synthetic_in_production; synthetic = false, rights null → refused; run_mode validation → both accepted",
+      "rule_ids": "R41, R42"
+    },
+    {
+      "id": "S01",
+      "definition": "Two windows with identical pinned content → identical record_sha256; second snapshot reuses E25 row. day_assessments order differs → different hash. Serialization including manifest_id or own hash → mismatch, refused",
+      "rule_ids": "R34"
+    },
+    {
+      "id": "W01",
+      "definition": "Window, 0 members, 0 denominator dates → unavailable, known_total null, daily_mean null. 0 members, 2 confirmed_zero dates → known_total 0, coverage complete, daily_mean 0, denominator 2 (§5.3)",
+      "rule_ids": "R28, R29, R36"
+    },
+    {
+      "id": "W02",
+      "definition": "1 confirmed_zero date + 1 complete date with known 30 mg → known_total 30, complete, daily_mean 15",
+      "rule_ids": "R29"
+    },
+    {
+      "id": "X01",
+      "definition": "Manifest without tzdata_version → refused. E08 without E09 → snapshot refused. E31 read before E34 exists → refused. storage_uri outside boundary → refused",
+      "rule_ids": "R37, R46"
+    },
+    {
+      "id": "X02",
+      "definition": "E29 v1 approved; new E29 v2 inserted (v1 untouched) → snapshots pinning v1’s approval reproduce unchanged; a manifest pinning v2 without an E30 for v2 → adequacy_inference null; after approval of v2 → non-null",
+      "rule_ids": "R40, R15"
+    },
+    {
+      "id": "H01",
+      "definition": "E36 with hypothesis_id not in E04 → refused; valid → accepted; two E38 rows sharing one hypothesis_id → accepted",
+      "rule_ids": "R38"
+    },
+    {
+      "id": "H02",
+      "definition": "E08.payload_sha256 ≠ sha256 of E09 bytes → refused; E19.executable_sha256 ≠ sha256 of bytes at implementation_uri → refused; E35.source_string_sha256 computed over non-NFC bytes → mismatch",
+      "rule_ids": "R35"
+    }
+  ],
+  "decision_record": {
+    "confirmed_by": "user",
+    "confirmation": "Use proposed choices (Recommended)",
+    "decisions_1_to_4": "confirmed as proposed",
+    "decision_5": "undefined; multi-stratum personalized comparisons disabled; no stratified rule invented"
+  },
+  "implementation": {
+    "status": "relational_schema_installed_runtime_gated",
+    "verified_at_utc": "2026-11-04T21:33:47.959407+00:00",
+    "entities": 41,
+    "fields": 428,
+    "enums": 34,
+    "rules": 50,
+    "source_fixtures": 55,
+    "structural_checks_passed": 28,
+    "source_fixtures_not_run": 55,
+    "calculation_engine_enabled": false,
+    "stratified_comparison_enabled": false,
+    "schema_namespace": "nutrition_research",
+    "dynamic_field_policy": "Live-derived values appear in _read views; other D fields await a validated calculation engine."
+  }
+}

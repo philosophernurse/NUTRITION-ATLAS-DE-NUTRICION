@@ -1,0 +1,28 @@
+{
+  "source": "MOHIM_Nutrition_Unified_Master_EN_ES_Updated_2026-11-03.json",
+  "operative_claim": "user-reported v0.3.3; normative tab not available",
+  "canonical_promotion_allowed": false,
+  "entity_count_reported": 41,
+  "entities_from_full_operative_table_verified": 0,
+  "five_open_decisions_answered": 0,
+  "required_source": "Complete v0.3.3 operative 41-entity table, types, relationships, version rules, fixtures and five decisions",
+  "known_identifiers_unverified": {
+    "E05": "supersedes_nullable reportedly added",
+    "E06": "ConversionMapping typed row reportedly referenced",
+    "E19": "implementation_uri reportedly added",
+    "E21": "window_inclusion_policy reportedly added",
+    "E23": "member_id reportedly added",
+    "E29": "AssessmentMethod immutable versions reportedly used",
+    "E30": "AssessmentMethodApproval reportedly used"
+  },
+  "authoritative_status": "BLOCKED",
+  "do_not": [
+    "Alias research staging table names to canonical E01-E41",
+    "Automatically promote any provisional v0.3.4 extension",
+    "Assume unavailable five decisions",
+    "Load unreviewed source values or synthetic test fixtures into production",
+    "Infer macrophage polarization or treatment efficacy from foods",
+    "Mix payload, executable, string, record, and artifact SHA-256 domains"
+  ],
+  "next_review": "Obtain full operative tab and decisions; create signed schema mapping, fixtures and independent validation before canonical migrations"
+}

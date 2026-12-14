@@ -1,0 +1,9 @@
+.study-poster {
+  margin-inline: 0;
+}
+
+.study-poster img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}

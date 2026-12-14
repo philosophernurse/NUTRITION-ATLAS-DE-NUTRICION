@@ -1,0 +1,15 @@
+{
+  "id": "/static/try.html",
+  "name": "Nourish Atlas",
+  "short_name": "Nourish Atlas",
+  "description": "Try Nourish Atlas without an account. English and Spanish.",
+  "start_url": "/static/try.html",
+  "scope": "/static/",
+  "display": "standalone",
+  "background_color": "#f5f9f4",
+  "theme_color": "#176c5b",
+  "icons": [
+    {"src": "/static/nourish-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "/static/nourish-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

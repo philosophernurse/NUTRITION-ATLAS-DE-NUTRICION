@@ -33,11 +33,14 @@ TF must be 0 or 1.
 ## Run with Docker
 
 ```bash
-cp .env.example .env
+cp .env.example .env   # then set MIEHIP_API_TOKEN and POSTGRES_PASSWORD
 docker compose up --build
 ```
 
-Open `http://localhost:8000/docs`.
+Open `http://localhost:8000/docs`. Ports are bound to this machine only (127.0.0.1).
+Every route except `/api/v1/health` needs `Authorization: Bearer <MIEHIP_API_TOKEN>`;
+with no token set the API refuses requests. The token is one shared credential, not
+per-study access control, so keep the service off public networks.
 
 ## Run locally
 

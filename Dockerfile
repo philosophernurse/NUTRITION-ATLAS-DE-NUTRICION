@@ -12,4 +12,6 @@ COPY seed/ ./seed/
 COPY web/ ./web/
 USER appuser
 EXPOSE 8000
-CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips", "127.0.0.1"]
+# Trusted proxy address comes from FORWARDED_ALLOW_IPS (compose sets it to the Caddy container).
+ENV FORWARDED_ALLOW_IPS=127.0.0.1
+CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers"]

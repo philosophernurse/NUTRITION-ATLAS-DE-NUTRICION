@@ -19,6 +19,10 @@ services:
     build: .
     restart: unless-stopped
     env_file: .env
+    environment:
+      # Only the Caddy container may set X-Forwarded-For, so per-visitor guest quotas
+      # see real client addresses instead of one shared proxy address.
+      FORWARDED_ALLOW_IPS: 172.30.0.10
     depends_on:
       db:
         condition: service_healthy
@@ -40,7 +44,9 @@ services:
       - "80:80"
       - "443:443"
     depends_on: [api]
-    networks: [private]
+    networks:
+      private:
+        ipv4_address: 172.30.0.10
     security_opt: [no-new-privileges:true]
 volumes:
   pgdata:
@@ -49,3 +55,6 @@ volumes:
 networks:
   private:
     driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24

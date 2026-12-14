@@ -10,6 +10,8 @@ class Settings(BaseSettings):
     app_env: str = "development"
     database_url: str = "postgresql+psycopg://miehip:miehip@localhost:5432/miehip"
     log_level: str = "INFO"
+    # Shared bearer token for every API route except /api/v1/health. Unset = API refuses requests.
+    miehip_api_token: str = ""
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 

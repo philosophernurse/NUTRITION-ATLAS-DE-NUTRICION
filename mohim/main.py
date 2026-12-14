@@ -101,32 +101,48 @@ def create_app(settings: Settings | None = None, engine=None, transport=None):
             raise HTTPException(503, "A private USDA FoodData Central API key must be configured on the server")
         return USDAClient(settings.fdc_api_key, transport=transport)
 
-    def usda_log(session, actor_id, operation, fdc_id, status, remaining, outcome):
-        session.add(USDARequestEvent(actor_id=actor_id, operation=operation, fdc_id=fdc_id,
-                                     response_status=status, upstream_remaining=remaining, outcome=outcome))
-        session.commit()
+    PUBLIC_ROLES = {"guest", "member"}
+    PER_ACCOUNT_HOURLY = {("search", True): 20, ("search", False): 60,
+                          ("detail", True): 40, ("detail", False): 120}
 
-    def quota(session, actor_id, operation, max_calls):
+    def reserve_usda(session, account, operation, fdc_id=None):
+        """Check quotas and reserve one USDA call before any upstream I/O.
+
+        The check and the reservation row are committed under a PostgreSQL advisory
+        lock: one lock shared by all public (guest/member) accounts, one per staff
+        account. Concurrent requests therefore see every in-flight call, so neither
+        the per-account limit nor the shared public ceiling can be exceeded.
+        """
+        public = account.role in PUBLIC_ROLES
+        if session.bind.dialect.name == "postgresql":
+            key = "usda-public" if public else f"usda-account-{account.id}"
+            session.execute(text("SELECT pg_advisory_xact_lock(hashtext(:key))"), {"key": key})
         recent = utc() - timedelta(hours=1)
-        count = session.scalar(select(func.count(USDARequestEvent.id)).where(
-            USDARequestEvent.actor_id == actor_id,
+        own = session.scalar(select(func.count(USDARequestEvent.id)).where(
+            USDARequestEvent.actor_id == account.id,
             USDARequestEvent.operation == operation,
             USDARequestEvent.created_at >= recent)) or 0
-        if count >= max_calls:
+        if own >= PER_ACCOUNT_HOURLY[(operation, public)]:
+            session.rollback()
             raise HTTPException(429, "Local USDA request quota reached; try again later")
+        if public:
+            shared = session.scalar(select(func.count(USDARequestEvent.id))
+                .join(Account, Account.id == USDARequestEvent.actor_id)
+                .where(Account.role.in_(PUBLIC_ROLES), USDARequestEvent.created_at >= recent)) or 0
+            if shared >= settings.public_usda_calls_per_hour:
+                session.rollback()
+                raise HTTPException(429, "Public USDA lookups are busy; please try again later")
+        event = USDARequestEvent(actor_id=account.id, operation=operation, fdc_id=fdc_id, outcome="reserved")
+        session.add(event)
+        session.commit()  # releases the lock with the reservation already visible
+        return event.id
 
-    PUBLIC_ROLES = {"guest", "member"}
-
-    def public_quota(session, account):
-        """Per-account and shared ceilings for public (non-staff) accounts."""
-        if account.role not in PUBLIC_ROLES:
-            return
-        recent = utc() - timedelta(hours=1)
-        shared = session.scalar(select(func.count(USDARequestEvent.id))
-            .join(Account, Account.id == USDARequestEvent.actor_id)
-            .where(Account.role.in_(PUBLIC_ROLES), USDARequestEvent.created_at >= recent)) or 0
-        if shared >= settings.public_usda_calls_per_hour:
-            raise HTTPException(429, "Public USDA lookups are busy; please try again later")
+    def finish_usda(session, event_id, status, remaining, outcome):
+        event = session.get(USDARequestEvent, event_id)
+        event.response_status = status
+        event.upstream_remaining = remaining
+        event.outcome = outcome
+        session.commit()
 
     register_recovery_routes(app, settings, db, current_session, audit)
 
@@ -194,18 +210,17 @@ def create_app(settings: Settings | None = None, engine=None, transport=None):
     @app.get("/api/foods/search")
     def search_foods(q: str = Query(min_length=2, max_length=120), identity=Depends(current_session), session: Session = Depends(db)):
         account, _ = identity
-        quota(session, account.id, "search", 20 if account.role in PUBLIC_ROLES else 60)
-        public_quota(session, account)
         usda = external_client()
+        reservation = reserve_usda(session, account, "search")
         try:
             payload = usda.search(q, 15)
         except UpstreamError as e:
-            usda_log(session, account.id, "search", None, e.code, usda.last_remaining, "failed")
+            finish_usda(session, reservation, e.code, usda.last_remaining, "failed")
             raise HTTPException(e.code, str(e))
         if not isinstance(payload, dict) or not isinstance(payload.get("foods"), list):
-            usda_log(session, account.id, "search", None, 502, usda.last_remaining, "invalid_payload")
+            finish_usda(session, reservation, 502, usda.last_remaining, "invalid_payload")
             raise HTTPException(502, "Invalid USDA search response")
-        usda_log(session, account.id, "search", None, 200, usda.last_remaining, "ok")
+        finish_usda(session, reservation, 200, usda.last_remaining, "ok")
         results = []
         for f in payload.get("foods", [])[:15]:
             if isinstance(f.get("fdcId"), int):
@@ -226,23 +241,22 @@ def create_app(settings: Settings | None = None, engine=None, transport=None):
             if cached:
                 count = session.scalar(select(func.count(FoodNutrient.id)).where(FoodNutrient.snapshot_id == cached.id)) or 0
                 return {"snapshot_id": cached.id, "fdc_id": fdc_id, "status": "cached", "nutrient_count": count}
-        quota(session, account.id, "detail", 40 if account.role in PUBLIC_ROLES else 120)
-        public_quota(session, account)
         usda = external_client()
+        reservation = reserve_usda(session, account, "detail", fdc_id)
         try:
             raw = usda.details(fdc_id)
         except UpstreamError as e:
-            usda_log(session, account.id, "detail", fdc_id, e.code, usda.last_remaining, "failed")
+            finish_usda(session, reservation, e.code, usda.last_remaining, "failed")
             raise HTTPException(e.code, str(e))
         try:
             data = normalize_detail(raw, fdc_id)
         except ValueError as e:
-            usda_log(session, account.id, "detail", fdc_id, 502, usda.last_remaining, "invalid_payload")
+            finish_usda(session, reservation, 502, usda.last_remaining, "invalid_payload")
             raise HTTPException(502, str(e))
         previous = session.scalar(select(FoodSnapshot).where(FoodSnapshot.fdc_id == fdc_id,
                                     FoodSnapshot.payload_sha256 == data["payload_sha256"]))
         if previous:
-            usda_log(session, account.id, "detail", fdc_id, 200, usda.last_remaining, "unchanged")
+            finish_usda(session, reservation, 200, usda.last_remaining, "unchanged")
             return {"snapshot_id": previous.id, "fdc_id": fdc_id, "status": "unchanged", "nutrient_count": len(data["nutrients"])}
         snap = FoodSnapshot(fdc_id=fdc_id, description=data["description"], data_type=data["data_type"],
                             publication_date=data["publication_date"], payload_json=raw,
@@ -253,7 +267,7 @@ def create_app(settings: Settings | None = None, engine=None, transport=None):
             session.add(FoodNutrient(snapshot_id=snap.id, nutrient_id=nutrient_id,
                                      name=name, unit=unit, amount_per_100g=amount))
         audit(session, account.id, "usda_snapshot_created", "fdc_id", fdc_id)
-        usda_log(session, account.id, "detail", fdc_id, 200, usda.last_remaining, "new")
+        finish_usda(session, reservation, 200, usda.last_remaining, "new")
         return {"snapshot_id": snap.id, "fdc_id": fdc_id, "status": "new", "nutrient_count": len(data["nutrients"])}
 
     @app.get("/api/foods/{fdc_id}")

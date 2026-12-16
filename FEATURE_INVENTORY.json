@@ -29,6 +29,17 @@
       "gate": "Test guest and account persistence separately, date validation, portion scaling, zero versus missing, mixed units and absent energy. Guest local copies are editable, not immutable server records."
     },
     {
+      "name": "Diet Record Companion (three-day record / Diet & Wellness Plus report checker)",
+      "status": "candidate 2026-12-15; adapted from the private offline package with all submitted entries removed; device-only storage; headless-Chrome check under production CSP passes; Spanish UI chrome only (generated report text English)",
+      "code": [
+        "web/diet-record-companion.html",
+        "web/diet-record-companion.js",
+        "web/diet-record-companion.css",
+        "scripts/check_diet_companion.mjs"
+      ],
+      "gate": "Verify built-in adult 31–50 DRI reference values against NIH ODS tables; native-speaker Spanish review; decide whether report text needs Spanish; confirm no participant data in any future seed; not an official Cengage tool."
+    },
+    {
       "name": "Daily DRI/RDI and food history",
       "status": "partially implemented / specified",
       "code": [

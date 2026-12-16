@@ -27,6 +27,7 @@ python scripts/check_api.py
 node scripts/check_guest_journal.mjs
 node scripts/check_navigation.mjs
 node scripts/check_provenance.mjs
+node scripts/check_diet_companion.mjs
 python -m compileall -q mohim app.py alembic
 ```
 

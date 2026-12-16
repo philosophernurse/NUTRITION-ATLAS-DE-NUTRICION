@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#113a38">
+  <meta name="description" content="Educational companion for checking a three-day diet record or Diet &amp; Wellness Plus Combination Report: calculations, reference types and evidence gates. Entries stay on this device.">
+  <title>Diet Record Companion · Nourish Atlas</title>
+  <link rel="stylesheet" href="/static/diet-record-companion.css?v=20261215">
+  <link rel="stylesheet" href="/static/atlas-language.css?v=inventory-20261112">
+  <script defer src="/static/atlas-addon-language.js?v=inventory-20261112"></script>
+  <script defer src="/static/diet-record-companion.js?v=20261215"></script>
+</head>
+<body>
+<main class="app-shell" id="main">
+  <div class="atlas-crumb">
+    <a href="/" data-lang-link><span lang="en">← Back to Nourish Atlas</span><span lang="es" hidden>← Volver a Nourish Atlas</span></a>
+    <div data-atlas-language></div>
+  </div>
+  <div class="device-notice" role="status">
+    <strong><span lang="en">Entries stay on this device.</span><span lang="es" hidden>Los datos quedan en este dispositivo.</span></strong>
+    <span lang="en">Nothing you type here is sent to the Atlas server. Browser storage is not encrypted: do not enter names, patient identifiers or protected health information. Export a JSON backup if you need one, and use “Clear all data” on shared devices.</span>
+    <span lang="es" hidden>Nada de lo que escriba aquí se envía al servidor del Atlas. El almacenamiento del navegador no está cifrado: no escriba nombres, identificadores de pacientes ni información de salud protegida. Exporte una copia JSON si la necesita y use “Borrar todos los datos” en dispositivos compartidos.</span>
+  </div>
+
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="eyebrow"><span lang="en">Food &amp; daily tracking · educational prototype</span><span lang="es" hidden>Alimentos y seguimiento diario · prototipo educativo</span></div>
+      <h1><span lang="en">Diet Record Companion</span><span lang="es" hidden>Compañero del registro dietético</span></h1>
+      <p><span lang="en">Check a three-day diet record or a Diet &amp; Wellness Plus Combination Report: arithmetic, units, reference types and MOHIM–MIEHIP evidence gates.</span><span lang="es" hidden>Revise un registro dietético de tres días o un Combination Report de Diet &amp; Wellness Plus: cálculos, unidades, tipos de referencia y requisitos de evidencia MOHIM–MIEHIP.</span></p>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="btn primary" id="topRunBtn"><span lang="en">Run report</span><span lang="es" hidden>Generar informe</span></button>
+      <button type="button" class="btn" id="topPrintBtn"><span lang="en">Print / Save PDF</span><span lang="es" hidden>Imprimir / PDF</span></button>
+      <button type="button" class="btn" id="topExportBtn"><span lang="en">Export JSON</span><span lang="es" hidden>Exportar JSON</span></button>
+      <button type="button" class="btn" id="topImportBtn"><span lang="en">Import JSON</span><span lang="es" hidden>Importar JSON</span></button>
+      <input id="importJsonFile" type="file" accept=".json,application/json" hidden>
+      <button type="button" class="btn danger" id="topResetBtn"><span lang="en">Clear all data</span><span lang="es" hidden>Borrar todos los datos</span></button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" aria-label="Companion sections">
+      <button type="button" class="nav-btn active" data-view="dashboard"><span class="nav-num">1</span><span lang="en">Dashboard</span><span lang="es" hidden>Panel</span></button>
+      <button type="button" class="nav-btn" data-view="combination"><span class="nav-num">2</span><span lang="en">Report</span><span lang="es" hidden>Informe</span></button>
+      <button type="button" class="nav-btn" data-view="nutrients"><span class="nav-num">3</span><span lang="en">Nutrient data</span><span lang="es" hidden>Nutrientes</span></button>
+      <button type="button" class="nav-btn" data-view="myplate"><span class="nav-num">4</span><span lang="en">Food groups</span><span lang="es" hidden>Grupos de alimentos</span></button>
+      <button type="button" class="nav-btn" data-view="validation"><span class="nav-num">5</span><span lang="en">Automated checks</span><span lang="es" hidden>Revisiones automáticas</span></button>
+      <button type="button" class="nav-btn" data-view="rde"><span class="nav-num">6</span>RDE / MSM-OBT</button>
+      <button type="button" class="nav-btn" data-view="weekly"><span class="nav-num">7</span><span lang="en">This week</span><span lang="es" hidden>Esta semana</span></button>
+      <button type="button" class="nav-btn" data-view="sources"><span class="nav-num">8</span><span lang="en">Sources &amp; limits</span><span lang="es" hidden>Fuentes y límites</span></button>
+      <div class="sidebar-note">
+        <span lang="en">This companion does not log in to Cengage or replace an instructor-assigned report. Enter the values from your official report, check them here, and keep the original export as provenance.</span>
+        <span lang="es" hidden>Este compañero no inicia sesión en Cengage ni sustituye el informe asignado. Escriba los valores de su informe oficial, revíselos aquí y conserve la exportación original como procedencia.</span>
+      </div>
+    </nav>
+
+    <div class="views">
+      <section class="view active" id="view-dashboard">
+        <div class="hero">
+          <h2><span lang="en">Start with an empty record</span><span lang="es" hidden>Comience con un registro vacío</span></h2>
+          <p><span lang="en">Enter your profile, nutrient totals and food-group amounts from the official report. The companion checks arithmetic, units and reference categories, and keeps screening findings separate from diagnoses.</span><span lang="es" hidden>Escriba su perfil, los totales de nutrientes y los grupos de alimentos del informe oficial. El compañero revisa cálculos, unidades y categorías de referencia, y separa los hallazgos de detección de los diagnósticos.</span></p>
+          <div class="hero-badges">
+            <span class="hero-badge"><span lang="en">Device-only storage</span><span lang="es" hidden>Solo en este dispositivo</span></span>
+            <span class="hero-badge"><span lang="en">Versioned JSON export</span><span lang="es" hidden>Exportación JSON versionada</span></span>
+            <span class="hero-badge"><span lang="en">Human review required</span><span lang="es" hidden>Requiere revisión humana</span></span>
+            <span class="hero-badge"><span lang="en">No diagnosis from a three-day record</span><span lang="es" hidden>Sin diagnóstico con tres días</span></span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2><span lang="en">Record profile</span><span lang="es" hidden>Perfil del registro</span></h2>
+              <p><span lang="en">Use a label, not a name. Fields marked “verify” are needed before this is more than an educational screening analysis.</span><span lang="es" hidden>Use una etiqueta, no un nombre. Los campos marcados “verificar” son necesarios antes de usarlo como algo más que una revisión educativa.</span></p>
+            </div>
+            <span class="status-pill warn" id="profileStatus"></span>
+          </div>
+          <div class="form-grid" id="profileForm"></div>
+        </div>
+
+        <div class="grid four mt16" id="kpiGrid"></div>
+
+        <div class="grid two">
+          <div class="panel">
+            <div class="panel-heading">
+              <div>
+                <h2><span lang="en">Macronutrient distribution</span><span lang="es" hidden>Distribución de macronutrientes</span></h2>
+                <p><span lang="en">Normalized to the 4/4/9 macro-derived total and checked against reported energy.</span><span lang="es" hidden>Normalizada al total 4/4/9 y comparada con la energía reportada.</span></p>
+              </div>
+            </div>
+            <div id="macroChart"></div>
+            <div id="macroAlerts"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-heading">
+              <div>
+                <h2><span lang="en">Largest screening gaps</span><span lang="es" hidden>Mayores brechas de detección</span></h2>
+                <p><span lang="en">Ranked by percent of reference—not a clinical diagnosis.</span><span lang="es" hidden>Ordenadas por porcentaje de la referencia; no es un diagnóstico clínico.</span></p>
+              </div>
+            </div>
+            <div id="prioritySignals"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2><span lang="en">Evidence-gate summary</span><span lang="es" hidden>Resumen de requisitos de evidencia</span></h2>
+              <p><span lang="en">Current epistemic status of the entered record.</span><span lang="es" hidden>Estado epistémico actual del registro.</span></p>
+            </div>
+            <button type="button" class="btn small" data-go="rde"><span lang="en">Open full RDE</span><span lang="es" hidden>Abrir RDE completo</span></button>
+          </div>
+          <div class="grid three" id="gateSummary"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-combination">
+        <div class="panel no-print">
+          <div class="panel-heading">
+            <div>
+              <h2><span lang="en">Report builder</span><span lang="es" hidden>Generador del informe</span></h2>
+              <p><span lang="en">Choose sections, then generate a printable narrative from the current entries.</span><span lang="es" hidden>Elija secciones y genere un texto imprimible con los datos actuales. El texto generado está en inglés; la versión en español está pendiente de revisión.</span></p>
+            </div>
+            <div class="row-actions">
+              <button type="button" class="btn primary" id="runReportBtn"><span lang="en">Run report</span><span lang="es" hidden>Generar informe</span></button>
+              <button type="button" class="btn" id="copyReportBtn"><span lang="en">Copy text</span><span lang="es" hidden>Copiar texto</span></button>
+              <button type="button" class="btn" id="downloadReportBtn"><span lang="en">Download HTML</span><span lang="es" hidden>Descargar HTML</span></button>
+            </div>
+          </div>
+          <div class="checkbox-grid" id="reportSectionChecks"></div>
+        </div>
+        <div class="panel">
+          <div id="combinationReport" class="report-output" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-nutrients">
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2><span lang="en">Nutrient data and reference types</span><span lang="es" hidden>Nutrientes y tipos de referencia</span></h2>
+              <p><span lang="en">RDA and AI are adequacy references, not ceilings; UL and policy limits are handled separately. Reference values follow the set chosen in the profile—edit any of them to match your report.</span><span lang="es" hidden>RDA y AI son referencias de suficiencia, no topes; UL y límites de política se tratan por separado. Los valores de referencia siguen el conjunto elegido en el perfil; puede editarlos para que coincidan con su informe.</span></p>
+            </div>
+            <div class="row-actions">
+              <select id="nutrientCategoryFilter" class="btn" aria-label="Filter nutrient category"></select>
+              <button type="button" class="btn" id="downloadCsvBtn"><span lang="en">Export CSV</span><span lang="es" hidden>Exportar CSV</span></button>
+            </div>
+          </div>
+          <div class="table-wrap"><table id="nutrientTable"></table></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-myplate">
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2><span lang="en">Food-group goals</span><span lang="es" hidden>Metas por grupo de alimentos</span></h2>
+              <p><span lang="en">Goals depend on the calorie level in your report, so enter both the goal and the amount. Shows percent of goal, absolute gap and the relative change needed from current intake.</span><span lang="es" hidden>Las metas dependen del nivel de calorías de su informe; escriba la meta y la cantidad. Muestra porcentaje de la meta, brecha absoluta y cambio relativo necesario.</span></p>
+            </div>
+          </div>
+          <div class="grid three" id="foodGroupCards"></div>
+        </div>
+        <div class="panel">
+          <h2><span lang="en">Interpretive rule</span><span lang="es" hidden>Regla de interpretación</span></h2>
+          <div class="alert info"><span lang="en"><strong>An amount above a food-group goal is not automatically harmful.</strong> Weigh food quality, energy needs, health conditions, preferences, access and the whole pattern. Beans, for example, can count in more than one group depending on the analysis system.</span><span lang="es" hidden><strong>Superar una meta de grupo no es automáticamente dañino.</strong> Considere calidad de los alimentos, necesidades de energía, condiciones de salud, preferencias, acceso y el patrón completo. Los frijoles, por ejemplo, pueden contar en más de un grupo según el sistema.</span></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-validation">
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2><span lang="en">Automated checks</span><span lang="es" hidden>Revisiones automáticas</span></h2>
+              <p><span lang="en">Generated from the current entries: arithmetic, denominators, reference-type and limit checks.</span><span lang="es" hidden>Generadas con los datos actuales: cálculos, denominadores, tipos de referencia y límites.</span></p>
+            </div>
+            <span class="status-pill neutral" id="criticalCountPill"></span>
+          </div>
+          <div class="grid two" id="correctionGrid"></div>
+        </div>
+        <div class="panel">
+          <h2><span lang="en">Common interpretation errors to check in any narrative</span><span lang="es" hidden>Errores frecuentes que conviene revisar en cualquier texto</span></h2>
+          <div class="grid two" id="commonErrorGrid"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-rde">
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>MOHIM–MIEHIP Research and Digital Implementation Ecosystem</h2>
+              <p><span lang="en">Six phases, evidence gates and the Minimal Sufficient Mechanism–Outcome Bridge Test.</span><span lang="es" hidden>Seis fases, requisitos de evidencia y la prueba mínima suficiente mecanismo–resultado.</span></p>
+            </div>
+            <span class="status-pill warn"><span lang="en">Provisional · source unverified</span><span lang="es" hidden>Provisional · fuente sin verificar</span></span>
+          </div>
+          <div class="grid three" id="phaseGrid"></div>
+        </div>
+        <div class="panel">
+          <h2><span lang="en">Mandatory evidence gates</span><span lang="es" hidden>Requisitos de evidencia obligatorios</span></h2>
+          <div id="gateRows"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Minimal Sufficient Mechanism–Outcome Bridge Test</h2>
+              <p><span lang="en">Your notes stay on this device and export with the record.</span><span lang="es" hidden>Sus notas quedan en este dispositivo y se exportan con el registro.</span></p>
+            </div>
+            <button type="button" class="btn small" id="saveRdeBtn"><span lang="en">Save fields</span><span lang="es" hidden>Guardar campos</span></button>
+          </div>
+          <div class="grid two" id="rdeFields"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-weekly">
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2><span lang="en">This week’s workflow</span><span lang="es" hidden>Flujo de trabajo de esta semana</span></h2>
+              <p id="weekRangeText"></p>
+            </div>
+            <button type="button" class="btn primary" id="saveSnapshotBtn"><span lang="en">Save weekly snapshot</span><span lang="es" hidden>Guardar instantánea semanal</span></button>
+          </div>
+          <div class="grid two">
+            <div class="week-card">
+              <h3><span lang="en">Official-report workflow</span><span lang="es" hidden>Flujo del informe oficial</span></h3>
+              <ol class="step-list">
+                <li><div><strong><span lang="en">Track consistently.</span><span lang="es" hidden>Registre de forma constante.</span></strong><br><span class="small-note"><span lang="en">Enter all foods, beverages, supplements if the platform allows, and activity for the selected dates.</span><span lang="es" hidden>Anote todos los alimentos, bebidas, suplementos si la plataforma lo permite y la actividad de las fechas elegidas.</span></span></div></li>
+                <li><div><strong><span lang="en">Open the assigned report.</span><span lang="es" hidden>Abra el informe asignado.</span></strong><br><span class="small-note"><span lang="en">Use the MindTap assignment when grading is required; an instructor may not receive a report created only from the Reports area.</span><span lang="es" hidden>Use la tarea de MindTap cuando haya calificación; el instructor puede no recibir un informe creado solo desde Reports.</span></span></div></li>
+                <li><div><strong><span lang="en">Set the exact date range.</span><span lang="es" hidden>Fije el rango exacto de fechas.</span></strong><br><span class="small-note"><span lang="en">Confirm every recorded day is included and no unintended days are selected.</span><span lang="es" hidden>Confirme que todos los días registrados estén incluidos y ningún día extra.</span></span></div></li>
+                <li><div><strong><span lang="en">Keep the original export.</span><span lang="es" hidden>Conserve la exportación original.</span></strong><br><span class="small-note"><span lang="en">Save the original Combination Report PDF before summarizing it.</span><span lang="es" hidden>Guarde el PDF original antes de resumirlo.</span></span></div></li>
+                <li><div><strong><span lang="en">Enter values here.</span><span lang="es" hidden>Escriba los valores aquí.</span></strong><br><span class="small-note"><span lang="en">Run the checks, then print the narrative.</span><span lang="es" hidden>Ejecute las revisiones y luego imprima el texto.</span></span></div></li>
+              </ol>
+            </div>
+            <div class="week-card">
+              <h3><span lang="en">Minimum data to verify</span><span lang="es" hidden>Datos mínimos por verificar</span></h3>
+              <div class="checkbox-grid single">
+                <label class="check"><input type="checkbox"> <span lang="en">Exact dates and every recorded day</span><span lang="es" hidden>Fechas exactas y todos los días registrados</span></label>
+                <label class="check"><input type="checkbox"> <span lang="en">Age, sex, height, weight, activity level</span><span lang="es" hidden>Edad, sexo, estatura, peso, nivel de actividad</span></label>
+                <label class="check"><input type="checkbox"> <span lang="en">Smoking status (changes the vitamin C reference)</span><span lang="es" hidden>Tabaquismo (cambia la referencia de vitamina C)</span></label>
+                <label class="check"><input type="checkbox"> <span lang="en">Supplements and fortified foods included</span><span lang="es" hidden>Suplementos y alimentos fortificados incluidos</span></label>
+                <label class="check"><input type="checkbox"> <span lang="en">Exercise type, intensity, duration, and whether the EER already includes it</span><span lang="es" hidden>Tipo, intensidad y duración del ejercicio, y si el EER ya lo incluye</span></label>
+                <label class="check"><input type="checkbox"> <span lang="en">Health conditions, medications, allergies, clinician restrictions</span><span lang="es" hidden>Condiciones de salud, medicamentos, alergias, restricciones clínicas</span></label>
+                <label class="check"><input type="checkbox"> <span lang="en">Original report retained</span><span lang="es" hidden>Informe original conservado</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2><span lang="en">Saved weekly snapshots</span><span lang="es" hidden>Instantáneas semanales guardadas</span></h2>
+              <p><span lang="en">Stored only in this browser unless exported.</span><span lang="es" hidden>Solo en este navegador, salvo que las exporte.</span></p>
+            </div>
+            <button type="button" class="btn small danger" id="clearSnapshotsBtn"><span lang="en">Clear snapshots</span><span lang="es" hidden>Borrar instantáneas</span></button>
+          </div>
+          <div id="snapshotList"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-sources">
+        <div class="panel">
+          <h2><span lang="en">Sources used by the checks</span><span lang="es" hidden>Fuentes usadas en las revisiones</span></h2>
+          <div class="grid two" id="sourceGrid"></div>
+        </div>
+        <div class="panel">
+          <h2><span lang="en">Important limits</span><span lang="es" hidden>Límites importantes</span></h2>
+          <div class="alert warn"><span lang="en"><strong>Privacy and provenance.</strong> Browser storage is not encrypted or authenticated and is not suitable for clinical records. Do not enter identifiers. A typed provenance claim is not verification, and exports are editable and unsigned.</span><span lang="es" hidden><strong>Privacidad y procedencia.</strong> El almacenamiento del navegador no está cifrado ni autenticado y no sirve para expedientes clínicos. No escriba identificadores. Declarar una fuente no es verificarla; las exportaciones son editables y no están firmadas.</span></div>
+          <div class="alert warn"><span lang="en"><strong>Educational screening, not diagnosis or treatment.</strong> A three-day record can point to possible follow-up targets but does not establish habitual intake, deficiency, malnutrition, dehydration or an eating disorder. Clinical interpretation needs history, weight trajectory, symptoms, relevant labs and qualified review.</span><span lang="es" hidden><strong>Detección educativa, no diagnóstico ni tratamiento.</strong> Un registro de tres días puede señalar temas para seguimiento, pero no establece ingesta habitual, deficiencia, desnutrición, deshidratación ni un trastorno alimentario. La interpretación clínica requiere historia, trayectoria de peso, síntomas, laboratorios pertinentes y revisión calificada.</span></div>
+          <div class="alert info"><span lang="en"><strong>Name the reference version.</strong> Older reports may use earlier DRI or MyPlate conventions. Keep the standard your report used, and name newer federal guidance separately rather than merging them into one unnamed “DRI.” Built-in reference sets cover adults 31–50 only.</span><span lang="es" hidden><strong>Nombre la versión de referencia.</strong> Los informes anteriores pueden usar convenciones previas de DRI o MyPlate. Conserve el estándar de su informe y nombre por separado la guía federal más reciente. Los conjuntos incluidos cubren solo adultos de 31 a 50 años.</span></div>
+          <div class="alert info"><span lang="en"><strong>Independent companion.</strong> Not produced, endorsed or supported by Cengage. It does not access a Cengage account or database.</span><span lang="es" hidden><strong>Compañero independiente.</strong> No es producido, respaldado ni apoyado por Cengage. No accede a cuentas ni bases de datos de Cengage.</span></div>
+        </div>
+      </section>
+
+      <div class="footer">Nourish Atlas · Diet Record Companion · <span lang="en">device-only educational prototype; not clinically validated</span><span lang="es" hidden>prototipo educativo solo en el dispositivo; sin validación clínica</span></div>
+    </div>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</main>
+</body>
+</html>

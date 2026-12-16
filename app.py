@@ -6,23 +6,24 @@ import os
 
 from mohim.preview_static import create_preview_app, should_use
 
-if should_use(os.environ):
-    # Vercel preview without a database: serve public web files only (see mohim/preview_static.py).
-    app = create_preview_app()
-else:
-    from mohim.main import app
+
+def _build_app():
+    if should_use(os.environ):
+        # Vercel preview without a database: serve public web files only (see mohim/preview_static.py).
+        return create_preview_app()
+
+    from mohim.main import app as main_app
     from mohim.invitations import install_invitation_routes
-
-    install_invitation_routes(app)
-
     from mohim.intake_energy import install_intake_energy_route
-
-    install_intake_energy_route(app)
-
     from mohim.public_access import install_public_access
-
-    install_public_access(app)
-
     from mohim.nutrient_guidance import install_nutrient_guidance
 
-    install_nutrient_guidance(app)
+    install_invitation_routes(main_app)
+    install_intake_energy_route(main_app)
+    install_public_access(main_app)
+    install_nutrient_guidance(main_app)
+    return main_app
+
+
+# Vercel's FastAPI detector requires a top-level "app" assignment in this file.
+app = _build_app()

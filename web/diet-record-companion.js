@@ -212,7 +212,18 @@
     }).join('');
     wrap.querySelectorAll('[data-profile]').forEach(el => el.addEventListener('change', () => {
       const key = el.dataset.profile;
-      state.profile[key] = el.type === 'number' ? (el.value.trim() === '' ? '' : num(el.value, '')) : el.value;
+      if (el.type === 'number') {
+        const raw = el.value.trim();
+        const value = raw === '' ? '' : Number(raw);
+        if (raw !== '' && (!Number.isFinite(value) || value < 0)) {
+          toast(lang() === 'es' ? 'Escriba un número no negativo o deje vacío.' : 'Enter a nonnegative number, or leave blank.');
+          el.value = state.profile[key] ?? '';
+          return;
+        }
+        state.profile[key] = raw === '' ? '' : value;
+      } else {
+        state.profile[key] = el.value;
+      }
       if (key === 'referenceSet') applyReferenceSet(state);
       syncDynamicReferences();
       saveState();
@@ -795,7 +806,7 @@
     const rows = [['category','nutrient','actual','unit','reference_type','reference_min','reference_max','mode','reference','note']];
     state.nutrients.forEach(n => rows.push([n.category, n.name, n.actual, n.unit, n.refType, n.min ?? '', n.max ?? '', n.mode, n.reference, n.note]));
     // Prefix cells that a spreadsheet could read as formulas.
-    const cell = v => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s) && !/^-?\d/.test(s)) s = `'${s}`; return `"${s.replace(/"/g, '""')}"`; };
+    const cell = v => { let s = String(v ?? ''); if (/^\s*[=+\-@]/.test(s) && !/^\s*-?\d/.test(s)) s = `'${s}`; return `"${s.replace(/"/g, '""')}"`; };
     download('diet_record_nutrients.csv', rows.map(r => r.map(cell).join(',')).join('\n'), 'text/csv');
   }
 
@@ -826,8 +837,35 @@
     if (!Array.isArray(data.nutrients) || !Array.isArray(data.foodGroups)) return false;
     if (data.nutrients.length > 100 || data.foodGroups.length > 30) return false;
     const okNumber = v => v === null || v === undefined || v === '' || (Number.isFinite(Number(v)) && Number(v) >= 0);
+    const numericProfileFields = ['age','heightIn','weightLb','daysRecorded','energyTarget','reportedEnergy','exerciseMinutes','exerciseKcalLow','exerciseKcalHigh'];
+    for (const key of numericProfileFields) {
+      if (!okNumber(data.profile[key])) return false;
+    }
+    const datePattern = /^\d{4}-\d{2}-\d{2}$/;
+    for (const key of ['recordStart','recordEnd']) {
+      if (data.profile[key] !== undefined && data.profile[key] !== '' && (typeof data.profile[key] !== 'string' || !datePattern.test(data.profile[key]))) return false;
+    }
+    if (data.profile.recordStart && data.profile.recordEnd && data.profile.recordStart > data.profile.recordEnd) return false;
+    for (const key of ['recordLabel','sex','activity','smokingStatus','referenceSet','reportSource']) {
+      if (data.profile[key] !== undefined && (typeof data.profile[key] !== 'string' || data.profile[key].length > 500)) return false;
+    }
+    const nutrientIds = new Set();
+    const foodIds = new Set();
     for (const n of data.nutrients) if (!n || typeof n.id !== 'string' || !okNumber(n.actual) || !okNumber(n.min) || !okNumber(n.max)) return false;
-    for (const g of data.foodGroups) if (!g || typeof g.id !== 'string' || !okNumber(g.actual) || !okNumber(g.goal)) return false;
+    for (const n of data.nutrients) {
+      if (!n.id || n.id.length > 100 || nutrientIds.has(n.id)) return false;
+      nutrientIds.add(n.id);
+    }
+    for (const g of data.foodGroups) {
+      if (!g || typeof g.id !== 'string' || g.id.length > 100 || foodIds.has(g.id) || !okNumber(g.actual) || !okNumber(g.goal)) return false;
+      foodIds.add(g.id);
+    }
+    if (data.rde && typeof data.rde === 'object') {
+      for (const value of Object.values(data.rde)) if (typeof value !== 'string' || value.length > 4000) return false;
+    } else if (data.rde !== undefined) return false;
+    if (data.reportSections && typeof data.reportSections === 'object') {
+      for (const value of Object.values(data.reportSections)) if (typeof value !== 'boolean') return false;
+    } else if (data.reportSections !== undefined) return false;
     return true;
   }
 

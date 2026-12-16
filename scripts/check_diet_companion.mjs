@@ -18,4 +18,9 @@ for (const [k, v] of Object.entries(defaultState.profile)) if (!['activity', 'sm
 for (const [k, v] of Object.entries(defaultState.rde)) assert.equal(v, '', `rde.${k} ships empty`);
 assert.equal(validRecord({profile: {}, nutrients: [{id: 'x', actual: -1}], foodGroups: []}), false, 'negative values rejected');
 assert.equal(validRecord({profile: {}, nutrients: [{id: 'x', actual: 5}], foodGroups: [{id: 'g', actual: 1, goal: 2}]}), true);
+assert.equal(validRecord({profile: {weightLb: -1}, nutrients: [], foodGroups: []}), false, 'negative profile values rejected');
+assert.equal(validRecord({profile: {recordStart: '2026-12-20', recordEnd: '2026-12-10'}, nutrients: [], foodGroups: []}), false, 'reversed dates rejected');
+assert.equal(validRecord({profile: {}, nutrients: [{id: 'x', actual: 5}, {id: 'x', actual: 6}], foodGroups: []}), false, 'duplicate nutrient IDs rejected');
+assert.equal(validRecord({profile: {weightLb: 150}, rde: {humanApproval: 'x'.repeat(4001)}, nutrients: [], foodGroups: []}), false, 'oversized RDE fields rejected');
+assert.ok(js.includes("if (/^\\s*[=+\\-@]/.test(s)"), 'CSV formula guard covers leading whitespace');
 console.log('PASS diet record companion: empty defaults, device-only storage, CSP-compatible markup');

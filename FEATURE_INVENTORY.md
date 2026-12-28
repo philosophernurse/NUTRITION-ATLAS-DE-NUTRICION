@@ -11,7 +11,7 @@ Application recovered from the current production deployment, not from GitHub ma
 
 Local deterministic checks are not live USDA, PostgreSQL, security, clinical or native-speaker certification. No feature is declared production validated. Consolidation audit 2026-12-12 added local PostgreSQL 16 migration and headless-browser smoke checks; still not live or clinical certification.
 
-Existing Apache-2.0 LICENSE remains unchanged. Original content and third-party assets require an ownership and rights review before a release or redistribution. This inventory neither revokes existing Apache permissions nor asserts exclusive rights over third-party content.
+Owner decision 2026-12-28: Apache License 2.0 applies to the source code only; all rights are reserved in the original written and visual content (see COPYRIGHT.md). The LICENSE text is unchanged, and copies already received under Apache 2.0 keep those permissions. Third-party assets still require a rights review before a release or redistribution.
 
 ## Feature register
 
@@ -30,7 +30,7 @@ Existing Apache-2.0 LICENSE remains unchanged. Original content and third-party 
 | Optional signup, guests and researcher roles | implemented access paths; threat-model decision unresolved [Audit 2026-12-12: FIXED — anonymous guests now get role "guest" and public self-registration gets "member"; neither is a staff role (migration 0005_public_roles reclassifies existing accounts). Public accounts reuse stored USDA snapshots instead of refreshing them, are limited to 20 searches/40 lookups per hour each, and share one ceiling (PUBLIC_USDA_CALLS_PER_HOUR, default 300). Staff invitation tables migrated by 0004. Open: retention policy for guest accounts and whether registration should stay open] | `mohim/public_access.py`, `mohim/invitations.py`, `mohim/recovery.py`, `web/guest-journal.js` | Decide public/account boundaries; validate MFA, role isolation, recovery, CSRF, data retention and transfer. No patient-data use. |
 | Multilingual navigation | implemented navigation; provisional translations [Audit 2026-12-12: 17 choices present; Spanish and Arabic RTL nav labels verified in headless Chrome; home page overflows horizontally at 390px width] | `web/atlas-addon-language.js`, `web/atlas-ui.js` | EN/ES functional acceptance before expanding medical translations. Native-speaker, keyboard, screen-reader and RTL review required; untranslated content stays English. |
 | Offline and production release | deployment source recovered; offline behavior unverified [Audit 2026-12-12: Alembic 0001–0004 upgrade verified on fresh PostgreSQL 16; Dockerfile now starts app:app (composed app) instead of app.main:app; offline/service worker still unverified] | `web/nourish-guest-sw.js`, `web/nourish.webmanifest`, `vercel.json`, `app.py` | Canonical review branch must be reviewed/merged before becoming authoritative production source. Verify PostgreSQL migrations, health, offline cache and release rollback. Do not change production during this review. |
-| Copyright and licensing | unresolved release gate | `LICENSE` | Obtain rights/ownership review before release or relicensing. Preserve Apache-2.0 and existing notices; prior copyright PR is not proof of merged or cleared rights. |
+| Copyright and licensing | license split decided 2026-12-28; third-party rights review open | `LICENSE`, `COPYRIGHT.md`, `web/copyright.html` | Apache-2.0 for code, all rights reserved on original content. Obtain a third-party rights review before release. Preserve the LICENSE text and existing third-party notices. |
 
 ## Navigation languages
 
@@ -55,7 +55,7 @@ Existing Apache-2.0 LICENSE remains unchanged. Original content and third-party 
 ## Release gates
 
 1. Review restored source against the baseline manifest and establish a reviewed canonical branch; do not replace production blindly.
-2. Obtain ownership/licensing review before release. Keep existing licenses and third-party notices.
+2. Obtain third-party rights review before release. Keep existing licenses and third-party notices.
 3. Preserve previous research versions, amendments, contradictory and null results.
 4. Validate USDA/FDC record identity, snapshot hashes, nutrients and per-100g arithmetic using live records.
 5. Complete EN/ES end-to-end tests and language review before medical localization expansion.

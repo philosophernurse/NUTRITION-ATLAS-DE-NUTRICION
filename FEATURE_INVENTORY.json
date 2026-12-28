@@ -5,7 +5,7 @@
   "authority": "This register distinguishes recovered implementation from specifications. Generated Markdown and in-app inventory derive only from this file. The original submitted candidate remains archived unchanged.",
   "source": "Application recovered from the current production deployment, not from GitHub main. The source-baseline manifest records hashes of all 119 recovered files. Existing README.md, LICENSE and research assets are preserved.",
   "validation": "Local deterministic checks are not live USDA, PostgreSQL, security, clinical or native-speaker certification. No feature is declared production validated. Consolidation audit 2026-12-12 added local PostgreSQL 16 migration and headless-browser smoke checks; still not live or clinical certification.",
-  "licensing": "Existing Apache-2.0 LICENSE remains unchanged. Original content and third-party assets require an ownership and rights review before a release or redistribution. This inventory neither revokes existing Apache permissions nor asserts exclusive rights over third-party content.",
+  "licensing": "Owner decision 2026-12-28: Apache License 2.0 applies to the source code only; all rights are reserved in the original written and visual content (see COPYRIGHT.md). The LICENSE text is unchanged, and copies already received under Apache 2.0 keep those permissions. Third-party assets still require a rights review before a release or redistribution.",
   "features": [
     {
       "name": "USDA search, sync and snapshots",
@@ -134,11 +134,13 @@
     },
     {
       "name": "Copyright and licensing",
-      "status": "unresolved release gate",
+      "status": "license split decided 2026-12-28; third-party rights review open",
       "code": [
-        "LICENSE"
+        "LICENSE",
+        "COPYRIGHT.md",
+        "web/copyright.html"
       ],
-      "gate": "Obtain rights/ownership review before release or relicensing. Preserve Apache-2.0 and existing notices; prior copyright PR is not proof of merged or cleared rights."
+      "gate": "Apache-2.0 for code, all rights reserved on original content. Obtain a third-party rights review before release. Preserve the LICENSE text and existing third-party notices."
     }
   ],
   "languages": [
@@ -230,7 +232,7 @@
   ],
   "release_gates": [
     "Review restored source against the baseline manifest and establish a reviewed canonical branch; do not replace production blindly.",
-    "Obtain ownership/licensing review before release. Keep existing licenses and third-party notices.",
+    "Obtain third-party rights review before release. Keep existing licenses and third-party notices.",
     "Preserve previous research versions, amendments, contradictory and null results.",
     "Validate USDA/FDC record identity, snapshot hashes, nutrients and per-100g arithmetic using live records.",
     "Complete EN/ES end-to-end tests and language review before medical localization expansion.",
